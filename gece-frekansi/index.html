@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="Gece Frekansı — çevrimdışı doğa sesleri, kişisel gece radyosu ve atmosfer istasyonu.">
+<title>Gece Frekansı — Night Station</title>
+<style>
+:root{color-scheme:dark;--bg:#07111d;--panel:#0d1b2a;--line:#20354a;--muted:#8ea4b9;--cyan:#8bdcf0;--white:#edf6fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17334b 0,transparent 48%),linear-gradient(180deg,#07111d,#03080e 85%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1080px;margin:auto;padding:22px 18px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:.24em;font-size:11px;color:var(--cyan)}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 10px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:38px 16px 28px;border:1px solid #1b3449;border-radius:26px;background:linear-gradient(135deg,#10283bdb,#07111de8),radial-gradient(circle at 50% 0,#3b7890,transparent 65%);margin-top:18px}
+.moon{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 30%,#f5ffff,#b5d7e1 48%,#66889b 75%);box-shadow:0 0 55px #a6e7ff44}
+h1{font-size:clamp(27px,6vw,48px);letter-spacing:.12em;margin:0;font-weight:550}.sub{color:#a9c0d1;margin:8px 0 18px}.clock{font-size:clamp(34px,8vw,58px);font-variant-numeric:tabular-nums;letter-spacing:.06em}.date{color:var(--muted);font-size:13px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}.btn{border:1px solid var(--line);background:#102437;border-radius:14px;padding:10px 15px}.btn.primary{background:#b9e9f2;color:#07111d;border-color:#b9e9f2;font-weight:700}.btn:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.panel{background:#0b1927d9;border:1px solid var(--line);border-radius:20px;padding:16px}.panel h2{font-size:12px;letter-spacing:.17em;color:var(--cyan);font-weight:600;margin:0 0 13px}.sounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sound{background:#102235;border:1px solid #243c51;border-radius:14px;padding:12px;text-align:left;min-height:84px}.sound[aria-pressed=true]{border-color:var(--cyan);background:#143247;box-shadow:inset 0 0 0 1px #8bdcf055}.sound strong{display:block;font-size:14px}.sound small{color:var(--muted)}.slider{display:flex;align-items:center;gap:10px;margin-top:8px}.slider input{width:100%;accent-color:var(--cyan)}.slider output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;min-width:34px;text-align:right}
+.timerrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.timerrow input{width:80px;background:#081522;border:1px solid var(--line);border-radius:10px;color:var(--white);padding:9px}.note{color:var(--muted);font-size:12px;margin:12px 0 0}.visual{height:58px;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}.visual i{width:4px;height:12px;border-radius:5px;background:linear-gradient(#b8f2ff,#3e91ad);opacity:.75;animation:pulse 1.4s ease-in-out infinite alternate}.visual i:nth-child(3n){animation-delay:.4s}.visual i:nth-child(2n){animation-delay:.8s}@keyframes pulse{to{height:40px;opacity:.35}}
+.footer{text-align:center;color:#71899d;font-size:11px;padding:22px 8px 0}.footer a{color:var(--cyan);text-decoration:none}
+@media(min-width:760px){.grid{grid-template-columns:1.25fr .75fr}.hero{padding:48px 20px 36px}.sounds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.shell{padding:14px 12px 30px}.grid{grid-template-columns:1fr}.sounds{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px 12px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand">E / PERSONAL AUDIO LAB</div><div class="status" id="state">HAZIR · YEREL MOD</div></header>
+<section class="hero" aria-label="Gece Frekansı ana paneli">
+<div class="moon" aria-hidden="true"></div><h1>GECE FREKANSI</h1><p class="sub">Gecenin kendine ait bir sesi vardır.</p>
+<div class="clock" id="clock">00:00:00</div><div class="date" id="date"></div>
+<div class="visual" id="visual" aria-hidden="true"></div>
+<div class="actions"><button class="btn primary" id="allToggle">▶ Sesi başlat</button><button class="btn" id="mute">Sessiz</button><button class="btn" id="stop">Tümünü kapat</button></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>01 / ATMOSFER MİKSERİ</h2><div class="sounds" id="sounds">
+<button class="sound" data-sound="rain" aria-pressed="false"><strong>☂ Yağmur</strong><small>Yumuşak yağış</small></button>
+<button class="sound" data-sound="thunder" aria-pressed="false"><strong>ϟ Uzak gök</strong><small>Derin gök gürültüsü</small></button>
+<button class="sound" data-sound="wind" aria-pressed="false"><strong>〰 Rüzgâr</strong><small>Gece esintisi</small></button>
+<button class="sound" data-sound="ocean" aria-pressed="false"><strong>≈ Deniz</strong><small>Dalga kıyısı</small></button>
+<button class="sound" data-sound="forest" aria-pressed="false"><strong>♧ Orman</strong><small>Gece canlıları</small></button>
+<button class="sound" data-sound="fire" aria-pressed="false"><strong>✧ Şömine</strong><small>Çıtırdayan ateş</small></button>
+</div><p class="note">Sesler cihazında anlık olarak üretilir; harici ses dosyası veya yayın kullanılmaz.</p></section>
+<aside class="panel"><h2>02 / KANAL KONTROLÜ</h2><label for="master">Ana ses seviyesi</label><div class="slider"><input id="master" type="range" min="0" max="100" value="65"><output id="masterOut">65%</output></div>
+<div style="height:15px"></div><h2>03 / UYKU ZAMANLAYICISI</h2><div class="timerrow"><input id="minutes" type="number" min="1" max="600" value="30" aria-label="Dakika"><span>dakika</span><button class="btn" id="timerStart">Başlat</button><button class="btn" id="timerCancel">İptal</button></div><p class="note" id="timerText">Zamanlayıcı kapalı.</p>
+<div style="height:18px"></div><h2>04 / DJ FREKANSI</h2><button class="btn" id="tone">♪ Referans tonu</button><p class="note">Kısa test tonu; tekrar basarak kapat.</p></aside>
+</div>
+<footer class="footer">GECE FREKANSI · Sürüm 1.0 · Özgün arayüz ve yerel ses sentezi<br>Harici izleyici, reklam, hesap veya üçüncü taraf ses kaynağı içermez.</footer>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),ctx=()=>audio||(audio=new (window.AudioContext||window.webkitAudioContext)()),buttons=[...document.querySelectorAll('[data-sound]')];
+let audio=null,master=null,active={},muted=false,timer=null,toneOsc=null;
+const names={rain:'Yağmur',thunder:'Uzak gök',wind:'Rüzgâr',ocean:'Deniz',forest:'Orman',fire:'Şömine'};
+function setup(){const c=ctx();if(c.state==='suspended')c.resume();if(!master){master=c.createGain();master.gain.value=.65;master.connect(c.destination)}return c}
+function noiseBuffer(c,seconds=4){const b=c.createBuffer(1,c.sampleRate*seconds,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function noise(name){const c=setup(),src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain(),lfo=c.createOscillator(),lfoGain=c.createGain();src.buffer=noiseBuffer(c,5);src.loop=true;filter.type='lowpass';gain.gain.value=.0001;
+if(name==='rain'){filter.frequency.value=2400;gain.gain.value=.22}
+if(name==='wind'){filter.frequency.value=420;gain.gain.value=.34;lfo.frequency.value=.09;lfoGain.gain.value=150; lfo.connect(lfoGain);lfoGain.connect(filter.frequency);lfo.start()}
+if(name==='ocean'){filter.frequency.value=750;gain.gain.value=.35;lfo.frequency.value=.07;lfoGain.gain.value=.28;lfo.connect(lfoGain);lfoGain.connect(gain.gain);lfo.start()}
+if(name==='forest'){filter.frequency.value=3200;gain.gain.value=.045}
+if(name==='fire'){filter.frequency.value=1800;gain.gain.value=.13;lfo.frequency.value=3.2;lfoGain.gain.value=.08;lfo.connect(lfoGain);lfoGain.connect(gain.gain);lfo.start()}
+src.connect(filter);filter.connect(gain);gain.connect(master);src.start();return {stop:()=>{try{src.stop();lfo.stop()}catch(e){}},gain}
+}
+function thunder(){const c=setup(),g=c.createGain(),o=c.createOscillator(),filter=c.createBiquadFilter();o.type='triangle';o.frequency.setValueAtTime(48,c.currentTime);o.frequency.exponentialRampToValueAtTime(25,c.currentTime+4);filter.type='lowpass';filter.frequency.value=110;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.7);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+5);o.connect(filter);filter.connect(g);g.connect(master);o.start();o.stop(c.currentTime+5);return {stop:()=>{try{o.stop()}catch(e){}}}}
+function setSound(name,on){if(on&&!active[name])active[name]=name==='thunder'?thunder():noise(name);if(!on&&active[name]){active[name].stop();delete active[name]}const b=buttons.find(x=>x.dataset.sound===name);if(b)b.setAttribute('aria-pressed',String(!!active[name]));update()}
+function update(){const count=Object.keys(active).length;$('state').textContent=count?count+' KANAL AKTİF':'HAZIR · YEREL MOD';$('allToggle').textContent=count?'Ⅱ Sesleri duraklat':'▶ Sesi başlat'}
+function stopAll(){Object.keys(active).forEach(n=>setSound(n,false));if(toneOsc){try{toneOsc.stop()}catch(e){}toneOsc=null}update()}
+buttons.forEach(b=>b.addEventListener('click',()=>setSound(b.dataset.sound,!active[b.dataset.sound])));
+$('allToggle').addEventListener('click',()=>{if(Object.keys(active).length)stopAll();else setSound('rain',true)});
+$('stop').addEventListener('click',stopAll);
+$('mute').addEventListener('click',()=>{muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:Number($('master').value)/100,ctx().currentTime,.08);$('mute').textContent=muted?'Sesi aç':'Sessiz'});
+$('master').addEventListener('input',e=>{const v=Number(e.target.value);$('masterOut').value=v+'%';if(master&&!muted)master.gain.setTargetAtTime(v/100,ctx().currentTime,.06)});
+$('tone').addEventListener('click',()=>{const c=setup();if(toneOsc){try{toneOsc.stop()}catch(e){}toneOsc=null;$('tone').textContent='♪ Referans tonu';return}toneOsc=c.createOscillator();const g=c.createGain();toneOsc.type='sine';toneOsc.frequency.value=220;g.gain.value=.045;toneOsc.connect(g);g.connect(master);toneOsc.start();$('tone').textContent='■ Tonu kapat'});
+$('timerStart').addEventListener('click',()=>{clearTimeout(timer);const m=Math.max(1,Math.min(600,Number($('minutes').value)||30));$('timerText').textContent=m+' dakika sonra sesler kapanacak.';timer=setTimeout(()=>{stopAll();$('timerText').textContent='Zaman doldu · sesler kapatıldı.';timer=null},m*60000)});
+$('timerCancel').addEventListener('click',()=>{clearTimeout(timer);timer=null;$('timerText').textContent='Zamanlayıcı kapalı.'});
+function tick(){const d=new Date();$('clock').textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');$('date').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+tick();setInterval(tick,1000);for(let i=0;i<36;i++){const bar=document.createElement('i');bar.style.animationDelay=(Math.random()*1.3)+'s';$('visual').append(bar)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&audio&&audio.state==='running')audio.suspend();else if(!document.hidden&&audio&&Object.keys(active).length)audio.resume()});
+window.addEventListener('pagehide',()=>{if(audio)audio.close()});
+})();
+</script>
+</body></html>
