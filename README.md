@@ -41,4 +41,4 @@ GitHub Pages ana site için `main` dalının kökünden yayınlanır. Her push v
 
 ## Gizlilik
 
-Analitik, reklam, sosyal medya takip kodu veya canlı veri servisi yok. Radyo sesleri tarayıcıda üretilir; seçilen yerel ses dosyası sunucuya gönderilmez. Ayrıntı: `LEGAL-AND-DEPLOY.md`, `THIRD-PARTY-NOTICES.md`, `ATOLYE-REHBERI.txt`.
+Ana sayfada ve seçili alt sayfalarda Umami üzerinden temel ziyaret istatistikleri tutulur. Reklam veya sosyal medya takip kodu kullanılmaz. Umami birinci taraf olmayan harici bir analitik hizmetidir; gizlilik ve çerez davranışı için hizmetin güncel belgeleri esas alınmalıdır. Radyo sesleri tarayıcıda üretilir; seçilen yerel ses dosyası sunucuya gönderilmez. Ayrıntı: `LEGAL-AND-DEPLOY.md`, `THIRD-PARTY-NOTICES.md`, `ATOLYE-REHBERI.txt`.
