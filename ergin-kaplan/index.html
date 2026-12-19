@@ -227,7 +227,7 @@
       function tick() {
         var now = new Date(new Date().toLocaleString("en-US", {timeZone:"Europe/Istanbul"}));
         var h = now.getHours(), m = String(now.getMinutes()).padStart(2,"0");
-        document.getElementById("clock").textContent = "Samatya " + String(h).padStart(2,"0") + ":" + m;
+        document.getElementById("clock").textContent = "Yerel " + String(h).padStart(2,"0") + ":" + m;
         var name = h < 6 ? "Gece nöbeti" : h < 9 ? "Şafak" : h < 12 ? "Sabah" : h < 16 ? "Öğle" : h < 19 ? "İkindi" : h < 22 ? "Akşam" : "Gece";
         document.getElementById("light").textContent = name;
       }
