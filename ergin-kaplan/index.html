@@ -6,7 +6,7 @@
   <title>Ergin Kaplan — Samatya, İstanbul | Ergin Lab</title>
   <meta name="description" content="Ergin Kaplan. Samatya, İstanbul'da yaşayan bağımsız dijital üretici. Ergin Lab, yazılım projeleri, Bizans tarihi ve şehrin katmanları üzerine kişisel çalışma arşivi.">
   <meta name="author" content="Ergin Kaplan">
-  <meta name="theme-color" content="#090a0d">
+  <meta name="theme-color" content="#1a100c">
   <link rel="canonical" href="https://eerrgin.github.io/ergin-kaplan/">
   <link rel="alternate" hreflang="tr" href="https://eerrgin.github.io/ergin-kaplan/">
   <link rel="alternate" hreflang="en" href="https://eerrgin.github.io/ergin-kaplan/en/">
@@ -51,87 +51,146 @@
     }
   }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,460;9..144,560&family=Outfit:wght@360;480;560&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
-    :root{color-scheme:dark;--ink:#e8e0d2;--muted:#aaa397;--gold:#c7a66a;--red:#8f3937;--night:#090a0d}
+    :root{color-scheme:dark;--ink:#f3e6d4;--muted:#cbbba6;--copper:#e2a56a;--wine:#6e2d2a;--olive:#8d9a72;--night:#140e0b}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;background:var(--night);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 28%,rgba(91,43,34,.24),transparent 42%),radial-gradient(ellipse at 82% 70%,rgba(34,54,68,.24),transparent 40%),linear-gradient(180deg,#101116 0%,#090a0d 65%,#08090c 100%)}
-    body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
-    .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#e6c98d;box-shadow:0 0 9px 2px rgba(221,177,104,.4);animation:glint 5s ease-in-out infinite}
-    .star:nth-child(1){top:17%;left:13%}.star:nth-child(2){top:28%;right:18%;animation-delay:1.7s}.star:nth-child(3){top:65%;left:8%;animation-delay:3s}.star:nth-child(4){top:76%;right:11%;animation-delay:2.2s}
-    @keyframes glint{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
-    main{width:min(1040px,calc(100% - 40px));margin:auto;padding:54px 0 42px}
-    .topline{display:flex;justify-content:space-between;align-items:center;color:#9d8d75;font:10px Cinzel,serif;letter-spacing:.22em}
-    .seal{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(199,166,106,.5);border-radius:50%;color:var(--gold);font:18px Cinzel,serif;box-shadow:0 0 24px rgba(173,113,60,.12)}
-    .hero{position:relative;min-height:570px;margin:35px 0 32px;display:grid;place-items:center;text-align:center;isolation:isolate;padding:75px 24px 60px}
-    .arch{position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);width:min(570px,94%);height:100%;border:1px solid rgba(199,166,106,.25);border-bottom:0;border-radius:290px 290px 0 0;box-shadow:inset 0 0 70px rgba(133,73,49,.09),0 0 70px rgba(0,0,0,.3)}
-    .arch:before{content:"";position:absolute;inset:17px 17px 0;border:1px solid rgba(199,166,106,.12);border-bottom:0;border-radius:270px 270px 0 0}
-    .arch:after{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(transparent,rgba(199,166,106,.1),transparent)}
-    .hero-copy{max-width:720px}
-    .eyebrow{color:var(--gold);font:11px Cinzel,serif;letter-spacing:.28em;text-transform:uppercase}
-    h1{margin:22px 0 14px;font:500 clamp(48px,9vw,94px)/.98 Cinzel,Georgia,serif;letter-spacing:-.045em;text-shadow:0 4px 36px rgba(0,0,0,.6)}
-    .subtitle{margin:0;color:#c2b7a7;font:clamp(12px,1.8vw,15px)/1.9 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-    .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:27px auto;color:var(--gold);font:13px Cinzel,serif}
-    .ornament:before,.ornament:after{content:"";width:66px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-    .ornament:after{transform:rotate(180deg)}
-    .intro{max-width:650px;margin:0 auto;color:#d7cfc2;font:clamp(16px,2vw,19px)/1.9 Georgia,serif}
-    .location{margin-top:25px;color:#9c9285;font:10px Cinzel,serif;letter-spacing:.22em}
-    .gateway{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:700px;margin:34px auto 0;padding:23px 26px;border:1px solid rgba(199,166,106,.46);border-radius:3px;background:linear-gradient(105deg,rgba(91,37,34,.28),rgba(18,20,25,.9) 48%,rgba(104,75,38,.17));color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .35s,transform .35s,box-shadow .35s}
-    .gateway:before{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent,rgba(222,184,112,.12),transparent);transition:transform .8s}
-    .gateway:hover{transform:translateY(-3px);border-color:#dfbd7c;box-shadow:0 0 34px rgba(174,113,57,.2),inset 0 0 28px rgba(166,107,56,.08)}
-    .gateway:hover:before{transform:translateX(110%)}
-    .gate-icon{flex:none;width:48px;height:58px;border:1px solid rgba(199,166,106,.6);border-radius:25px 25px 2px 2px;display:grid;place-items:center;color:var(--gold);font:22px Cinzel,serif;box-shadow:inset 0 0 18px rgba(199,166,106,.12),0 0 18px rgba(199,166,106,.1)}
-    .gate-copy{flex:1;text-align:left}.gate-label{display:block;color:var(--gold);font:10px Cinzel,serif;letter-spacing:.22em}.gate-title{display:block;margin:7px 0 4px;font:500 clamp(17px,3vw,23px) Cinzel,Georgia,serif}.gate-hint{display:block;color:#aaa195;font-size:12px;line-height:1.6}.gate-arrow{color:var(--gold);font-size:24px;transition:transform .3s}.gateway:hover .gate-arrow{transform:translateX(5px)}
-    .section{margin:66px 0 0;padding-top:28px;border-top:1px solid rgba(199,166,106,.18)}
-    .section-kicker{color:var(--gold);font:10px Cinzel,serif;letter-spacing:.24em}
-    h2{margin:13px 0 18px;font:500 clamp(25px,4vw,36px) Cinzel,Georgia,serif}
-    p{color:var(--muted);line-height:1.9}
-    .columns{display:grid;grid-template-columns:1.1fr .9fr;gap:46px}
-    .interests{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-    .interests span{padding:8px 11px;border:1px solid rgba(199,166,106,.2);color:#c4b49a;font:10px Cinzel,serif;letter-spacing:.08em}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:Outfit,system-ui,sans-serif;background:#140e0b;overflow-x:hidden}
+    .ground{position:fixed;inset:0;z-index:-3;background:
+      radial-gradient(ellipse 80% 50% at 50% 8%, rgba(232,150,78,.38), transparent 55%),
+      radial-gradient(ellipse 40% 35% at 12% 80%, rgba(110,45,42,.45), transparent 60%),
+      radial-gradient(ellipse 36% 40% at 88% 72%, rgba(90,110,72,.22), transparent 62%),
+      linear-gradient(180deg,#3a2418 0%,#1c120e 42%,#120d0b 100%)}
+    .shore{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(120% 80% at 50% 120%, rgba(226,165,106,.16), transparent 50%),
+        linear-gradient(180deg, transparent, rgba(18,10,8,.2) 30%, rgba(8,6,5,.55));
+      mask-image:linear-gradient(transparent, #000 28%)}
+    .shore svg{position:absolute;inset:0;width:100%;height:100%}
+    .glow{position:fixed;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:-1;
+      background:radial-gradient(circle, rgba(226,165,106,.18), transparent 68%);
+      transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.85}
+    main{width:min(1040px,calc(100% - 36px));margin:auto;padding:48px 0 48px}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#d7b48a;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    .seal{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+      border:1px solid rgba(226,165,106,.55);color:var(--copper);font-family:Fraunces,Georgia,serif;font-size:20px;
+      background:radial-gradient(circle at 40% 35%, rgba(255,214,160,.18), rgba(40,18,12,.4));
+      box-shadow:0 0 0 6px rgba(226,165,106,.06), 0 10px 30px rgba(0,0,0,.35)}
+    .hero{position:relative;margin:28px 0 18px;padding:72px 22px 48px;text-align:center;isolation:isolate}
+    .arch{position:absolute;z-index:-1;inset:0 8% 0;border:1px solid rgba(226,165,106,.28);border-bottom:0;border-radius:280px 280px 0 0;
+      background:linear-gradient(180deg, rgba(255,196,130,.08), transparent 46%);
+      box-shadow:inset 0 0 80px rgba(120,48,28,.18)}
+    .arch:before{content:"";position:absolute;inset:14px 14px 0;border:1px solid rgba(243,230,212,.08);border-bottom:0;border-radius:260px 260px 0 0}
+    .eyebrow{color:var(--copper);letter-spacing:.26em;text-transform:uppercase;font-size:12px}
+    h1{margin:16px 0 8px;font-family:Fraunces,Georgia,serif;font-weight:460;font-size:clamp(52px,9vw,96px);line-height:.95;letter-spacing:-.03em;
+      text-shadow:0 8px 40px rgba(40,12,6,.55)}
+    .subtitle{margin:0;color:#ead8c2;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
+    .ornament{margin:22px auto;color:var(--copper);letter-spacing:.4em;font-family:Fraunces,serif}
+    .intro{max-width:640px;margin:0 auto;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.4vw,26px);line-height:1.45;color:#ffe7c8}
+    .story{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:17px;line-height:1.85}
+    .meta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+    .pill{padding:8px 12px;border-radius:999px;border:1px solid rgba(226,165,106,.28);background:rgba(28,16,12,.45);
+      color:#f0d7b6;font-size:12px;letter-spacing:.08em}
+    .gateway{position:relative;display:flex;align-items:center;gap:18px;max-width:720px;margin:28px auto 0;padding:20px 22px;
+      text-decoration:none;color:var(--ink);border-radius:18px;overflow:hidden;
+      border:1px solid rgba(226,165,106,.4);
+      background:linear-gradient(110deg, rgba(110,45,42,.45), rgba(28,16,12,.72) 55%, rgba(90,110,72,.18));
+      box-shadow:0 16px 40px rgba(0,0,0,.28);transition:transform .3s, border-color .3s}
+    .gateway:hover{transform:translateY(-3px);border-color:#f0c48a}
+    .gate-icon{width:52px;height:62px;flex:none;display:grid;place-items:center;border-radius:26px 26px 8px 8px;
+      border:1px solid rgba(226,165,106,.55);color:var(--copper);font-family:Fraunces,serif;font-size:22px}
+    .gate-copy{flex:1;text-align:left}
+    .gate-label{display:block;color:var(--copper);font-size:11px;letter-spacing:.2em}
+    .gate-title{display:block;margin:6px 0 3px;font-family:Fraunces,serif;font-size:clamp(18px,2.4vw,24px)}
+    .gate-hint{display:block;color:#d8c4ae;font-size:13px;line-height:1.5}
+    .gate-arrow{color:var(--copper);font-size:22px}
+    .section{margin-top:56px;padding-top:26px;border-top:1px solid rgba(226,165,106,.16)}
+    .kicker{color:var(--copper);font-size:11px;letter-spacing:.22em}
+    h2{margin:10px 0 14px;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,40px)}
+    p{color:var(--muted);line-height:1.85}
+    .columns{display:grid;grid-template-columns:1.05fr .95fr;gap:40px}
+    .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .interests span{padding:8px 12px;border-radius:999px;background:rgba(255,214,170,.06);border:1px solid rgba(226,165,106,.2);color:#f3ddc4;font-size:13px}
     .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .project{display:block;padding:19px;border:1px solid rgba(199,166,106,.19);background:linear-gradient(135deg,rgba(255,255,255,.025),transparent);text-decoration:none;color:var(--ink);transition:.3s}
-    .project:hover{border-color:rgba(199,166,106,.65);background:rgba(130,83,49,.1);transform:translateY(-2px)}
-    .project strong{display:block;color:#dec28f;font:14px Cinzel,serif;margin-bottom:8px}.project span{display:block;color:#9f9a91;font-size:12px;line-height:1.7}
-    .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.links a{padding:9px 12px;border:1px solid rgba(199,166,106,.22);color:#c9b68f;text-decoration:none;font-size:12px}.links a:hover{border-color:var(--gold);background:rgba(199,166,106,.08)}
-    footer{display:flex;justify-content:space-between;gap:16px;margin-top:65px;padding-top:20px;border-top:1px solid rgba(199,166,106,.18);color:#77736d;font:9px Cinzel,serif;letter-spacing:.16em}
-    @media(max-width:650px){main{padding-top:28px}.hero{min-height:540px;margin-top:22px;padding-inline:8px}.columns{grid-template-columns:1fr;gap:22px}.projects{grid-template-columns:1fr}.gateway{padding:18px 15px;gap:13px}.gate-icon{width:40px;height:50px}.topline{font-size:8px;letter-spacing:.14em}footer{flex-direction:column}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .project{display:block;padding:18px 18px 18px 20px;border-radius:16px;text-decoration:none;color:var(--ink);
+      background:linear-gradient(160deg, rgba(255,220,180,.06), rgba(20,12,10,.35));
+      border:1px solid rgba(226,165,106,.18);box-shadow:inset 3px 0 0 rgba(226,165,106,.7);transition:.25s}
+    .project:hover{transform:translateY(-3px);border-color:rgba(226,165,106,.55);background:rgba(110,45,42,.22)}
+    .project strong{display:block;font-family:Fraunces,serif;font-weight:560;margin-bottom:6px;color:#ffe1bf}
+    .project span{display:block;color:#d2c0ab;font-size:14px;line-height:1.55}
+    .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .links a{padding:9px 13px;border-radius:999px;text-decoration:none;color:#f6e2cc;border:1px solid rgba(226,165,106,.28);background:rgba(255,200,140,.05);font-size:13px}
+    .links a:hover{background:rgba(226,165,106,.16)}
+    footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:1px solid rgba(226,165,106,.16);color:#b89b80;font-size:11px;letter-spacing:.14em}
+    #whisper{min-height:1.4em;color:#e7c49a;font-family:Fraunces,serif;font-style:italic}
+    @media(max-width:700px){.columns,.projects{grid-template-columns:1fr}.topline span:first-child{display:none}.hero{padding-top:56px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="caec30a5-26a0-47d2-bc12-53fdb9283ca0"></script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
+  <div class="ground" aria-hidden="true"></div>
+  <div class="shore" aria-hidden="true">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
+      <path d="M0 220 C 180 160, 320 280, 520 210 S 860 120, 1200 200 L1200 400 L0 400 Z" fill="rgba(18,10,8,.55)"/>
+      <path d="M0 250 C 200 210, 420 300, 680 240 S 980 190, 1200 250" fill="none" stroke="rgba(226,165,106,.35)" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
   <main>
-    <div class="topline"><span>İSTANBUL · CONSTANTINOPOLIS</span><span class="seal" aria-hidden="true">E</span><span>PERSONAL ARCHIVE · MMXXVI</span></div>
+    <div class="topline">
+      <span>İstanbul · Constantinopolis</span>
+      <span class="seal" aria-hidden="true">E</span>
+      <span id="clock">Samatya</span>
+    </div>
     <section class="hero" aria-labelledby="name">
       <div class="arch" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <div class="eyebrow">Samatya'nın kıyısında · İstanbul</div>
-        <h1 id="name">Ergin Kaplan</h1>
-        <p class="subtitle">Bağımsız üretici · Ergin Lab</p>
-        <div class="ornament" aria-hidden="true">✧ &nbsp; ϟ &nbsp; ✧</div>
-        <p class="intro">“Bir şehrin gerçek haritası, taşlarının hafızasında saklıdır.”</p>
-        <p>Ben Ergin Kaplan. Tarihin gündelik hayatın içinden hâlâ konuştuğu, geçmişle bugünün iç içe geçtiği İstanbul'da yaşıyorum. Dijital dünyanın ve yazılımın içinde yer alırken, bir yandan da bu kadim şehrin bugüne taşıdığı izleri keşfetmeyi seviyorum. İstanbul'un surları, sarayları, tarihî yapıları ve sokaklarında saklı kalmış hikâyeleri benim için her zaman ayrı bir merak konusu olmuştur.
-
-Çünkü inanıyorum ki bir şehrin ruhu yalnızca taşlarında ve yapılarında değil, geçmişten bugüne taşıdığı yaşanmışlıklarda ve hafızasında saklıdır.</p>
-        <div class="location">S A M A T Y A &nbsp; / &nbsp; 4 1 ° 0 0 ′ N &nbsp; 2 8 ° 5 6 ′ E</div>
-        <a class="gateway" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine geç">
-          <span class="gate-icon" aria-hidden="true">↗</span>
-          <span class="gate-copy"><span class="gate-label">EŞİĞİ GEÇ · ERGİN LAB</span><span class="gate-title">Ana çalışma alanına giriş</span><span class="gate-hint">Projeler, dijital deneyler, açık arşiv ve gece hattı — diğer tarafta.</span></span>
-          <span class="gate-arrow" aria-hidden="true">⟶</span>
-        </a>
+      <div class="eyebrow">Samatya'nın kıyısında · Marmara'ya bakan tepe</div>
+      <h1 id="name">Ergin Kaplan</h1>
+      <p class="subtitle">Bağımsız üretici · Ergin Lab</p>
+      <div class="ornament" aria-hidden="true">· ✦ ·</div>
+      <p class="intro">“Bir şehrin gerçek haritası, taşlarının hafızasında saklıdır.”</p>
+      <p class="story">Ben Ergin Kaplan. Tarihin gündelik hayatın içinden hâlâ konuştuğu, geçmişle bugünün iç içe geçtiği İstanbul'da yaşıyorum. Dijital dünyanın ve yazılımın içinde yer alırken, bir yandan da bu kadim şehrin bugüne taşıdığı izleri keşfetmeyi seviyorum. İstanbul'un surları, sarayları, tarihî yapıları ve sokaklarında saklı kalmış hikâyeleri benim için her zaman ayrı bir merak konusu olmuştur.</p>
+      <p class="story">Çünkü inanıyorum ki bir şehrin ruhu yalnızca taşlarında ve yapılarında değil, geçmişten bugüne taşıdığı yaşanmışlıklarda ve hafızasında saklıdır.</p>
+      <div class="meta-row">
+        <span class="pill">41°00′ N · 28°56′ E</span>
+        <span class="pill" id="light">Akşam ışığı</span>
+        <span class="pill" id="moon">Ay</span>
       </div>
+      <a class="gateway" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine geç">
+        <span class="gate-icon" aria-hidden="true">↗</span>
+        <span class="gate-copy">
+          <span class="gate-label">Eşiği geç · Ergin Lab</span>
+          <span class="gate-title">Ana çalışma alanına giriş</span>
+          <span class="gate-hint">Projeler, dijital deneyler, açık arşiv ve gece hattı — diğer tarafta.</span>
+        </span>
+        <span class="gate-arrow" aria-hidden="true">→</span>
+      </a>
     </section>
     <section class="section columns">
-      <div><div class="section-kicker">01 / KİŞİSEL NOT</div><h2>Taşın hafızası, kodun ihtimali.</h2><p>Üretimlerim; web geliştirme, tarayıcı tabanlı araçlar, etkileşimli deneyler ve görselleştirmeler etrafında şekilleniyor. Bir yandan da Konstantinopolis'in katmanlarını, Bizans mimarisini, eski sur hatlarını, sarayları ve şehrin görünür-görünmez tarihini takip ediyorum.</p><p>Bu sayfa, kim olduğuma ve üzerinde çalıştığım dünyalara açılan kişisel bir kapı.</p></div>
-      <div><div class="section-kicker">02 / İLGİ ALANLARI</div><h2>İzini sürdüklerim.</h2><p>Geçmiş ile geleceğin birbirine değdiği yerler.</p><div class="interests"><span>Bizans tarihi</span><span>Konstantinopolis</span><span>Samatya</span><span>Şehir surları</span><span>Tarihî mimari</span><span>Yazılım</span><span>Dijital tasarım</span><span>Gökyüzü atlasları</span></div></div>
+      <div>
+        <div class="kicker">01 / Kişisel not</div>
+        <h2>Taşın hafızası, kodun ihtimali.</h2>
+        <p>Üretimlerim; web geliştirme, tarayıcı tabanlı araçlar, etkileşimli deneyler ve görselleştirmeler etrafında şekilleniyor. Bir yandan da Konstantinopolis'in katmanlarını, Bizans mimarisini, eski sur hatlarını, sarayları ve şehrin görünür-görünmez tarihini takip ediyorum.</p>
+        <p>Bu sayfa, kim olduğuma ve üzerinde çalıştığım dünyalara açılan kişisel bir kapı.</p>
+        <p id="whisper"></p>
+      </div>
+      <div>
+        <div class="kicker">02 / İlgi alanları</div>
+        <h2>İzini sürdüklerim.</h2>
+        <p>Geçmiş ile geleceğin birbirine değdiği yerler.</p>
+        <div class="interests">
+          <span>Bizans tarihi</span><span>Konstantinopolis</span><span>Samatya</span><span>Şehir surları</span>
+          <span>Tarihî mimari</span><span>Yazılım</span><span>Dijital tasarım</span><span>Gökyüzü atlasları</span>
+        </div>
+      </div>
     </section>
     <section class="section">
-      <div class="section-kicker">03 / SEÇİLMİŞ ÇALIŞMALAR</div><h2>Üretim masası.</h2>
+      <div class="kicker">03 / Seçilmiş çalışmalar</div>
+      <h2>Üretim masası.</h2>
       <div class="projects">
         <a class="project" href="/samatya-sky/"><strong>Samatya Topos</strong><span>Samatya'dan gökyüzüne açılan etkileşimli astronomi atlası.</span></a>
         <a class="project" href="/performance-lab/"><strong>Performance Lab</strong><span>Algoritmalar, ölçüm ve tarayıcı performansı deneyleri.</span></a>
@@ -142,7 +201,8 @@
       </div>
     </section>
     <section class="section">
-      <div class="section-kicker">04 / DIŞ BAĞLANTILAR</div><h2>Diğer izler.</h2>
+      <div class="kicker">04 / Dış bağlantılar</div>
+      <h2>Diğer izler.</h2>
       <nav class="links" aria-label="Ergin Kaplan sosyal bağlantıları">
         <a href="https://github.com/eerrgin" rel="me noopener">GitHub ↗</a>
         <a href="https://www.instagram.com/kaplanergin34" rel="me noopener">Instagram ↗</a>
@@ -152,7 +212,44 @@
         <a href="/ergin-kaplan/en/" lang="en" hreflang="en">English profile ↗</a>
       </nav>
     </section>
-    <footer><span>ERGİN KAPLAN · SAMATYA / İSTANBUL</span><span>ERGİN LAB · KİŞİSEL ARŞİV</span></footer>
+    <footer>
+      <span>Ergin Kaplan · Samatya / İstanbul</span>
+      <span>Ergin Lab · Kişisel arşiv</span>
+    </footer>
   </main>
+  <script>
+    (function () {
+      var glow = document.getElementById("glow");
+      document.addEventListener("pointermove", function (e) {
+        glow.style.left = e.clientX + "px";
+        glow.style.top = e.clientY + "px";
+      }, {passive:true});
+      function tick() {
+        var now = new Date(new Date().toLocaleString("en-US", {timeZone:"Europe/Istanbul"}));
+        var h = now.getHours(), m = String(now.getMinutes()).padStart(2,"0");
+        document.getElementById("clock").textContent = "Samatya " + String(h).padStart(2,"0") + ":" + m;
+        var name = h < 6 ? "Gece nöbeti" : h < 9 ? "Şafak" : h < 12 ? "Sabah" : h < 16 ? "Öğle" : h < 19 ? "İkindi" : h < 22 ? "Akşam" : "Gece";
+        document.getElementById("light").textContent = name;
+      }
+      function moon() {
+        var lp = 2551443, now = Date.now() / 1000, newMoon = Date.UTC(1970,0,7,20,35,0) / 1000;
+        var phase = ((now - newMoon) % lp) / lp;
+        var names = ["yeni ay","hilal","ilk dördün","şişkin ay","dolunay","şişkin ay","son dördün","ince hilal"];
+        document.getElementById("moon").textContent = names[Math.floor(phase * 8) % 8];
+      }
+      var lines = [
+        "Sur hattı hâlâ rüzgârı yönlendirir.",
+        "Samatya'da akşam, önce denizde kararır.",
+        "Kod da bir tür duvar örgüsüdür: taş taş.",
+        "Konstantinopolis katman katman okunur.",
+        "Gece, şehrin en dürüst saatidir."
+      ];
+      var i = 0, w = document.getElementById("whisper");
+      function say(){ w.textContent = lines[i++ % lines.length]; }
+      tick(); moon(); say();
+      setInterval(tick, 30000);
+      setInterval(say, 7000);
+    })();
+  </script>
 </body>
 </html>
