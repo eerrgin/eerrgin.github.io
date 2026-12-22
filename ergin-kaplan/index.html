@@ -125,6 +125,18 @@
     #clock{text-transform:none;letter-spacing:.08em}
 
     .profile-shot{width:min(430px,100%);margin:28px auto 26px;padding:10px;border:1px solid rgba(197,43,57,.42);border-radius:22px;background:linear-gradient(145deg,rgba(197,43,57,.15),rgba(138,169,151,.07));box-shadow:0 22px 58px rgba(0,0,0,.46),inset 0 0 0 1px rgba(255,255,255,.035)}
+    .gateway{max-width:850px;min-height:112px;margin:36px auto 0;padding:26px 30px;gap:22px;border-radius:22px;border-color:rgba(197,43,57,.58);background:linear-gradient(110deg,rgba(125,39,48,.58),rgba(31,17,16,.88) 52%,rgba(70,91,76,.3));box-shadow:0 22px 58px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+    .gateway:hover{transform:translateY(-4px);border-color:rgba(224,87,98,.9);box-shadow:0 28px 68px rgba(0,0,0,.5),0 0 32px rgba(197,43,57,.1)}
+    .gate-icon{width:62px;height:70px;font-size:27px}
+    .gate-label{font-size:12px;letter-spacing:.24em}
+    .gate-title{font-size:clamp(23px,3vw,31px);letter-spacing:.015em}
+    .gate-hint{font-size:14px}
+    .gate-arrow{font-size:28px}
+    .photo-entry{display:block;border-radius:14px;outline-offset:5px}
+    .photo-entry img{transition:transform .35s ease,filter .35s ease}
+    .photo-entry:hover img{transform:scale(1.018);filter:brightness(1.08) saturate(1)}
+    .photo-entry:focus-visible,.gateway:focus-visible{outline:2px solid #d75a63;outline-offset:5px}
+    .archive-photo-entry{width:100%;min-width:0}
     .profile-shot img{display:block;width:100%;height:auto;max-height:560px;aspect-ratio:4/5;object-fit:contain;object-position:center;border-radius:14px;background:rgba(4,7,11,.72);filter:saturate(.88) contrast(1.035)}
     .profile-shot figcaption{padding:11px 5px 3px;color:#aeb8b4;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-align:left}
     .archive-frame{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(220px,.95fr);align-items:center;gap:clamp(20px,4vw,42px);margin-top:22px;padding:clamp(14px,2.5vw,26px);border:1px solid rgba(197,43,57,.22);border-radius:22px;background:linear-gradient(115deg,rgba(28,16,12,.82),rgba(8,12,16,.78));box-shadow:0 18px 44px rgba(0,0,0,.25)}
@@ -144,6 +156,7 @@
       .archive-frame img{width:100%;height:auto;max-height:500px;aspect-ratio:4/5;object-fit:contain}
       .archive-copy{padding:4px 3px 8px}
     }
+    @media(max-width:700px){.gateway{min-height:100px;margin:28px auto 0;padding:20px 16px;gap:14px}.gate-icon{width:50px;height:58px;font-size:23px}.gate-title{font-size:23px}.gate-hint{font-size:13px}.gate-arrow{font-size:23px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.ground{transform:none!important}}
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="caec30a5-26a0-47d2-bc12-53fdb9283ca0"></script>
@@ -168,8 +181,10 @@
       <div class="eyebrow">Marmara'ya bakan tepe · Constantinopolis</div>
       <h1 id="name">Ergin Kaplan</h1>
       <figure class="profile-shot">
-        <img src="/photos/1.jpg" alt="Ergin Kaplan — kişisel portre" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
-        <figcaption>01 / Profil kaydı</figcaption>
+        <a class="photo-entry" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine git">
+          <img src="/photos/1.jpg" alt="Ergin Kaplan — Ergin Lab ana sitesine git" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
+        </a>
+        <figcaption>01 / Profil kaydı · Ana siteye geçiş</figcaption>
       </figure>
       <p class="subtitle">Bağımsız üretici · Ergin Lab</p>
       <div class="ornament" aria-hidden="true">· ✦ ·</div>
@@ -185,8 +200,8 @@
         <span class="gate-icon" aria-hidden="true">↗</span>
         <span class="gate-copy">
           <span class="gate-label">Eşiği geç · Ergin Lab</span>
-          <span class="gate-title">Ana çalışma alanına giriş</span>
-          <span class="gate-hint">Projeler, dijital deneyler, açık arşiv ve gece hattı — diğer tarafta.</span>
+          <span class="gate-title">ANA SİTEYE GİRİŞ</span>
+          <span class="gate-hint">Ergin Lab · Projeler, sistem çalışmaları, dijital deneyler ve açık kaynak arşivi.</span>
         </span>
         <span class="gate-arrow" aria-hidden="true">→</span>
       </a>
@@ -213,7 +228,9 @@
       <div class="kicker">03 / Görsel arşiv</div>
       <h2 id="archive-title">Kadrajın dışında kalanlar.</h2>
       <div class="archive-frame">
-        <img src="/photos/2.jpg" alt="Ergin Kaplan kişisel arşivinden ikinci fotoğraf" width="1200" height="750" loading="lazy" decoding="async">
+        <a class="photo-entry archive-photo-entry" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine git">
+          <img src="/photos/2.jpg" alt="Ergin Kaplan — Ergin Lab ana sitesine git" width="1200" height="750" loading="lazy" decoding="async">
+        </a>
         <div class="archive-copy">
           <span class="kicker">ERGİN LAB · FIELD NOTES</span>
           <h3>Dijital üretim, gerçek hayatın içinden.</h3>
