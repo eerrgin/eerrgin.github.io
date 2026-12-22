@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a17">
+<meta name="description" content="Ergin Kaplan Linux Engineering Path: terminal, Bash, Python, C, system administration, networking, security, kernel concepts and practical labs.">
+<title>Linux Engineering Path — Ergin Kaplan</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1210;--surface:#131d19;--surface2:#192720;--line:#2c4036;--text:#edf2ec;--muted:#aab9ae;--mint:#b5dfc4;--gold:#e6c18a;--blue:#a9cddd;--red:#df9c89;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0,#1d3b2d 0,transparent 34rem),radial-gradient(ellipse at 92% 20%,#1b2b32 0,transparent 30rem),var(--bg);color:var(--text);font:15px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--mint);text-underline-offset:3px}a:hover{color:#fff}code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.shell{width:min(1120px,calc(100% - 36px));margin:auto}.top{height:3px;background:linear-gradient(90deg,var(--mint),#628f72 55%,transparent)}header{padding:34px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{font:11px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.96;letter-spacing:-.07em;margin:17px 0;max-width:900px}h1 em{font-family:Georgia,serif;font-weight:400;color:var(--mint)}.intro{max-width:780px;color:#c3d0c7;font-size:clamp(1rem,2vw,1.15rem)}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pill{font:10px ui-monospace,monospace;color:var(--muted);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:17px 0}nav a{font-size:12px;text-decoration:none;border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--muted)}nav a:hover{border-color:#638d74;color:var(--mint)}
+section{padding:30px 0;border-bottom:1px solid var(--line)}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.head h2{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.05;letter-spacing:-.05em;margin:6px 0}.head p{max-width:560px;color:var(--muted);font-size:13px;margin:0}.label{font:10px ui-monospace,monospace;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.panel,.card{background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--r);padding:19px;min-width:0}.panel h3{font-size:1.2rem;margin:4px 0 9px}.panel p{color:var(--muted);font-size:13px}.code{background:#080e0c;border:1px solid #2d4237;border-radius:11px;padding:14px;overflow:auto;color:#dceee1;font:12px/1.7 ui-monospace,monospace;white-space:pre}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{display:flex;flex-direction:column;min-height:172px}.card:hover{border-color:#6a947b;transform:translateY(-2px);transition:.18s}.card .num{font:10px ui-monospace,monospace;letter-spacing:.12em;color:var(--gold)}.card h3{font-size:1.04rem;line-height:1.3;margin:8px 0}.card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 13px}.card a{margin-top:auto;font:11px ui-monospace,monospace;text-decoration:none}.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.toolbar input{flex:1 1 250px;background:#0b1310;border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);font:13px system-ui}.toolbar button{background:#16231c;border:1px solid var(--line);border-radius:10px;color:var(--mint);padding:8px 11px;font:10px ui-monospace,monospace;cursor:pointer}.toolbar button[aria-pressed=true]{background:#2b4737;border-color:var(--mint)}.count{font:11px ui-monospace,monospace;color:var(--muted)}.callout{border:1px solid #4d6b55;background:linear-gradient(120deg,#192b20,#15221d);border-radius:var(--r);padding:19px;margin:14px 0}.callout strong{color:var(--mint)}.callout p{color:#c0d0c4;margin:6px 0 0;font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:66px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}.step .n{font:11px ui-monospace,monospace;color:var(--gold)}.step h3{margin:0 0 4px;font-size:1rem}.step p{margin:0;color:var(--muted);font-size:12px}.warning{border-left:3px solid var(--gold);padding:10px 13px;background:#1d1a13;color:#d8c9ae;font-size:12px;border-radius:0 8px 8px 0;margin-top:14px}.ref-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ref-list a{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;text-decoration:none;font-size:12px}.small{font-size:11px;color:#8ea196}footer{padding:26px 0 40px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr}.head{display:block}.head p{margin-top:9px}}@media(max-width:560px){.shell{width:calc(100% - 24px)}header{padding-top:24px}.grid,.two,.ref-list{grid-template-columns:1fr}.card{min-height:0}.step{grid-template-columns:48px 1fr;padding:12px}.head h2{font-size:1.8rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header><div class="shell">
+<p class="eyebrow">ERGİN KAPLAN / SYSTEMS ENGINEERING</p>
+<h1>Linux <em>Engineering</em><br>Path</h1>
+<p class="intro">Windows'tan Linux'a geçişi yalnızca masaüstünü değiştirmek olarak görme. Bu yol; terminalde rahat çalışmayı, Bash/Python/C ile araç geliştirmeyi, sistemin içini okuyup sorun çözmeyi ve güvenli biçimde yönetmeyi öğretmek için tasarlandı.</p>
+<div class="meta"><span class="pill">14 ÖĞRENME MODÜLÜ</span><span class="pill">BASH · PYTHON · C</span><span class="pill">GÜVENLİ LABORATUVAR</span><span class="pill">CC BY 4.0 / MIT</span></div>
+<nav><a href="#baslangic">İlk oturum</a><a href="#mufredat">Müfredat</a><a href="#ornekler">Kod örnekleri</a><a href="#windows">Windows'tan geçiş</a><a href="#projeler">Bitirme projeleri</a><a href="#kaynaklar">Resmî kaynaklar</a></nav>
+</div></header>
+<main class="shell">
+<section id="baslangic">
+<div class="head"><div><p class="label">00 / First boot</p><h2>Önce gözlemle. Sonra değiştir.</h2></div><p>İlk gün sistemde değişiklik yapmadan Linux'un hangi dağıtım ve çekirdek üzerinde çalıştığını, kaynakların nasıl göründüğünü öğren.</p></div>
+<div class="hero-grid">
+<div class="panel"><p class="label">READ-ONLY STARTER</p><h3>İlk terminal turu</h3>
+<pre class="code">cat /etc/os-release
+uname -a
+id
+pwd
+ls -la
+df -hT
+free -h
+ps -eo pid,ppid,comm,%cpu,%mem --sort=-%cpu | head</pre>
+<p>Bu komutlar sistem durumunu okur. Çıktıyı kaydetmeden önce kullanıcı adı, host, IP ve özel dosya yollarını temizle.</p>
+</div>
+<div class="panel"><p class="label">LAB SETUP</p><h3>Güvenli çalışma alanı</h3>
+<p>Debian/Ubuntu tabanlı bir VM ile başla. Snapshot al, normal kullanıcıyla çalış, örnek veriyi yalnızca kendi ev dizininde tut. İkinci aşamada Fedora ile paket ve servis farklarını karşılaştır.</p>
+<pre class="code">mkdir -p "$HOME/linux-lab"/{input,output,bin,notes}
+printf 'alpha\nbeta\ngamma\n' > "$HOME/linux-lab/input/sample.txt"
+sha256sum "$HOME/linux-lab/input/sample.txt"</pre>
+<p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/00-lab-guvenligi.md">Güvenli laboratuvar rehberi ↗</a></p>
+</div>
+</div>
+<div class="callout"><strong>Hedef seviye:</strong><p>Komutları çalıştırmanın ötesinde, bir servisin neden başlamadığını günlüklerden bulabilmek; bir ağ hatasını katmanlarına ayırabilmek; Bash/Python/C ile küçük CLI araçları yazıp test edebilmek; yedek alıp geri yükleyebilmek; sistemin güven sınırlarını açıklayabilmek.</p></div>
+<div class="warning">İlk aşamada sudo, disk biçimlendirme, bootloader, firewall ve çekirdek modülü değişikliği yok. Bu konular yalnızca geri alınabilir sanal makinede, adım adım ve geri dönüş planıyla uygulanır.</div>
+</section>
+<section id="mufredat">
+<div class="head"><div><p class="label">01 / Curriculum</p><h2>14 modül, tek mühendislik rotası</h2></div><p>Modüller sıralı ilerler. Her biri açıklama, komut örneği, alıştırma ve ileri görev içerir. Arama kutusuyla konu bulabilirsin.</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Modül, konu veya teknoloji ara…" aria-label="Müfredat içinde ara"><button data-filter="all" aria-pressed="true">TÜMÜ</button><button data-filter="foundation" aria-pressed="false">TEMEL</button><button data-filter="admin" aria-pressed="false">SİSTEM</button><button data-filter="developer" aria-pressed="false">GELİŞTİRME</button><button data-filter="advanced" aria-pressed="false">İLERİ</button></div>
+<p class="count" id="count" aria-live="polite">14 modül</p>
+<div class="grid" id="modules">
+<article class="card" data-category="foundation" data-search="lab güvenlik sanal makine snapshot yedek geri alma"><span class="num">00 / FOUNDATION</span><h3>Güvenli Linux laboratuvarı</h3><p>VM, snapshot, test kullanıcısı, örnek veri ve değişiklik öncesi geri dönüş planı.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/00-lab-guvenligi.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="foundation" data-search="bash shell terminal quoting pipe exit status stdin stdout"><span class="num">01 / FOUNDATION</span><h3>Kabuk ve komut modeli</h3><p>Terminal/shell ayrımı, yollar, quoting, yönlendirme, pipe ve dönüş kodları.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/01-kabuk-ve-komut-modeli.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="foundation" data-search="filesystem inode mount chmod permissions user group acl"><span class="num">02 / FOUNDATION</span><h3>Dosya sistemi ve izinler</h3><p>inode, hard/symbolic link, mount, rwx, umask, ACL ve capabilities.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/02-dosya-sistemi-ve-izinler.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="foundation" data-search="grep sed awk regex text processing pipeline csv json jq"><span class="num">03 / FOUNDATION</span><h3>Metin ve veri akışları</h3><p>grep, sort, uniq, awk, sed, regex, JSON/CSV ve pipeline hata yönetimi.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/03-metin-ve-veri-akislari.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="admin" data-search="process pid signal systemd journal services logs cpu memory"><span class="num">04 / SYSTEMS</span><h3>Süreçler ve systemd</h3><p>PID/PPID, sinyaller, jobs, servis unit'leri, journal ve kaynak gözlemi.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/04-surecler-ve-systemd.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="admin" data-search="storage filesystem ext4 btrfs xfs mount backup restore disk inode"><span class="num">05 / SYSTEMS</span><h3>Depolama ve dosya sistemleri</h3><p>Block device, bölüm, mount, ext4/XFS/Btrfs, kapasite ve geri yükleme.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/05-depolama-ve-dosya-sistemleri.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="admin" data-search="network ip dns route tcp udp sockets ssh tls openssl"><span class="num">06 / SYSTEMS</span><h3>Ağ ve uzaktan erişim</h3><p>IP, route, DNS, TCP/UDP, socket, SSH anahtarı ve TLS doğrulaması.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/06-ag-ve-uzaktan-erisim.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="admin" data-search="apt dnf rpm apk packages signatures repositories sbom provenance"><span class="num">07 / SYSTEMS</span><h3>Paketler ve yazılım güveni</h3><p>APT/DNF/RPM/APK, depo, imza, sürüm politikası, SBOM ve provenance.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/07-paketler-ve-yazilim-guveni.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="developer" data-search="bash scripting shellcheck trap temporary files tests automation"><span class="num">08 / DEVELOPMENT</span><h3>Bash ile otomasyon</h3><p>Güvenli script iskeleti, hata kodları, trap, NUL güvenli dosya işleme ve test.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/08-bash-ile-otomasyon.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="developer" data-search="python c gcc compiler gdb unittest argparse cli development"><span class="num">09 / DEVELOPMENT</span><h3>Python ve C geliştirme</h3><p>Python CLI, venv, unittest; C17, derleyici uyarıları, GDB ve strace.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/09-python-ve-c-gelistirme.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="advanced" data-search="debugging performance proc sys perf strace vmstat iostat metrics"><span class="num">10 / ADVANCED</span><h3>Hata ayıklama ve performans</h3><p>journal, /proc, /sys, strace, perf ve tekrar üretilebilir ölçüm metodolojisi.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/10-hata-ayiklama-ve-performans.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="advanced" data-search="kernel namespaces cgroups containers rootless ebpf syscall"><span class="num">11 / ADVANCED</span><h3>İzolasyon ve çekirdek</h3><p>Kullanıcı/kernel alanı, sistem çağrıları, namespaces, cgroups, rootless konteyner ve eBPF.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/11-izolasyon-ve-cekirdek.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="advanced" data-search="security least privilege ssh backup incident response threat model"><span class="num">12 / ADVANCED</span><h3>Güvenlik, yedek ve olay müdahalesi</h3><p>Tehdit modeli, en az ayrıcalık, güncelleme, yedekleme ve kurtarma.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/12-guvenlik-yedek-olay.md">MODÜLÜ AÇ ↗</a></article>
+<article class="card" data-category="advanced" data-search="capstone final project workstation engineering kit cli tool test json"><span class="num">13 / CAPSTONE</span><h3>Linux Workstation Engineering Kit</h3><p>Salt-okunur sistem raporu üreten, test edilen, gizlilik odaklı CLI bitirme projesi.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/13-bitirme-projesi.md">PROJEYİ AÇ ↗</a></article>
+</div>
+</section>
+<section id="ornekler">
+<div class="head"><div><p class="label">02 / Code bench</p><h2>Terminalde kod yazmaya başla.</h2></div><p>Komutları kopyalamak yerine ne yaptığını anla; normal girdi, hatalı girdi ve boş girdiyle test et.</p></div>
+<div class="two">
+<div class="panel"><p class="label">BASH / SAFE INVENTORY</p><h3>Bir dizini say</h3><pre class="code">bash ornekler/dizin-raporu.sh "$HOME"</pre><p>Betik salt okunur; yalnızca bir dizinin ilk seviyesindeki dosya, dizin ve diğer girdileri sayar. Boşluk içeren dosya adlarını NUL ayracıyla işler.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/ornekler/dizin-raporu.sh">Bash kaynak kodu ↗</a></div>
+<div class="panel"><p class="label">PYTHON / JSON REPORT</p><h3>Sistem özetini üret</h3><pre class="code">python3 ornekler/linux_env_report.py --json
+python3 -m unittest discover -s ornekler -p 'test_*.py' -v</pre><p>Rapor hostname, kullanıcı adı veya ağ adresi toplamaz. Birim testleri os-release ayrıştırmasını kontrol eder.</p><a href="https://github.com/eerrgin/ergin-linux-lab/tree/main/ornekler">Python ve C örnekleri ↗</a></div>
+</div>
+<div class="callout"><strong>C geliştirme:</strong><p>GCC/Clang ile C17 programı derle; <code>-Wall -Wextra -Wpedantic</code> uyarılarını temizle; GDB ile adım adım incele; strace ile sistem çağrılarını gözlemle. Derleme örnekleri ve kodlar <a href="https://github.com/eerrgin/ergin-linux-lab/tree/main/ornekler">örnekler dizininde</a>.</p></div>
+</section>
+<section id="windows">
+<div class="head"><div><p class="label">03 / Migration</p><h2>Windows'u bırakmadan önce kontrol et.</h2></div><p>Linux'a geçiş bir gecede verilmiş bir karar değil; iş akışının ve donanımın doğrulanmasıdır.</p></div>
+<div class="steps">
+<div class="step"><div class="n">STEP 01</div><div><h3>Uygulama envanteri</h3><p>Günlük kullandığın programları listele. Yerel Linux sürümü, web sürümü, açık kaynak alternatif veya VM ihtiyacını belirle.</p></div></div>
+<div class="step"><div class="n">STEP 02</div><div><h3>Donanım testi</h3><p>Wi-Fi, Bluetooth, GPU, yazıcı, kamera, ses, uyku/uyanma ve harici ekranı canlı USB veya VM dışında gerçek donanım testinde doğrula.</p></div></div>
+<div class="step"><div class="n">STEP 03</div><div><h3>Dosya ve yedek</h3><p>Belgeler, fotoğraflar, tarayıcı profilleri, parola kasası, SSH anahtarları ve lisanslı iş dosyaları için ayrı yedek planı oluştur.</p></div></div>
+<div class="step"><div class="n">STEP 04</div><div><h3>Günlük iş akışı</h3><p>Tarayıcı, ofis dosyaları, geliştirme ortamı, video toplantı, oyun ve özel çevre birimi senaryolarını tek tek dene.</p></div></div>
+<div class="step"><div class="n">STEP 05</div><div><h3>Geri dönüş ve geçiş</h3><p>Yedek geri yüklenmeden ve kritik uygulamalar doğrulanmadan Windows bölümünü silme. İlk kurulumda çift açılış veya ayrı disk tercih edilebilir.</p></div></div>
+</div>
+</section>
+<section id="projeler">
+<div class="head"><div><p class="label">04 / Engineering projects</p><h2>Öğrendiklerini gerçek projeye dönüştür.</h2></div><p>Bitirme projesi için bu görevlerden birini seç. Her projede test, sınırlama, güvenlik notu ve tekrar üretilebilir kurulum bulunmalı.</p></div>
+<div class="grid">
+<article class="card"><span class="num">PROJECT 01</span><h3>Linux Workstation Engineering Kit</h3><p>Dağıtım, kernel, disk, bellek ve süreç özetini JSON/metin olarak üreten salt-okunur CLI aracı.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/13-bitirme-projesi.md">GÖREV TANIMI ↗</a></article>
+<article class="card"><span class="num">PROJECT 02</span><h3>Service Failure Gym</h3><p>Yalnızca yerel test servisi için timeout, hatalı yapılandırma ve kontrollü kapanma senaryoları.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/docs/ileri-yol.md">İLERİ PROJE ROTASI ↗</a></article>
+<article class="card"><span class="num">PROJECT 03</span><h3>Supply-Chain Ledger</h3><p>Paket adı, sürüm, kaynak, lisans, imza durumu ve SBOM bilgilerini kaydeden envanter.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/docs/lisans-ve-kaynak.md">KAYNAK POLİTİKASI ↗</a></article>
+<article class="card"><span class="num">PROJECT 04</span><h3>Kernel Atlas</h3><p>Bir programın dosya erişimlerini ve sistem çağrılarını sürüm sabitleyerek açıklayan araştırma defteri.</p><a href="https://github.com/eerrgin/Kodlarin-Derin-Analizi/blob/main/systems/linux.md">KERNEL İNCELEMESİ ↗</a></article>
+<article class="card"><span class="num">PROJECT 05</span><h3>Rootless Runtime Lab</h3><p>Namespaces, cgroups, mount ve ağ izolasyonunu rootless konteynerde karşılaştır.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/11-izolasyon-ve-cekirdek.md">İZOLASYON MODÜLÜ ↗</a></article>
+<article class="card"><span class="num">PROJECT 06</span><h3>OS Architecture Atlas</h3><p>Linux'u Windows, BSD ve diğer sistem aileleriyle mimari düzeyde karşılaştır.</p><a href="https://github.com/eerrgin/OS-Atlas/tree/main/docs/03-linux">OS-ATLAS LINUX ↗</a></article>
+</div>
+</section>
+<section id="kaynaklar">
+<div class="head"><div><p class="label">05 / Reference desk</p><h2>Resmî belgelerle doğrula.</h2></div><p>Bu eğitimdeki metin ve örnekler özgün hazırlanmıştır. Harici kaynaklar daha derin okuma ve teknik doğrulama içindir; kopyalanmış ders metni değildir.</p></div>
+<div class="ref-list">
+<a href="https://docs.kernel.org/">Linux Kernel Documentation ↗</a>
+<a href="https://www.debian.org/doc/manuals/debian-reference/">Debian Reference ↗</a>
+<a href="https://ubuntu.com/desktop/docs/en/26.04/tutorial/the-linux-command-line-for-beginners/">Ubuntu Command Line ↗</a>
+<a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash Manual ↗</a>
+<a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">GNU Coreutils Manual ↗</a>
+<a href="https://man7.org/linux/man-pages/">Linux man-pages ↗</a>
+<a href="https://www.freedesktop.org/software/systemd/man/latest/">systemd Manual ↗</a>
+<a href="https://docs.python.org/3/">Python Documentation ↗</a>
+<a href="https://gcc.gnu.org/onlinedocs/">GCC Documentation ↗</a>
+<a href="https://spdx.org/licenses/">SPDX License List ↗</a>
+</div>
+<p class="warning">Lisans notu: Özgün eğitim metinleri CC BY 4.0, özgün kod örnekleri MIT lisanslıdır. Linux çekirdeği, dağıtım paketleri ve üçüncü taraf bileşenler kendi lisanslarına tabidir. “Açık lisans” telif hakkının yok olması anlamına gelmez.</p>
+<p class="small">İçerik deposu: <a href="https://github.com/eerrgin/ergin-linux-lab">Ergin Linux Lab</a> · Tarih ve temel bilgiler: <a href="https://github.com/eerrgin/Linux-Temel-Kullanim-Tarihi">Linux Temel Kullanım ve Tarih</a> · Mimari: <a href="https://github.com/eerrgin/OS-Atlas/tree/main/docs/03-linux">OS-Atlas</a> · Çekirdek kod analizi: <a href="https://github.com/eerrgin/Kodlarin-Derin-Analizi/blob/main/systems/linux.md">Kodların Derin Analizi</a></p>
+</section>
+</main>
+<footer><div class="shell"><p class="eyebrow">ERGİN KAPLAN · LINUX ENGINEERING PATH</p><p>Komutu bilmek başlangıçtır. Sistemi açıklayabilmek mühendisliktir.</p><p><a href="https://eerrgin.github.io/">Ana site</a> · <a href="https://github.com/eerrgin/ergin-linux-lab">GitHub</a></p></div></footer>
+<script>
+(function(){
+ const search=document.getElementById('search');
+ const cards=[...document.querySelectorAll('#modules .card')];
+ const buttons=[...document.querySelectorAll('[data-filter]')];
+ const count=document.getElementById('count');
+ let active='all';
+ function render(){
+  const q=search.value.trim().toLocaleLowerCase('tr');
+  let visible=0;
+  cards.forEach(card=>{
+   const match=(active==='all'||card.dataset.category===active)&&(!q||(card.dataset.search+' '+card.textContent).toLocaleLowerCase('tr').includes(q));
+   card.hidden=!match;if(match)visible++;
+  });
+  count.textContent=visible+' / '+cards.length+' modül';
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  active=button.dataset.filter;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  render();
+ }));
+ search.addEventListener('input',render);render();
+})();
+</script>
+</body>
+</html>
