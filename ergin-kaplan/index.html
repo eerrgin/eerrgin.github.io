@@ -136,6 +136,14 @@
     .archive-index{display:inline-block;margin-top:20px;color:#c52b39;font-size:10px;letter-spacing:.2em}
     @media(max-width:700px){.columns,.projects{grid-template-columns:1fr}.topline span:first-child{display:none}.hero{padding-top:56px}}
     @media(max-width:700px){.ground{background-position:58% center;background-size:auto 100%}}
+    @media(max-width:700px){
+      .hero{padding-left:8px;padding-right:8px}
+      .profile-shot{width:100%;max-width:430px;margin:24px auto;padding:8px}
+      .profile-shot img{width:100%;height:auto;max-height:520px;aspect-ratio:4/5;object-fit:contain}
+      .archive-frame{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
+      .archive-frame img{width:100%;height:auto;max-height:500px;aspect-ratio:4/5;object-fit:contain}
+      .archive-copy{padding:4px 3px 8px}
+    }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.ground{transform:none!important}}
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="caec30a5-26a0-47d2-bc12-53fdb9283ca0"></script>
