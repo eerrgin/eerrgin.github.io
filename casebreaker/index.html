@@ -1,0 +1,3593 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIGERK — Human vs AI | Ergin Lab</title>
+<style>
+  :root {
+    --ink: #e7dcc4;
+    --dim: #9a8d76;
+    --bg: #12110f;
+    --panel: #1b1916;
+    --line: #3a342c;
+    --blood: #8e2f2a;
+    --good: #7d9a72;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+    min-height: 100%;
+    background-image: radial-gradient(ellipse at top, #221e1a 0%, #12110f 55%);
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
+  header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+  h1 { font-weight: 500; letter-spacing: 0.22em; font-size: 22px; margin: 0; }
+  .sub { color: var(--dim); font-size: 13px; letter-spacing: 0.08em; margin-top: 6px; }
+  .meta { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11px; color: var(--dim); text-align: right; line-height: 1.6; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .bar label { display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: var(--dim); letter-spacing: 0.08em; }
+  .track { height: 4px; background: #2a261f; margin-top: 6px; }
+  .fill { height: 100%; width: 100%; background: var(--ink); }
+  .fill.bad { background: var(--blood); }
+  .controls, .choices, .end { margin-top: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+    font-family: inherit; font-size: 15px; padding: 8px 12px;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  button.primary { background: #241614; border-color: var(--blood); }
+  .q {
+    margin-top: 22px; font-size: 22px; line-height: 1.35;
+  }
+  .caseid { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--dim); font-size: 12px; letter-spacing: 0.14em; }
+  .choices { display: grid; gap: 8px; }
+  .choices button { text-align: left; line-height: 1.4; }
+  .choices button.right { border-color: var(--good); }
+  .choices button.wrong { border-color: var(--blood); }
+  .note { margin-top: 14px; color: var(--dim); font-size: 16px; line-height: 1.45; min-height: 1.4em; }
+  .whisper { margin-top: 8px; color: #c4b39a; font-style: italic; }
+  footer { margin-top: 36px; color: var(--dim); font-size: 13px; line-height: 1.5; }
+  a { color: var(--ink); }
+  .hidden { display: none; }
+  .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+  .duel-card{border:1px solid var(--line);background:rgba(27,25,22,.78);padding:12px 14px}
+  .duel-card strong{display:flex;justify-content:space-between;gap:8px;font:12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--dim)}
+  .duel-card b{display:block;font:28px ui-monospace,Menlo,monospace;margin-top:8px}
+  .duel-card small{color:var(--dim);line-height:1.45}
+  .duel-track{height:3px;background:#2a261f;margin-top:9px}
+  .duel-track i{display:block;height:100%;width:0;background:var(--good);transition:width .25s}
+  .ai-track i{background:var(--blood)}
+  .eyebrow{color:var(--dim);font:11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+  @media(max-width:560px){.wrap{padding:20px 14px 48px}.bars,.duel{grid-template-columns:1fr}.q{font-size:20px}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>TIGERK <span style="color:var(--blood)">×</span> CASEBREAKER</h1>
+      <div class="sub">HUMAN VS AI &nbsp;·&nbsp; ERGIN LAB / ERGIN KAPLAN</div>
+    </div>
+    <div class="meta" id="filemeta">FILE —<br>UNOPENED</div>
+  </header>
+
+  <div class="bars">
+    <div class="bar"><label><span>CREDIBILITY</span><span id="credn">100</span></label><div class="track"><div class="fill" id="credf"></div></div></div>
+    <div class="bar"><label><span>PRESSURE</span><span id="pressn">0</span></label><div class="track"><div class="fill bad" id="pressf" style="width:0%"></div></div></div>
+  </div>
+
+  <section class="duel" aria-label="İnsan ve yapay zekâ karşılaştırması">
+    <div class="duel-card"><strong><span>HUMAN / SYSTEM EXPERT</span><span>YOU</span></strong><b id="humanScore">0</b><small>Doğru cevap · teknik muhakeme</small><div class="duel-track"><i id="humanTrack"></i></div></div>
+    <div class="duel-card"><strong><span>AI / BENCHMARK</span><span>LOCAL SIM</span></strong><b id="aiScore">0</b><small id="aiStatus">Çevrimdışı rakip hazır · oturum başlamadı</small><div class="duel-track ai-track"><i id="aiTrack"></i></div></div>
+  </section>
+  <div class="controls" id="setup">
+    <p class="eyebrow">EXAMINATION LEVEL</p>
+    <p class="note">Dosyaları çöz, teknik muhakemeni göster ve çevrimdışı AI benchmark rakibiyle karşılaştır. Harici API veya anahtar gerekmez.</p>
+    <div class="row">
+      <select id="rank">
+        <option value="1">Apprentice</option>
+        <option value="2" selected>Field</option>
+        <option value="3">Examiner</option>
+      </select>
+      <select id="desk">
+        <option value="all">All desks</option>
+      </select>
+      <button class="primary" id="open">Open a file</button>
+    </div>
+  </div>
+
+  <div id="room" class="hidden">
+    <div class="caseid" id="caseid"></div>
+    <div class="q" id="prompt"></div>
+    <div class="choices" id="choices"></div>
+    <div class="note" id="note"></div>
+    <div class="whisper" id="whisper"></div>
+    <div class="row" style="margin-top:16px">
+      <button id="next" class="hidden">Next</button>
+      <button id="stop">Close the file</button>
+    </div>
+  </div>
+
+  <div id="ending" class="end hidden">
+    <div class="q" id="verdict"></div>
+    <div class="note" id="summary"></div>
+    <button id="again" style="margin-top:14px">Open another file</button>
+  </div>
+
+  <footer>
+    Lineage of <a href="https://github.com/eerrgin/Tigerk">Tigerk</a>.
+    Yerel çalışma · Harici servise veri gönderilmez · AI rakibi çevrimdışı benchmark simülasyonudur.
+    Original questions, written for this file.
+  </footer>
+</div>
+<script>
+const CASEBREAKER_BANK = [
+  {
+    "q": "What does a context switch actually move?",
+    "c": [
+      "A wiped page cache",
+      "A recompiled copy of the binary",
+      "CPU registers and the program counter",
+      "The entire address space onto disk"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "os",
+    "n": "Execution state moves. The address space stays mapped.",
+    "id": "CB-0001"
+  },
+  {
+    "q": "A fault on an already mapped page usually means what?",
+    "c": [
+      "The opcode was illegal",
+      "The process has no page table",
+      "The page is not currently resident in RAM",
+      "The disk controller has failed"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "os",
+    "n": "The translation exists. The frame does not.",
+    "id": "CB-0002"
+  },
+  {
+    "q": "Why does fork with copy-on-write stay cheap?",
+    "c": [
+      "The parent is frozen until the child exits",
+      "Writes are silently dropped",
+      "Pages stay shared until one side writes",
+      "Every page is copied before the child runs"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "os",
+    "n": "The first store splits the page.",
+    "id": "CB-0003"
+  },
+  {
+    "q": "Which statement about a mutex is accurate?",
+    "c": [
+      "It is only a spin on exactly one core",
+      "It always wakes the oldest waiter",
+      "It grants exclusion, not a fairness promise",
+      "It replaces the scheduler"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "os",
+    "n": "Fairness is policy. Exclusion is the contract.",
+    "id": "CB-0004"
+  },
+  {
+    "q": "Priority inversion is which scene?",
+    "c": [
+      "A low holder blocks a high waiter while a medium task runs",
+      "The scheduler ignores every lock",
+      "Two tasks merely share a nice number",
+      "The high task always steals the lock"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "os",
+    "n": "Raise the holder. Hope is not a protocol.",
+    "id": "CB-0005"
+  },
+  {
+    "q": "How does deadlock differ from starvation?",
+    "c": [
+      "They are the same event",
+      "Starvation happens only on one core",
+      "Deadlock needs exactly three processes",
+      "Deadlock is a wait cycle; starvation can be unfairness without a cycle"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "os",
+    "n": "Look for the cycle before you use the word deadlock.",
+    "id": "CB-0006"
+  },
+  {
+    "q": "Why must a kernel shoot down remote TLB entries?",
+    "c": [
+      "Other cores may still cache a stale translation",
+      "Virtual addresses change every instruction",
+      "The TLB is one register file shared automatically",
+      "Page tables live inside the ALU"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "os",
+    "n": "One core edits the map. The others still trust the old line.",
+    "id": "CB-0007"
+  },
+  {
+    "q": "Demand paging loads a page when?",
+    "c": [
+      "The kernel is compiled",
+      "The process exits",
+      "The page is first touched",
+      "The process is created, in full"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "os",
+    "n": "The working set arrives by fault.",
+    "id": "CB-0008"
+  },
+  {
+    "q": "What is a zombie process?",
+    "c": [
+      "A paused but living task",
+      "A thread still burning CPU",
+      "A socket that cannot close",
+      "A dead child whose status has not been collected"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "os",
+    "n": "The body is gone. The process id card remains.",
+    "id": "CB-0009"
+  },
+  {
+    "q": "What does O_APPEND guarantee among concurrent writers?",
+    "c": [
+      "Only directories may be opened",
+      "Each write lands at the end observed for that write",
+      "The whole filesystem stays locked",
+      "The page cache is disabled"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "os",
+    "n": "The offset update and the write are ordered together.",
+    "id": "CB-0010"
+  },
+  {
+    "q": "Soft realtime versus hard realtime?",
+    "c": [
+      "Soft forbids preemption",
+      "A soft miss degrades; a hard miss is failure",
+      "They are the same contract",
+      "Hard needs no scheduler"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "os",
+    "n": "The difference is the price of being late.",
+    "id": "CB-0011"
+  },
+  {
+    "q": "How does a classic system call cross privilege?",
+    "c": [
+      "User and kernel share one ring by design",
+      "A trap enters the kernel; user mode cannot run privileged operations",
+      "Ring 3 loads a new page table directly",
+      "It is an ordinary jump with no mode change"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "os",
+    "n": "The ring change is the point of the design.",
+    "id": "CB-0012"
+  },
+  {
+    "q": "A data race is?",
+    "c": [
+      "Another name for deadlock",
+      "Any program that uses two threads",
+      "A result that depends on unsynchronized timing",
+      "Only a compiler bug"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "os",
+    "n": "Two actors, one location, no protocol.",
+    "id": "CB-0013"
+  },
+  {
+    "q": "What does mapping a file into memory give you?",
+    "c": [
+      "A second stack",
+      "A bypass of file permissions",
+      "A forced private copy of the whole file before return",
+      "File bytes reached through loads and stores"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "os",
+    "n": "Faults fill frames. The mapping is the promise.",
+    "id": "CB-0014"
+  },
+  {
+    "q": "Why do kernels approximate LRU with a clock hand?",
+    "c": [
+      "A true recency stack is too expensive on every access",
+      "POSIX requires random replacement",
+      "The clock disables paging",
+      "FIFO is proven optimal for every workload"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "os",
+    "n": "One reference bit and a hand beat a perfect list you cannot afford.",
+    "id": "CB-0015"
+  },
+  {
+    "q": "What must a signal handler avoid?",
+    "c": [
+      "Returning at all",
+      "Calls that are not async-signal-safe, such as malloc",
+      "Reading a flag meant for signals",
+      "Existing in the binary"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "os",
+    "n": "You may have interrupted the allocator itself.",
+    "id": "CB-0016"
+  },
+  {
+    "q": "Why is a shared stack across a vfork-style call dangerous?",
+    "c": [
+      "Parent and child run on one stack until exec or exit",
+      "Every page is copied first",
+      "It is the modern meaning of fork",
+      "The MMU is disabled"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "os",
+    "n": "Two instruction streams, one stack.",
+    "id": "CB-0017"
+  },
+  {
+    "q": "A cgroup is best described as?",
+    "c": [
+      "A replacement for syscall filters",
+      "A quota on CPU, memory, or IO for a group",
+      "Memory encryption",
+      "The filesystem journal"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "os",
+    "n": "It limits quantity. It does not by itself prove isolation.",
+    "id": "CB-0018"
+  },
+  {
+    "q": "What does a basic syscall filter see?",
+    "c": [
+      "Syscall numbers and raw arguments, not the meaning of paths",
+      "Every pathname, fully resolved",
+      "Page-table bits",
+      "Packet headers"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "os",
+    "n": "It is a gate on calls, not a story about files.",
+    "id": "CB-0019"
+  },
+  {
+    "q": "Why is the uncontended futex path special?",
+    "c": [
+      "Every lock operation enters the kernel",
+      "Spinning is forbidden",
+      "Locking stays in a user-space atomic",
+      "The futex is an ordinary document file"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "os",
+    "n": "Sleep only when the atomic says someone else is waiting.",
+    "id": "CB-0020"
+  },
+  {
+    "q": "Holding a lock across blocking IO does what?",
+    "c": [
+      "The scheduler deletes the process",
+      "Every waiter stalls for the whole IO",
+      "The lock becomes faster",
+      "IO cannot block while any lock exists"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "os",
+    "n": "Keep the critical section short. Wait outside it.",
+    "id": "CB-0021"
+  },
+  {
+    "q": "Which storage is private to a core by hardware design?",
+    "c": [
+      "The disk",
+      "Its register file",
+      "The last-level cache on many chips",
+      "The kernel file cache as an idea"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "systems",
+    "n": "Registers are private. Much of the memory hierarchy is shared.",
+    "id": "CB-0022"
+  },
+  {
+    "q": "Write-back versus write-through?",
+    "c": [
+      "Write-through skips the cache entirely",
+      "Write-back delays the memory update; write-through updates memory on the store",
+      "Write-back is never visible",
+      "They are identical"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "systems",
+    "n": "Dirty lines are a bill that comes due later.",
+    "id": "CB-0023"
+  },
+  {
+    "q": "False sharing is?",
+    "c": [
+      "Two processes reading one file",
+      "A wrong checksum",
+      "Cores writing different fields that sit on one cache line",
+      "Sharing a lock on purpose"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "systems",
+    "n": "The line bounces even when the logical fields do not overlap.",
+    "id": "CB-0024"
+  },
+  {
+    "q": "MESI Modified means?",
+    "c": [
+      "Every cache holds a clean copy",
+      "The line is invalid",
+      "This cache holds the only fresh copy and memory is stale",
+      "The core may not write"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "systems",
+    "n": "Modified is exclusive and dirty.",
+    "id": "CB-0025"
+  },
+  {
+    "q": "A pipeline stall on a data hazard means?",
+    "c": [
+      "The page table was never installed",
+      "The branch predictor is always wrong",
+      "The disk is full",
+      "An instruction needs a result that is not ready"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "systems",
+    "n": "Forwarding hides some stalls. Not all of them.",
+    "id": "CB-0026"
+  },
+  {
+    "q": "Out-of-order execution must look in order at which point?",
+    "c": [
+      "Only across system calls",
+      "The moment an instruction is decoded",
+      "Retirement of architectural state",
+      "Never"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "systems",
+    "n": "The machine may scramble work. The architecture may not.",
+    "id": "CB-0027"
+  },
+  {
+    "q": "Why may a compiler reorder ordinary stores?",
+    "c": [
+      "Compilers never reorder memory",
+      "The memory model allows it when no synchronization forbids it",
+      "Stores are atomic across cores by grammar",
+      "Only interpreters reorder"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "systems",
+    "n": "Source order is not machine order.",
+    "id": "CB-0028"
+  },
+  {
+    "q": "A memory barrier is for?",
+    "c": [
+      "Flushing the disk",
+      "Allocating a stack",
+      "Stopping compiler and CPU from sliding memory operations across a point",
+      "Encrypting one cache line"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "systems",
+    "n": "Without it, both layers may move your stores.",
+    "id": "CB-0029"
+  },
+  {
+    "q": "NUMA-aware allocation tries to?",
+    "c": [
+      "Pin every thread to CPU 0",
+      "Place memory on the node that will touch it",
+      "Disable caches",
+      "Stripe every page across all nodes always"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "systems",
+    "n": "Remote hits are correct and slow.",
+    "id": "CB-0030"
+  },
+  {
+    "q": "TCP sequence numbers protect against?",
+    "c": [
+      "CPU cache misses",
+      "DNS spoofing by themselves",
+      "Reordered, duplicated, and old segments",
+      "Only loss, and nothing else"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "net",
+    "n": "The receiver rebuilds a byte stream, not a bag of packets.",
+    "id": "CB-0031"
+  },
+  {
+    "q": "Why is a delayed duplicate SYN dangerous without care?",
+    "c": [
+      "It deletes routing tables",
+      "It forces UDP",
+      "It can confuse a connection the peers thought was new",
+      "It disables checksums"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "net",
+    "n": "Old control segments are not true just because they arrive.",
+    "id": "CB-0032"
+  },
+  {
+    "q": "TIME_WAIT exists so that?",
+    "c": [
+      "The server can skip the handshake",
+      "The window stays open forever",
+      "Stray segments from the old connection die before the tuple is reused",
+      "UDP becomes reliable"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "net",
+    "n": "The quiet interval is hygiene, not waste.",
+    "id": "CB-0033"
+  },
+  {
+    "q": "Head-of-line blocking on one TCP stream means?",
+    "c": [
+      "DNS cannot resolve",
+      "Two sockets share a descriptor",
+      "One lost segment stalls delivery of later bytes to the app",
+      "The NIC drops only acknowledgements"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "net",
+    "n": "Later bytes may sit buffered, unreadable, until the hole fills.",
+    "id": "CB-0034"
+  },
+  {
+    "q": "A SYN flood abuses which asymmetry?",
+    "c": [
+      "The server stores state before the client proves it saw the reply",
+      "TLS skips certificates",
+      "UDP becomes ordered",
+      "The client must hash the internet"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "net",
+    "n": "Cookies push that state back onto the client.",
+    "id": "CB-0035"
+  },
+  {
+    "q": "Nagle plus delayed acknowledgements can?",
+    "c": [
+      "Double bandwidth by rule",
+      "Remove checksums",
+      "Disable congestion control",
+      "Insert a quiet pause on small writes"
+    ],
+    "a": 3,
+    "r": 3,
+    "d": "net",
+    "n": "Each side waits for the other to speak.",
+    "id": "CB-0036"
+  },
+  {
+    "q": "Congestion control reacts to?",
+    "c": [
+      "Signs that the path is full, classically loss or delay",
+      "CPU temperature alone",
+      "The size of the local disk",
+      "The document title"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "net",
+    "n": "The window is a guess about the pipe, revised by pain.",
+    "id": "CB-0037"
+  },
+  {
+    "q": "What does NAT change?",
+    "c": [
+      "TCP byte order",
+      "A public DNS name",
+      "Addresses and ports; it does not by itself grant inbound reachability",
+      "Payload encryption"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "net",
+    "n": "Hiding outbound is not an inbound identity.",
+    "id": "CB-0038"
+  },
+  {
+    "q": "Split horizon in distance-vector routing is meant to?",
+    "c": [
+      "Force all traffic through one node forever",
+      "Cut fiber",
+      "Disable hop limits",
+      "Stop advertising a route back to the neighbor that taught it"
+    ],
+    "a": 3,
+    "r": 3,
+    "d": "net",
+    "n": "It kills the simplest loop, not every loop.",
+    "id": "CB-0039"
+  },
+  {
+    "q": "A hop limit exists because?",
+    "c": [
+      "It names a process",
+      "A looping packet must eventually die",
+      "Packets should live forever",
+      "It is a checksum"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "net",
+    "n": "Without a countdown, a loop is immortal.",
+    "id": "CB-0040"
+  },
+  {
+    "q": "UDP gives you?",
+    "c": [
+      "TLS by default",
+      "Datagrams without connection, order, or retransmission",
+      "A reliable byte stream",
+      "The same delivery contract as TCP"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "net",
+    "n": "If you need the missing pieces, you build them.",
+    "id": "CB-0041"
+  },
+  {
+    "q": "Why is the handshake three messages?",
+    "c": [
+      "Firewalls require a prime count",
+      "Each side must hear the other initial sequence before data is trusted",
+      "Two messages cannot fit in a frame",
+      "The third message carries the file"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "net",
+    "n": "Both sequence spaces get confirmed.",
+    "id": "CB-0042"
+  },
+  {
+    "q": "Explicit congestion marks exist so that?",
+    "c": [
+      "Routing stops",
+      "Packets grow",
+      "Endpoints can slow down before loss empties the queue",
+      "UDP becomes TCP"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "net",
+    "n": "A mark is a quieter signal than a hole.",
+    "id": "CB-0043"
+  },
+  {
+    "q": "A content cache mostly wins by?",
+    "c": [
+      "Disabling transport security",
+      "Removing DNS",
+      "Recompiling the browser",
+      "Serving from a copy near the client"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "net",
+    "n": "It cuts distance and origin load.",
+    "id": "CB-0044"
+  },
+  {
+    "q": "In the common web case, transport security authenticates?",
+    "c": [
+      "The server, through a certificate chain the client already trusts",
+      "Only the keyboard",
+      "The DNS expiry",
+      "The nearest switch"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "net",
+    "n": "The name on the certificate must be the name you asked for.",
+    "id": "CB-0045"
+  },
+  {
+    "q": "Forward secrecy means?",
+    "c": [
+      "A password is never typed",
+      "Later theft of a long-term key does not reveal past session keys",
+      "Packets have no headers",
+      "Certificates never expire"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "net",
+    "n": "Ephemeral keys die with the session.",
+    "id": "CB-0046"
+  },
+  {
+    "q": "A health check proves?",
+    "c": [
+      "That the probe you wrote succeeded",
+      "Full product correctness",
+      "That the schema is wise",
+      "Disk durability"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "net",
+    "n": "A green light is only as wide as the probe.",
+    "id": "CB-0047"
+  },
+  {
+    "q": "Anycast delivers a packet to?",
+    "c": [
+      "Every instance, always",
+      "Whichever instance routing considers nearest for that address",
+      "A random process on the laptop",
+      "Only local broadcasts"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "net",
+    "n": "Routing picks. The socket does not fan out.",
+    "id": "CB-0048"
+  },
+  {
+    "q": "A large UDP datagram can vanish on a healthy path because?",
+    "c": [
+      "One lost fragment drops the whole datagram",
+      "UDP retries inside the protocol",
+      "Ethernet forbids more than 100 bytes",
+      "Routers only enlarge packets"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "net",
+    "n": "Fragmentation is all or nothing.",
+    "id": "CB-0049"
+  },
+  {
+    "q": "A stale DNS answer lingers because?",
+    "c": [
+      "Clients ignore expiry always",
+      "UDP cannot carry DNS",
+      "Resolvers cache it until the expiry you published",
+      "The root zone is rewritten each query"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "net",
+    "n": "The expiry is also how long a mistake may live.",
+    "id": "CB-0050"
+  },
+  {
+    "q": "Linearizability adds which demand beyond sequential consistency?",
+    "c": [
+      "Ignoring single-object history",
+      "Real-time order between non-overlapping calls",
+      "Permission for any interleaving",
+      "A rule only about CPU caches"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "dist",
+    "n": "If call A finishes before call B starts, A is ordered first.",
+    "id": "CB-0051"
+  },
+  {
+    "q": "Quorum reads and writes are paired so that?",
+    "c": [
+      "Clocks replace data",
+      "A read hits at least one replica that saw the latest acknowledged write",
+      "Every replica must be up",
+      "Leaders are illegal"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "dist",
+    "n": "The intersection is the proof.",
+    "id": "CB-0052"
+  },
+  {
+    "q": "A majority-log entry is committed when?",
+    "c": [
+      "An election timer fires with no votes",
+      "A majority has stored it and the leader learns that fact",
+      "The client retries once",
+      "One follower replies"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "dist",
+    "n": "Majority durability, then the commit mark moves.",
+    "id": "CB-0053"
+  },
+  {
+    "q": "Split brain means?",
+    "c": [
+      "A disk with two file partitions",
+      "A balanced tree",
+      "Two partitions both believe they are authoritative",
+      "A clean failover"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "dist",
+    "n": "Fence the old writer or it will keep writing.",
+    "id": "CB-0054"
+  },
+  {
+    "q": "An idempotency key lets a client?",
+    "c": [
+      "Skip authentication",
+      "Compress the body",
+      "Retry without applying the effect twice",
+      "Elect a leader"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "dist",
+    "n": "The server remembers the first outcome and repeats it.",
+    "id": "CB-0055"
+  },
+  {
+    "q": "At-least-once delivery implies?",
+    "c": [
+      "Order is guaranteed by the phrase",
+      "Exactly one execution for free",
+      "Retries do not exist",
+      "Duplicates can happen, so the consumer must tolerate them"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "dist",
+    "n": "If you retry, you may double. Design for that.",
+    "id": "CB-0056"
+  },
+  {
+    "q": "Effectively-once side effects usually come from?",
+    "c": [
+      "Disabling retries",
+      "Any queue product label",
+      "Idempotence plus remembering duplicates, not from magic queues",
+      "At-most-once delivery alone"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "dist",
+    "n": "The phrase hides a protocol.",
+    "id": "CB-0057"
+  },
+  {
+    "q": "A lease beats a permanent lock during a partition because?",
+    "c": [
+      "It needs no time bound",
+      "It expires even if the holder vanishes",
+      "It lasts one nanosecond by law",
+      "It is identical to a lock that never expires"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "dist",
+    "n": "Time is the backstop when the holder cannot speak.",
+    "id": "CB-0058"
+  },
+  {
+    "q": "Vector clocks track?",
+    "c": [
+      "Wall time treated as unquestioned truth",
+      "One integer for a whole cluster",
+      "Causal ancestry across actors",
+      "Free disk space"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "dist",
+    "n": "If neither vector dominates, the writes were concurrent.",
+    "id": "CB-0059"
+  },
+  {
+    "q": "A merge-only replicated type chooses?",
+    "c": [
+      "Refusal to merge",
+      "Progress without waiting, under a merge you defined ahead of time",
+      "One global lock",
+      "Linearizability of every keystroke"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "dist",
+    "n": "Pick the merge before the partition, not during it.",
+    "id": "CB-0060"
+  },
+  {
+    "q": "During a network partition you cannot simultaneously keep?",
+    "c": [
+      "Disks and power",
+      "Packets and cables",
+      "Leaders and logs as files",
+      "Total availability and linear consistency for the same data"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "dist",
+    "n": "The sharp clause is during the partition.",
+    "id": "CB-0061"
+  },
+  {
+    "q": "Two-phase commit can block when?",
+    "c": [
+      "Nobody has prepared yet",
+      "The store is read only",
+      "The coordinator dies after participants have prepared",
+      "Clocks differ by a nanosecond"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "dist",
+    "n": "Prepared participants may wait without a bound.",
+    "id": "CB-0062"
+  },
+  {
+    "q": "A fencing token stops?",
+    "c": [
+      "All disk IO",
+      "Clients from reading",
+      "An old leader from writing after a newer leader exists",
+      "Log compaction"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "dist",
+    "n": "Storage rejects a token older than the one it has already honored.",
+    "id": "CB-0063"
+  },
+  {
+    "q": "Backpressure means?",
+    "c": [
+      "Adding threads without a bound",
+      "Slowing producers when consumers fall behind",
+      "Deleting the database",
+      "Stretching every timeout to infinity"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "dist",
+    "n": "A bounded queue is a finite no.",
+    "id": "CB-0064"
+  },
+  {
+    "q": "Wall-clock order across machines is a trap because?",
+    "c": [
+      "Clocks jump and skew; causality is not a timestamp",
+      "Time sync makes order perfect",
+      "Packets carry true time",
+      "CPUs share one crystal worldwide"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "dist",
+    "n": "Treat clocks as hints. Treat the log as truth.",
+    "id": "CB-0065"
+  },
+  {
+    "q": "Gossip spreads state by?",
+    "c": [
+      "One broadcast that cannot fail",
+      "Periodic exchange with a few peers, converging by probability",
+      "Locking every node",
+      "One shared disk"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "dist",
+    "n": "Epidemic spread has no single throat.",
+    "id": "CB-0066"
+  },
+  {
+    "q": "A blue-green cutover reduces risk by?",
+    "c": [
+      "Changing the schema with both writers unversioned",
+      "Editing the live process in place",
+      "Moving traffic onto a second full stack you can abandon",
+      "Skipping checks"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "dist",
+    "n": "Keep the old color alive until the new one earns the traffic.",
+    "id": "CB-0067"
+  },
+  {
+    "q": "An online schema change prefers?",
+    "c": [
+      "Dropping the column before new code ships",
+      "Locking the table for the whole rewrite as the first resort",
+      "Two incompatible writers with no version",
+      "Expand, migrate, then contract, so both code versions overlap"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "dist",
+    "n": "The expand step is what lets both versions live.",
+    "id": "CB-0068"
+  },
+  {
+    "q": "A circuit breaker opens so that?",
+    "c": [
+      "The first success is ignored",
+      "Callers fail fast instead of piling onto a failing dependency",
+      "Certificates renew",
+      "Idle CPU trips it"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "dist",
+    "n": "Stop knocking on a door that is already on fire.",
+    "id": "CB-0069"
+  },
+  {
+    "q": "Tail latency is dominated by?",
+    "c": [
+      "The average alone",
+      "The fastest core",
+      "The slowest attempts, not the median",
+      "DNS expiry only"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "dist",
+    "n": "People remember the slow tail.",
+    "id": "CB-0070"
+  },
+  {
+    "q": "A B-tree node is sized for?",
+    "c": [
+      "One CPU register",
+      "A network header only",
+      "A storage page, so one fetch returns many keys",
+      "A single bit"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "Fat nodes keep the tree short.",
+    "id": "CB-0071"
+  },
+  {
+    "q": "Read committed prevents?",
+    "c": [
+      "Every phantom",
+      "Every lost update with no further mechanism",
+      "Reading another transaction uncommitted writes",
+      "Clock skew"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "Dirty reads are out. Phantoms can remain.",
+    "id": "CB-0072"
+  },
+  {
+    "q": "A phantom read is?",
+    "c": [
+      "A torn integer",
+      "A backup file",
+      "Rows that appear in a repeated range because of a concurrent insert",
+      "A crashed disk"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "The predicate matches a new row the second time.",
+    "id": "CB-0073"
+  },
+  {
+    "q": "A write-ahead log lets recovery?",
+    "c": [
+      "Rebuild the language",
+      "Skip durability forever",
+      "Replay committed records that never reached the data pages",
+      "Ignore commits"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "The log is the truth that hits storage first.",
+    "id": "CB-0074"
+  },
+  {
+    "q": "Why force the log to storage before acknowledging commit?",
+    "c": [
+      "A crash must not forget a commit the client was told succeeded",
+      "Because queries require a sleep",
+      "To avoid indexes",
+      "To speed up analytic scans"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "db",
+    "n": "The acknowledgement is a promise. The promise needs durable bytes.",
+    "id": "CB-0075"
+  },
+  {
+    "q": "A covering index lets a query?",
+    "c": [
+      "Skip permissions",
+      "Avoid locks in every isolation level",
+      "Disable the planner",
+      "Answer from the index without visiting the table"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "db",
+    "n": "If every needed column is in the index, the heap stays dark.",
+    "id": "CB-0076"
+  },
+  {
+    "q": "Normalization reduces?",
+    "c": [
+      "Update anomalies caused by duplicated facts",
+      "Durability",
+      "The need for every join in all designs",
+      "All indexes"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "db",
+    "n": "One fact lives in one place. Joins are the price.",
+    "id": "CB-0077"
+  },
+  {
+    "q": "Denormalizing is justified when?",
+    "c": [
+      "Primary keys feel decorative",
+      "There are no readers",
+      "A hot read is cheap enough to pay for on every write",
+      "You want stricter consistency for free"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "Duplication is a trade, not a style.",
+    "id": "CB-0078"
+  },
+  {
+    "q": "Optimistic concurrency detects conflict?",
+    "c": [
+      "By encrypting the row",
+      "Never, because last write wins silently in every engine",
+      "Only when the database is created",
+      "At write time, using a version, instead of locking through human think time"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "db",
+    "n": "Detect the clash. Do not hold the row while a person stares.",
+    "id": "CB-0079"
+  },
+  {
+    "q": "A serializable result matches?",
+    "c": [
+      "Socket accept order",
+      "Some serial order of the committed transactions",
+      "Any interleaving including dirty data",
+      "Alphabetical query text"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "db",
+    "n": "Equivalent to serial. Not necessarily executed serially.",
+    "id": "CB-0080"
+  },
+  {
+    "q": "Under multiversion reads, readers usually?",
+    "c": [
+      "Observe uncommitted sibling writes",
+      "See a snapshot and do not block writers",
+      "Lock every row they view",
+      "Disable indexes"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "db",
+    "n": "Old versions remain until no snapshot needs them.",
+    "id": "CB-0081"
+  },
+  {
+    "q": "A lost update is?",
+    "c": [
+      "A long log",
+      "Two read-modify-writes overlap and one store erases the other",
+      "A disk failure",
+      "A select that returns nothing"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "db",
+    "n": "Both believed they had seen the same old value.",
+    "id": "CB-0082"
+  },
+  {
+    "q": "Hash indexes excel at?",
+    "c": [
+      "Unanchored prefix search",
+      "Sorted range scans",
+      "Equality lookup",
+      "Producing a total order"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "Ranges want an ordered structure.",
+    "id": "CB-0083"
+  },
+  {
+    "q": "Vacuum or compaction exists because?",
+    "c": [
+      "The log is decorative",
+      "Indexes cannot be built otherwise",
+      "The engine must restart daily",
+      "Old versions and tombstones must be reclaimed"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "db",
+    "n": "When snapshots end, their baggage should end too.",
+    "id": "CB-0084"
+  },
+  {
+    "q": "A foreign key rejects?",
+    "c": [
+      "A row that points at a missing parent",
+      "A slow query plan",
+      "A partition",
+      "Cleartext"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "db",
+    "n": "The engine refuses the orphan.",
+    "id": "CB-0085"
+  },
+  {
+    "q": "A shard key fails when?",
+    "c": [
+      "The hash spreads evenly",
+      "Almost all traffic lands on one shard",
+      "There is only trivia load",
+      "Reads are uniformly cached and keys are diverse"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "db",
+    "n": "The key is a load decision disguised as a column.",
+    "id": "CB-0086"
+  },
+  {
+    "q": "In two-phase locking the growing phase means?",
+    "c": [
+      "Locks are acquired and not yet released",
+      "Each statement drops its locks immediately yet serializability always holds",
+      "Only shared locks appear at the end",
+      "No locks exist"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "db",
+    "n": "Release too early and serializability can vanish.",
+    "id": "CB-0087"
+  },
+  {
+    "q": "Write skew under snapshot isolation is?",
+    "c": [
+      "One row locked twice",
+      "Two transactions write different rows and together break a rule both snapshots thought held",
+      "A torn log",
+      "A backup overlapping a query"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "db",
+    "n": "Each snapshot looked legal. The pair is not.",
+    "id": "CB-0088"
+  },
+  {
+    "q": "A clustered index stores?",
+    "c": [
+      "Table rows in the order of that index",
+      "Only a RAM copy of keys",
+      "All rows in one hash bucket",
+      "No way to have a primary key"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "db",
+    "n": "In that design the leaf is the table.",
+    "id": "CB-0089"
+  },
+  {
+    "q": "A database checkpoint is?",
+    "c": [
+      "Deletion of the log while transactions run",
+      "Only a user backup file",
+      "A mark after which recovery need not replay the entire history",
+      "An index rebuild by definition"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "db",
+    "n": "Recovery starts at the last safe mark.",
+    "id": "CB-0090"
+  },
+  {
+    "q": "A lexer produces?",
+    "c": [
+      "A register allocation",
+      "Tokens",
+      "A finished machine-code binary",
+      "A running process"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "compilers",
+    "n": "Characters come in. Classified words go out.",
+    "id": "CB-0091"
+  },
+  {
+    "q": "A parser turns tokens into?",
+    "c": [
+      "A network packet",
+      "A structured tree according to the grammar",
+      "Microcode with no structure",
+      "A page table"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "compilers",
+    "n": "The grammar becomes shape.",
+    "id": "CB-0092"
+  },
+  {
+    "q": "An ambiguous grammar means?",
+    "c": [
+      "Types must be dynamic",
+      "Some input has two different trees",
+      "Every program is invalid",
+      "The lexer rejects spaces"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "compilers",
+    "n": "Two trees means the meaning is not chosen yet.",
+    "id": "CB-0093"
+  },
+  {
+    "q": "Static typing reports mismatches?",
+    "c": [
+      "Only after a production crash",
+      "Only inside the ALU",
+      "Before execution, from declared or inferred types",
+      "Never, by definition"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "compilers",
+    "n": "The bill arrives at build time.",
+    "id": "CB-0094"
+  },
+  {
+    "q": "Tail-call elimination reuses?",
+    "c": [
+      "The heap for every integer",
+      "Only the instruction cache",
+      "The current frame for a call in tail position",
+      "Disk pages"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "compilers",
+    "n": "Recursion then need not grow a useless stack.",
+    "id": "CB-0095"
+  },
+  {
+    "q": "Graph coloring allocation gives different registers to?",
+    "c": [
+      "Every constant zero",
+      "Values that are never alive together",
+      "Comments",
+      "Live ranges that overlap"
+    ],
+    "a": 3,
+    "r": 3,
+    "d": "compilers",
+    "n": "Alive together means they cannot share a register.",
+    "id": "CB-0096"
+  },
+  {
+    "q": "Static single assignment means?",
+    "c": [
+      "Memory is untyped",
+      "The program has one block",
+      "Each name is assigned once, and merges use phi functions",
+      "Branches are forbidden"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "compilers",
+    "n": "One definition per name makes dataflow honest.",
+    "id": "CB-0097"
+  },
+  {
+    "q": "Inlining helps and can hurt because?",
+    "c": [
+      "Binaries always shrink",
+      "Call overhead drops, but code can bloat and miss in the instruction cache",
+      "There is no tradeoff at all",
+      "Optimization is disabled"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "compilers",
+    "n": "A larger body can be a slower program.",
+    "id": "CB-0098"
+  },
+  {
+    "q": "A collector treats as live whatever is reachable from?",
+    "c": [
+      "Every byte ever allocated",
+      "The disk journal",
+      "Roots such as stacks, registers, and globals",
+      "Random heap addresses"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "compilers",
+    "n": "If no root can name it, the program cannot either.",
+    "id": "CB-0099"
+  },
+  {
+    "q": "A moving collector can?",
+    "c": [
+      "Free live objects first",
+      "Compact live objects and then fix the pointers",
+      "Ignore roots",
+      "Never relocate, despite the name"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "compilers",
+    "n": "You pay with a pause or a barrier.",
+    "id": "CB-0100"
+  },
+  {
+    "q": "A JIT compiles a hot path because?",
+    "c": [
+      "Source must never be parsed",
+      "Disk is faster than the CPU",
+      "Types are forbidden",
+      "Interpretation starts cheap and native code repeats cheap"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "compilers",
+    "n": "Wait until a path proves it is hot.",
+    "id": "CB-0101"
+  },
+  {
+    "q": "Linking resolves?",
+    "c": [
+      "Only comments",
+      "CPU microcode",
+      "Symbolic references into final addresses",
+      "DNS names"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "compilers",
+    "n": "Object files still speak names. The linker assigns numbers.",
+    "id": "CB-0102"
+  },
+  {
+    "q": "Address space randomization moves?",
+    "c": [
+      "The source text",
+      "A user password",
+      "Where modules land in virtual memory",
+      "TCP sequences inside the compiler"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "compilers",
+    "n": "A fixed address is a gift to an exploit.",
+    "id": "CB-0103"
+  },
+  {
+    "q": "Writing past the end of a buffer corrupts?",
+    "c": [
+      "Only a CPU flag, by definition",
+      "Whatever was placed next in memory",
+      "The compiler binary, always",
+      "Nothing, because pages always trap every overflow"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "compilers",
+    "n": "The language size was a rule the raw store did not enforce.",
+    "id": "CB-0104"
+  },
+  {
+    "q": "Undefined behavior is dangerous because?",
+    "c": [
+      "The compiler may assume it never happens and delete checks that would catch it",
+      "It always traps politely",
+      "It only changes comments",
+      "It is a documented error code"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "compilers",
+    "n": "The optimizer believes the promise, then deletes the test.",
+    "id": "CB-0105"
+  },
+  {
+    "q": "Inlining a virtual call is hard when?",
+    "c": [
+      "The stack is infinite",
+      "The target depends on the dynamic type",
+      "Linkers forbid calls",
+      "Tokens are ambiguous"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "compilers",
+    "n": "Prove the type and the call becomes ordinary.",
+    "id": "CB-0106"
+  },
+  {
+    "q": "Loop-invariant motion moves?",
+    "c": [
+      "Every exception into a constructor",
+      "Every load into the loop",
+      "Work that does not change per iteration out of the loop",
+      "IO onto the hottest path"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "compilers",
+    "n": "Do once what the loop would repeat.",
+    "id": "CB-0107"
+  },
+  {
+    "q": "A calling convention fixes?",
+    "c": [
+      "Source variable names",
+      "The license text",
+      "Diagnostic colors",
+      "Saved registers, argument placement, and stack shape"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "compilers",
+    "n": "Caller and callee must agree or the return is fiction.",
+    "id": "CB-0108"
+  },
+  {
+    "q": "Dead-code elimination removes?",
+    "c": [
+      "Rare but reachable checks you still need",
+      "Code that cannot change observable results",
+      "Comments only",
+      "Any long function"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "compilers",
+    "n": "Unreachable luggage can go.",
+    "id": "CB-0109"
+  },
+  {
+    "q": "A loop bounds check can be hoisted when?",
+    "c": [
+      "The language has no arrays",
+      "The CPU has no predictor",
+      "The compiler proves the index stays inside for every iteration",
+      "Optimization is off"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "compilers",
+    "n": "One proof before the loop beats a check on every pass.",
+    "id": "CB-0110"
+  },
+  {
+    "q": "Password storage should use?",
+    "c": [
+      "The username repeated",
+      "Reversible encryption whose key sits beside the ciphertext",
+      "A slow salted password hash",
+      "A fast checksum with no salt"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "security",
+    "n": "Speed belongs to the attacker.",
+    "id": "CB-0111"
+  },
+  {
+    "q": "A unique salt stops?",
+    "c": [
+      "All phishing",
+      "Timing leaks",
+      "Identical passwords from sharing one stored hash, and reuse of public precomputed tables",
+      "Injection"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "security",
+    "n": "Same password, different salt, different stored value.",
+    "id": "CB-0112"
+  },
+  {
+    "q": "Query injection is?",
+    "c": [
+      "A slow plan",
+      "A backup",
+      "Untrusted text becoming syntax",
+      "A missing index"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "security",
+    "n": "Bind the data. Do not paste it into the sentence.",
+    "id": "CB-0113"
+  },
+  {
+    "q": "Script injection in a page is?",
+    "c": [
+      "A routing loop",
+      "A disk cipher",
+      "Untrusted text running as code in someone else browser",
+      "Only a CPU erratum"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "security",
+    "n": "Encode for the context you are emitting.",
+    "id": "CB-0114"
+  },
+  {
+    "q": "Cross-site request forgery uses the browser to?",
+    "c": [
+      "Send the user cookies on an action the user did not intend",
+      "Fill the disk",
+      "Break address randomization",
+      "Steal a CPU transport key"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "security",
+    "n": "The cookie rides along. The intention did not.",
+    "id": "CB-0115"
+  },
+  {
+    "q": "Least privilege means?",
+    "c": [
+      "Run everything as administrator",
+      "Delete logs to feel safer",
+      "Share one root key",
+      "Give a task only the rights it needs, only while it needs them"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "security",
+    "n": "A stolen token should open a drawer, not the building.",
+    "id": "CB-0116"
+  },
+  {
+    "q": "A check-then-use gap on a file is?",
+    "c": [
+      "The thing you checked can change before you act",
+      "A scheduler name",
+      "A hash collision by design",
+      "A transport version"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "security",
+    "n": "Between the look and the use, the name can point elsewhere.",
+    "id": "CB-0117"
+  },
+  {
+    "q": "A capability beats a guessable path when?",
+    "c": [
+      "It is copied into every log",
+      "It is world readable and permanent",
+      "Holding it is the right, and a chosen string does not forge it",
+      "Anyone can rebuild it from a name they pick"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "security",
+    "n": "Possession, not a guessable name.",
+    "id": "CB-0118"
+  },
+  {
+    "q": "Compare secrets in constant time so that?",
+    "c": [
+      "Disks fragment less",
+      "Public sorting gets faster",
+      "Animations stay smooth",
+      "Timing does not reveal how long a prefix matched"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "security",
+    "n": "Returning early publishes a prefix.",
+    "id": "CB-0119"
+  },
+  {
+    "q": "Padding oracles show that?",
+    "c": [
+      "Logs should store raw passwords",
+      "A distinct error for bad padding becomes a decryption aid",
+      "Padding is only visual",
+      "Block chaining cannot fail"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "security",
+    "n": "A yes or no on padding will be asked again and again.",
+    "id": "CB-0120"
+  },
+  {
+    "q": "Pinning a certificate trades?",
+    "c": [
+      "Name service for port numbers",
+      "Resistance to a rogue new certificate for pain when a real one rotates",
+      "Nothing at all",
+      "Password storage"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "security",
+    "n": "You froze trust. Rotation now needs a plan.",
+    "id": "CB-0121"
+  },
+  {
+    "q": "A signed request resists replay if?",
+    "c": [
+      "Plain HTTP is treated as enough",
+      "The signature covers a nonce or expiry the verifier enforces",
+      "It covers only the word POST",
+      "Nonces are ignored and clocks are ignored"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "security",
+    "n": "A signature without freshness is a recording.",
+    "id": "CB-0122"
+  },
+  {
+    "q": "Path traversal is?",
+    "c": [
+      "An index",
+      "A faster directory listing",
+      "A path that escapes the root through parent segments or absolute tricks",
+      "A backup format"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "security",
+    "n": "Resolve it, then check it still lives under the jail.",
+    "id": "CB-0123"
+  },
+  {
+    "q": "A secret committed to source history is?",
+    "c": [
+      "Fine if the filename looks dull",
+      "Encrypted by version control automatically",
+      "Safe once the repo is set private",
+      "Already copied to everyone who cloned that history"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "security",
+    "n": "History is a backup you do not fully control.",
+    "id": "CB-0124"
+  },
+  {
+    "q": "Rate limits slow down?",
+    "c": [
+      "Online guessing and sheer volume",
+      "An already stolen hash dump, by themselves",
+      "Microarchitectural leaks",
+      "Every logic bug"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "security",
+    "n": "They hinder the live attacker. They do not unleak a dump.",
+    "id": "CB-0125"
+  },
+  {
+    "q": "Prefer an allowlist when?",
+    "c": [
+      "You hope to name every evil string",
+      "The legal inputs are few and known",
+      "The input is arbitrary code on purpose",
+      "Surprise is the goal"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "security",
+    "n": "Say what you accept. The refusal set is infinite.",
+    "id": "CB-0126"
+  },
+  {
+    "q": "Log injection is?",
+    "c": [
+      "Untrusted input inserting fake records, often through newlines",
+      "A slow disk",
+      "Clock skew",
+      "Index fragmentation"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "security",
+    "n": "A newline inside a name becomes a second event.",
+    "id": "CB-0127"
+  },
+  {
+    "q": "Keys and session tokens need?",
+    "c": [
+      "A loop counter",
+      "A cryptographic random source",
+      "A public checksum",
+      "The clock alone"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "security",
+    "n": "Predictable randomness is a secret you published.",
+    "id": "CB-0128"
+  },
+  {
+    "q": "A foreign site drawing over your controls is stopped by?",
+    "c": [
+      "Refusing to be framed",
+      "Publishing the DNS password",
+      "Flushing the page cache",
+      "Loading a kernel module"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "security",
+    "n": "Your button must not wear another costume.",
+    "id": "CB-0129"
+  },
+  {
+    "q": "Dependency risk means?",
+    "c": [
+      "Your own ten lines are the whole threat",
+      "Lockfiles are superstition",
+      "Code you did not write can change underneath a build",
+      "Review is useless because hardware is always hostile"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "security",
+    "n": "Pin what you build. Know who can publish.",
+    "id": "CB-0130"
+  },
+  {
+    "q": "One threshold neuron can separate?",
+    "c": [
+      "Only photographs",
+      "Linearly separable labels, not XOR by itself",
+      "Every boolean function including XOR alone",
+      "Nothing, because weights are decorative"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "tigerk",
+    "n": "AND and OR pass this wall. XOR does not, until a hidden layer exists.",
+    "id": "CB-0131"
+  },
+  {
+    "q": "XOR needs a hidden layer because?",
+    "c": [
+      "Loss cannot be written",
+      "No single straight cut separates the true corners",
+      "The labels are random noise",
+      "Bias is illegal"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "tigerk",
+    "n": "One line fails. A bend made by a hidden layer can succeed.",
+    "id": "CB-0132"
+  },
+  {
+    "q": "Squared error pulls on a prediction by?",
+    "c": [
+      "A fixed random constant",
+      "The squared gap between output and target",
+      "Layer count, ignoring data",
+      "The sign of the learning rate alone"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "tigerk",
+    "n": "Punish distance. That is the whole of this loss.",
+    "id": "CB-0133"
+  },
+  {
+    "q": "Gradient descent steps a weight?",
+    "c": [
+      "By adding the raw input with no scaling",
+      "By copying the label into the weight",
+      "Opposite the gradient of the loss",
+      "By shuffling samples into the parameter"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "tigerk",
+    "n": "Move downhill. The sign is the method.",
+    "id": "CB-0134"
+  },
+  {
+    "q": "A learning rate that is far too large?",
+    "c": [
+      "Always lands on the global minimum in one update",
+      "Freezes every weight at zero",
+      "Steps past the valley and can diverge",
+      "Removes the need for samples"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "tigerk",
+    "n": "The slope is local. A huge step leaves the neighborhood.",
+    "id": "CB-0135"
+  },
+  {
+    "q": "Backpropagation is?",
+    "c": [
+      "A relational join",
+      "A second forward pass with random signs",
+      "Storage of every sample",
+      "The chain rule from the loss back to each weight"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Each layer needs its local derivative and the gradient from above.",
+    "id": "CB-0136"
+  },
+  {
+    "q": "A bias lets the boundary?",
+    "c": [
+      "Disable the activation",
+      "Spin with no effect",
+      "Shift, instead of being forced through the origin",
+      "Replace every weight"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "tigerk",
+    "n": "Without bias the cut must pass through zero.",
+    "id": "CB-0137"
+  },
+  {
+    "q": "Vanishing gradients show up when?",
+    "c": [
+      "The first batch loss is exactly zero by law",
+      "Repeated small derivatives erase the signal in early layers",
+      "The set has one row, always",
+      "No activation is used, always"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "tigerk",
+    "n": "Early weights stop hearing the loss.",
+    "id": "CB-0138"
+  },
+  {
+    "q": "On the negative side, a ReLU unit has gradient?",
+    "c": [
+      "One",
+      "The input itself",
+      "Zero",
+      "A class probability"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "A unit that never goes positive can stay silent.",
+    "id": "CB-0139"
+  },
+  {
+    "q": "Softmax is the tool when?",
+    "c": [
+      "You need a file format",
+      "Classes are exclusive and should form a distribution",
+      "You need a convolution",
+      "You need one unbounded real number"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "tigerk",
+    "n": "The outputs compete.",
+    "id": "CB-0140"
+  },
+  {
+    "q": "Overfitting looks like?",
+    "c": [
+      "Identical loss on every split by definition of the word",
+      "A model with zero parameters",
+      "Refusing to fit the training rows",
+      "Training loss keeps falling while unseen data gets worse"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "tigerk",
+    "n": "The net memorized the room, not the rule.",
+    "id": "CB-0141"
+  },
+  {
+    "q": "A validation split exists so?",
+    "c": [
+      "The model may train on the test set",
+      "Gradients become integers",
+      "You notice overfitting before the final untouched test",
+      "Labels can be taken from filenames"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "tigerk",
+    "n": "Once the test set tunes you, it is no longer a test.",
+    "id": "CB-0142"
+  },
+  {
+    "q": "An L2 penalty pushes weights?",
+    "c": [
+      "Toward infinity",
+      "Onto the labels exactly",
+      "Toward smaller magnitudes",
+      "Out of the graph"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "It is a tax on size.",
+    "id": "CB-0143"
+  },
+  {
+    "q": "Dropout during training?",
+    "c": [
+      "Deletes the dataset",
+      "Hides units at random so the net cannot lean on one of them",
+      "Sets the learning rate to zero",
+      "Must drop those same units at inference with no correction"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Inference uses the full net, with the usual scale correction.",
+    "id": "CB-0144"
+  },
+  {
+    "q": "A convolution shares weights so?",
+    "c": [
+      "One local detector runs at every position",
+      "Every pixel owns an unrelated weight",
+      "Translation must change the detector",
+      "The image collapses to a scalar at once"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "tigerk",
+    "n": "A detector should fire wherever the pattern sits.",
+    "id": "CB-0145"
+  },
+  {
+    "q": "An embedding is?",
+    "c": [
+      "A zip of the source",
+      "A learned vector placing discrete items in a continuous space",
+      "An untrained one-hot with no further map",
+      "A relational index"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Nearness in that space is the meaning you hope for.",
+    "id": "CB-0146"
+  },
+  {
+    "q": "Cross-entropy on a wrong confident class is?",
+    "c": [
+      "A measure of disk use",
+      "Always zero",
+      "A heavy penalty",
+      "Independent of the probability"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Saying 0.99 on the wrong class is expensive.",
+    "id": "CB-0147"
+  },
+  {
+    "q": "Early stopping watches?",
+    "c": [
+      "Training loss alone, forever",
+      "The wall clock with no metric",
+      "How many files the repo contains",
+      "Held-out loss, and halts when that rises while training loss still falls"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Stop when unseen data stops agreeing.",
+    "id": "CB-0148"
+  },
+  {
+    "q": "Accuracy under class imbalance can?",
+    "c": [
+      "Ignore the majority by definition",
+      "Look excellent for a model that always predicts the majority",
+      "Force gradients to vanish",
+      "Become undefined whenever one class is larger"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "tigerk",
+    "n": "If almost every label is negative, the lazy guess looks brilliant.",
+    "id": "CB-0149"
+  },
+  {
+    "q": "Data leakage is?",
+    "c": [
+      "A small learning rate",
+      "A short epoch count",
+      "A hint from outside the training moment hiding in a feature or the split",
+      "A missing bias"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "The test must stay in the future relative to every choice.",
+    "id": "CB-0150"
+  },
+  {
+    "q": "Initializing every weight to zero causes?",
+    "c": [
+      "Hidden units to stay symmetric and learn the same update",
+      "The best possible deep network",
+      "Data to become optional",
+      "Loss to ignore parameters"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Break symmetry or the siblings remain clones.",
+    "id": "CB-0151"
+  },
+  {
+    "q": "Precision asks?",
+    "c": [
+      "How deep the net is",
+      "What the learning rate is",
+      "Of the cases you called positive, how many truly were",
+      "Of the real positives, how many you caught"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Recall asks the other question. Do not swap them.",
+    "id": "CB-0152"
+  },
+  {
+    "q": "A confusion matrix shows?",
+    "c": [
+      "Disk consumption",
+      "Which classes are mistaken for which",
+      "Version history",
+      "Only one accuracy number"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "tigerk",
+    "n": "A single accuracy can hide a class you always miss.",
+    "id": "CB-0153"
+  },
+  {
+    "q": "Gradient clipping mainly guards against?",
+    "c": [
+      "Updates so large they wreck the parameters",
+      "Duplicate filenames",
+      "Too little data by inventing samples",
+      "Learning rates of zero"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "tigerk",
+    "n": "Cap the step when the slope spikes.",
+    "id": "CB-0154"
+  },
+  {
+    "q": "A minibatch estimates the gradient so that?",
+    "c": [
+      "The estimate is exact every time",
+      "Labels are unnecessary",
+      "Each step is cheaper and noisier than using the full set",
+      "The loss becomes a constant"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "tigerk",
+    "n": "Noise is the price of not touching every row.",
+    "id": "CB-0155"
+  },
+  {
+    "q": "In 8-bit twos complement, the pattern for negative one is?",
+    "c": [
+      "00000001",
+      "01111111",
+      "11111111",
+      "10000000"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "puzzles",
+    "n": "Negative one is every bit set. Add one and it wraps to zero.",
+    "id": "CB-0156"
+  },
+  {
+    "q": "In 8-bit twos complement, 10000000 means?",
+    "c": [
+      "-127",
+      "128",
+      "-128",
+      "negative zero"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "puzzles",
+    "n": "The high bit stands for -128, and no positive twin exists.",
+    "id": "CB-0157"
+  },
+  {
+    "q": "An unsigned logical right shift fills from the left with?",
+    "c": [
+      "Copies of the sign bit",
+      "A reversed copy of the value",
+      "Zeros",
+      "Ones always"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "puzzles",
+    "n": "Arithmetic shift copies the sign. Logical shift does not.",
+    "id": "CB-0158"
+  },
+  {
+    "q": "For a positive integer, x & (x-1) == 0 means?",
+    "c": [
+      "x is zero only",
+      "x is odd",
+      "x is a power of two",
+      "x is prime"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "puzzles",
+    "n": "One set bit. Subtracting one fills the bits below it.",
+    "id": "CB-0159"
+  },
+  {
+    "q": "A value XOR itself is?",
+    "c": [
+      "0",
+      "1",
+      "all bits set",
+      "the same value"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "Every bit cancels.",
+    "id": "CB-0160"
+  },
+  {
+    "q": "A XOR B XOR A equals?",
+    "c": [
+      "0",
+      "A AND B",
+      "A",
+      "B"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "XOR is its own inverse.",
+    "id": "CB-0161"
+  },
+  {
+    "q": "How many patterns do 10 bits hold?",
+    "c": [
+      "1024",
+      "10",
+      "1000",
+      "512"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 10. Values run from 0 through 1023.",
+    "id": "CB-0162"
+  },
+  {
+    "q": "The largest unsigned 8-bit value is?",
+    "c": [
+      "127",
+      "128",
+      "255",
+      "256"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 8, minus one. 256 is the count, not the maximum.",
+    "id": "CB-0163"
+  },
+  {
+    "q": "Average key lookup in a sound hash table is?",
+    "c": [
+      "Impossible",
+      "Logarithmic because it stays sorted",
+      "Linear always",
+      "Constant time"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "Equality wants a hash. Order wants a tree.",
+    "id": "CB-0164"
+  },
+  {
+    "q": "A stack yields items?",
+    "c": [
+      "By hash",
+      "Last in, first out",
+      "First in, first out",
+      "Sorted by key"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The call stack is this shape.",
+    "id": "CB-0165"
+  },
+  {
+    "q": "A queue yields items?",
+    "c": [
+      "By priority only",
+      "First in, first out",
+      "Last in, first out",
+      "At random"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "Arrival order is the contract.",
+    "id": "CB-0166"
+  },
+  {
+    "q": "Binary search requires?",
+    "c": [
+      "A linked list to stay optimal",
+      "Sorted data, then it halves the interval",
+      "A hash of every element",
+      "Unsorted data and still logarithmic time"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "Without order, halving tells you nothing.",
+    "id": "CB-0167"
+  },
+  {
+    "q": "Plain quicksort worst case is?",
+    "c": [
+      "Constant",
+      "Always linearithmic on every input",
+      "Quadratic, when pivots stay lopsided",
+      "Linear"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "puzzles",
+    "n": "A bad pivot every time rebuilds a skinny tree of partitions.",
+    "id": "CB-0168"
+  },
+  {
+    "q": "The root of a min-heap is?",
+    "c": [
+      "Arbitrary",
+      "The median",
+      "The largest",
+      "The smallest element"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "Children are not fully sorted. Only the heap property holds.",
+    "id": "CB-0169"
+  },
+  {
+    "q": "Classic Dijkstra fails when?",
+    "c": [
+      "An edge weight is negative",
+      "Every weight is positive",
+      "A cycle of positive edges exists",
+      "The graph is directed"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "puzzles",
+    "n": "A negative edge can invalidate a node you already settled.",
+    "id": "CB-0170"
+  },
+  {
+    "q": "Breadth-first search on an unweighted graph finds?",
+    "c": [
+      "A longest simple path",
+      "A path with the fewest edges",
+      "A minimum spanning tree by itself",
+      "Nothing reliable"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The first arrival has no shorter hop count.",
+    "id": "CB-0171"
+  },
+  {
+    "q": "Depth-first coloring reports a directed cycle when?",
+    "c": [
+      "An edge lands on a node still on the current path",
+      "Any edge exists",
+      "Names sort uniquely",
+      "A node has outdegree zero"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "puzzles",
+    "n": "An edge back to an in-progress node is a loop.",
+    "id": "CB-0172"
+  },
+  {
+    "q": "Dynamic programming fits problems with?",
+    "c": [
+      "Inputs that never repeat and share nothing",
+      "Overlapping subproblems and optimal substructure",
+      "Undecidable output",
+      "A need for a secret hash"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "puzzles",
+    "n": "Remember repeated questions. Build from optimal pieces.",
+    "id": "CB-0173"
+  },
+  {
+    "q": "The halting problem says?",
+    "c": [
+      "No general program decides halt for every program and input",
+      "Compilers can prove every loop ends",
+      "Machines cannot add",
+      "Only infinite programs exist"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "puzzles",
+    "n": "There is no universal oracle for termination.",
+    "id": "CB-0174"
+  },
+  {
+    "q": "The open question about P and NP is whether?",
+    "c": [
+      "They were proved identical long ago",
+      "NP is defined as not practical",
+      "Every quickly checkable yes-certificate is also quickly solvable",
+      "P means parallel"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "puzzles",
+    "n": "NP is about fast verification.",
+    "id": "CB-0175"
+  },
+  {
+    "q": "In C, volatile tells the compiler?",
+    "c": [
+      "The disk will flush",
+      "This object may change behind your back; it is not a lock or a thread order",
+      "Every access is sequentially consistent atomic",
+      "Interrupts stay off"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "traps",
+    "n": "Volatile suits a device register. Threads need atomics.",
+    "id": "CB-0176"
+  },
+  {
+    "q": "Signed overflow in C is?",
+    "c": [
+      "A required friendly trap",
+      "Undefined behavior",
+      "Defined by the standard to wrap",
+      "Impossible to write"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "traps",
+    "n": "Unsigned wraps. Signed overflow lets the compiler assume it never happens.",
+    "id": "CB-0177"
+  },
+  {
+    "q": "Why can a C string walk off a buffer?",
+    "c": [
+      "It stops after 16 bytes by rule",
+      "It hunts a zero byte and will not stop if none is inside your object",
+      "The CPU bounds-checks it",
+      "It always reads a length prefix"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "traps",
+    "n": "The terminator is a convention.",
+    "id": "CB-0178"
+  },
+  {
+    "q": "Dereferencing a null pointer in C is?",
+    "c": [
+      "Defined to yield zero",
+      "Defined to allocate a page",
+      "Undefined, even when you often observe a fault",
+      "A later check the optimizer must preserve"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "Once a path would have dereferenced it, later checks can disappear.",
+    "id": "CB-0179"
+  },
+  {
+    "q": "sizeof on an array parameter surprises because?",
+    "c": [
+      "Arrays cannot be arguments",
+      "sizeof walks memory at runtime",
+      "The parameter has already decayed to a pointer",
+      "The size doubles"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "The length was lost at the call. Pass it yourself.",
+    "id": "CB-0180"
+  },
+  {
+    "q": "A Python default list argument is created?",
+    "c": [
+      "Never, it is a syntax error",
+      "Fresh on every call",
+      "As a copied tuple",
+      "Once, at definition, and then shared across calls"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "traps",
+    "n": "The default object lives as long as the function.",
+    "id": "CB-0181"
+  },
+  {
+    "q": "CPython bytecode threads are limited because?",
+    "c": [
+      "IO always holds it for the whole wait",
+      "Numeric libraries may never release the lock",
+      "Only one thread runs Python bytecode at a time",
+      "Processes share that same lock"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "IO can release it. Tight bytecode does not spread across cores.",
+    "id": "CB-0182"
+  },
+  {
+    "q": "In Python, is versus == means?",
+    "c": [
+      "They are the same operator",
+      "is tests identity; == tests equality",
+      "is is always right for numbers",
+      "is is numeric equality"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "traps",
+    "n": "Small integers may be interned. Do not rely on that accident.",
+    "id": "CB-0183"
+  },
+  {
+    "q": "0.1 + 0.2 in binary floating point is?",
+    "c": [
+      "Exactly 0.3",
+      "An integer",
+      "Not exactly 0.3",
+      "Undefined behavior"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "traps",
+    "n": "Those fractions have no finite binary expansion.",
+    "id": "CB-0184"
+  },
+  {
+    "q": "A plain 64-bit store on a 32-bit machine can?",
+    "c": [
+      "Be safe solely because of alignment on every CPU",
+      "Tear into two writes a reader may mix",
+      "Be transactional by default",
+      "Never tear because registers are 128 bits"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "traps",
+    "n": "Atomic width belongs to the machine, not the variable name.",
+    "id": "CB-0185"
+  },
+  {
+    "q": "Invalidating an iterator means?",
+    "c": [
+      "Iterators live forever",
+      "Only hash maps invalidate, never growable arrays",
+      "The runtime rewrites your source",
+      "A mutation can leave an outstanding iterator dangling"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "traps",
+    "n": "If the buffer moves, old pointers are ghosts.",
+    "id": "CB-0186"
+  },
+  {
+    "q": "Check a path, then open the same path string. An attacker can?",
+    "c": [
+      "Do nothing, because open ignores names",
+      "Rely on a second permission check making it always safe",
+      "Swap the directory entry in between",
+      "Fail, because symbolic links cannot exist"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "Keep the handle you opened. Do not trust the name twice.",
+    "id": "CB-0187"
+  },
+  {
+    "q": "An exception leaving a thread root often?",
+    "c": [
+      "Reboots the machine cleanly",
+      "Cannot happen",
+      "Terminates the process",
+      "Fixes the bug if you ignore its type"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "Contain the blast at the boundary.",
+    "id": "CB-0188"
+  },
+  {
+    "q": "Retries with no jitter tend to?",
+    "c": [
+      "Smooth traffic by themselves",
+      "Line up into a thundering herd",
+      "Lower the attempt rate automatically",
+      "Repair the underlying bug"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "traps",
+    "n": "Spread the wait, or everyone knocks on the same beat.",
+    "id": "CB-0189"
+  },
+  {
+    "q": "A secret in a debug log is?",
+    "c": [
+      "A copy, if that build is what production runs",
+      "Local only, by hope",
+      "Impossible to search",
+      "Always stripped at compile time"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "traps",
+    "n": "Assume the line will be read.",
+    "id": "CB-0190"
+  },
+  {
+    "q": "An unquoted empty variable in a recursive delete can?",
+    "c": [
+      "Be a guaranteed no-op",
+      "Become a delete of the filesystem root",
+      "Be a syntax error in every shell",
+      "Always ask before acting"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "traps",
+    "n": "Quote the path. Refuse the empty value.",
+    "id": "CB-0191"
+  },
+  {
+    "q": "Short-circuit AND differs from bitwise AND because?",
+    "c": [
+      "The bitwise form always skips the right side",
+      "They are the same in every language",
+      "It may skip the right side",
+      "The logical form is bitwise"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "traps",
+    "n": "Skipping the right side is how you guard a null.",
+    "id": "CB-0192"
+  },
+  {
+    "q": "The sign of a negative remainder is?",
+    "c": [
+      "Always positive everywhere",
+      "Always equal to the divisor",
+      "Identical to division",
+      "Different across languages"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "traps",
+    "n": "Learn the language before using remainder as an index.",
+    "id": "CB-0193"
+  },
+  {
+    "q": "A DNS name with no trailing dot is often?",
+    "c": [
+      "Always absolute",
+      "Resolved relative to a search list",
+      "An IP address",
+      "Illegal"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "traps",
+    "n": "The trailing dot says the name is finished.",
+    "id": "CB-0194"
+  },
+  {
+    "q": "Idle CPU and a pool stuck on one lock suggests?",
+    "c": [
+      "An immediate need for more cores",
+      "An unbounded queue in front of the same lock",
+      "A convoy on a contended critical section",
+      "An unplugged cable, because the CPU is idle"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "They are waiting, not computing.",
+    "id": "CB-0195"
+  },
+  {
+    "q": "High cache hit rate and a melting database can mean?",
+    "c": [
+      "Rare misses are huge, or one hot key stampedes on expiry",
+      "The database must be idle",
+      "Caches delete the network",
+      "Stampedes are impossible if keys expire"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "scenes",
+    "n": "One popular key expiring sends every server through the door together.",
+    "id": "CB-0196"
+  },
+  {
+    "q": "A calm error rate with an unbounded queue means?",
+    "c": [
+      "The page cache is small",
+      "DNS is wrong",
+      "Producers are not feeling consumer pain",
+      "HTTP status codes are too kind"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "A queue has a finite stroke. Then it becomes delay.",
+    "id": "CB-0197"
+  },
+  {
+    "q": "Two services wait, each holding what the other needs. Add?",
+    "c": [
+      "Hope, because networks forbid this",
+      "Timeouts and one acquisition order",
+      "More parallel callers",
+      "A larger packet"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "scenes",
+    "n": "A wait without a deadline is optional and fatal.",
+    "id": "CB-0198"
+  },
+  {
+    "q": "Green health and a dead feature means?",
+    "c": [
+      "The probe never walks the user path",
+      "Health checks run the whole product",
+      "The balancer reads your logs",
+      "A 200 proves the schema"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "scenes",
+    "n": "Probe the dependency you actually die without.",
+    "id": "CB-0199"
+  },
+  {
+    "q": "A nearly full disk can stop a database from deleting because?",
+    "c": [
+      "Full disks make commits faster",
+      "Indexes shrink under pressure",
+      "Logs and snapshots also need free space",
+      "The log can always be cut with transactions in flight"
+    ],
+    "a": 2,
+    "r": 3,
+    "d": "scenes",
+    "n": "Leave headroom for recovery.",
+    "id": "CB-0200"
+  },
+  {
+    "q": "Retried charges that bill twice are missing?",
+    "c": [
+      "More threads",
+      "Only a longer timeout",
+      "A faster client",
+      "An idempotency key stored with the outcome"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "scenes",
+    "n": "You do not know whether the first attempt landed.",
+    "id": "CB-0201"
+  },
+  {
+    "q": "Failover corrupts data when the old leader?",
+    "c": [
+      "Reads a metric",
+      "Keeps writing after it lost ownership",
+      "Opens a health port",
+      "Renews a certificate"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "scenes",
+    "n": "Fence it. Do not hope it noticed.",
+    "id": "CB-0202"
+  },
+  {
+    "q": "Latency spikes after a collection, CPU then flat. First lever?",
+    "c": [
+      "Delete logs only",
+      "Cut allocation on the hot path",
+      "Add cores so pauses vanish by law",
+      "Grow an unbounded queue"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "scenes",
+    "n": "The collector is cleaning what you made.",
+    "id": "CB-0203"
+  },
+  {
+    "q": "Locking the map and the slow miss together?",
+    "c": [
+      "Removes the need for a cache",
+      "Is required for every concurrent map",
+      "Serializes the service on the slow path",
+      "Makes misses free"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "Compute outside the lock. Publish the value carefully.",
+    "id": "CB-0204"
+  },
+  {
+    "q": "Sessions that live only in one process break rolling restarts unless?",
+    "c": [
+      "The local map is simply larger",
+      "Session state is shared, or the client can sign in again cleanly",
+      "Routing stays sticky forever with no escape",
+      "Restarts are forbidden"
+    ],
+    "a": 1,
+    "r": 2,
+    "d": "scenes",
+    "n": "If the process is the database, it cannot restart.",
+    "id": "CB-0205"
+  },
+  {
+    "q": "A worker pool serves 200 arrivals per second, each taking 50 ms. Steady busy workers?",
+    "c": [
+      "50",
+      "4",
+      "10",
+      "200"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "Concurrency is rate times time. 200 times 0.05 is 10.",
+    "id": "CB-0206"
+  },
+  {
+    "q": "That same service, rate doubled, service time unchanged. Busy workers?",
+    "c": [
+      "400",
+      "10",
+      "20",
+      "2"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "The law is linear in arrival rate.",
+    "id": "CB-0207"
+  },
+  {
+    "q": "One worker, 10 ms of work, a 100 ms queue budget. How many may wait, ignoring the one in service?",
+    "c": [
+      "1",
+      "10",
+      "100",
+      "1000"
+    ],
+    "a": 1,
+    "r": 3,
+    "d": "scenes",
+    "n": "Ten waits of 10 ms spend the budget.",
+    "id": "CB-0208"
+  },
+  {
+    "q": "A disk does 1000 random reads a second. A query needs 4 serial reads. Query ceiling?",
+    "c": [
+      "1000 per second",
+      "4 per second",
+      "250 per second",
+      "4000 per second"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "Serial reads split the disk budget by four.",
+    "id": "CB-0209"
+  },
+  {
+    "q": "99 percent of calls take 10 ms and 1 percent take 1 second. The mean is near?",
+    "c": [
+      "10 ms",
+      "500 ms",
+      "1 second",
+      "20 ms"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "scenes",
+    "n": "The rare second adds about 10 ms to the average.",
+    "id": "CB-0210"
+  },
+  {
+    "q": "Across 100 independent calls of that mix, many users hit the slow one because?",
+    "c": [
+      "About 0.99 to the 100 miss every slow call, near 0.37, so most samples include one",
+      "One percent means one in a million",
+      "The mean forbids it",
+      "It is impossible"
+    ],
+    "a": 0,
+    "r": 3,
+    "d": "scenes",
+    "n": "Tails compound. An average dashboard stays calm.",
+    "id": "CB-0211"
+  },
+  {
+    "q": "Four nines across a 30-day month allows about?",
+    "c": [
+      "43 minutes down",
+      "4 hours down",
+      "1 second down",
+      "4 minutes down"
+    ],
+    "a": 3,
+    "r": 3,
+    "d": "scenes",
+    "n": "One in ten thousand of about 43200 minutes.",
+    "id": "CB-0212"
+  },
+  {
+    "q": "Three nines across a 30-day month allows about?",
+    "c": [
+      "43 minutes down",
+      "12 hours down",
+      "4 seconds down",
+      "4 minutes down"
+    ],
+    "a": 0,
+    "r": 2,
+    "d": "scenes",
+    "n": "One in a thousand of the month.",
+    "id": "CB-0213"
+  },
+  {
+    "q": "Two independent parts in series, each up 0.99 of the time, give about?",
+    "c": [
+      "0.995",
+      "1.98",
+      "0.99",
+      "0.98"
+    ],
+    "a": 3,
+    "r": 2,
+    "d": "scenes",
+    "n": "Series reliability multiplies.",
+    "id": "CB-0214"
+  },
+  {
+    "q": "Two independent copies, each down 0.1 of the time. Both down together about?",
+    "c": [
+      "0.1 of the time",
+      "half the time",
+      "0.01 of the time",
+      "0.9 of the time"
+    ],
+    "a": 2,
+    "r": 2,
+    "d": "scenes",
+    "n": "Independent failures multiply.",
+    "id": "CB-0215"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 3 bits?",
+    "c": [
+      "7",
+      "8",
+      "4",
+      "16"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 3. The largest value is one less than that count.",
+    "id": "CB-0216"
+  },
+  {
+    "q": "Largest unsigned value of a 3-bit pattern?",
+    "c": [
+      "7",
+      "8",
+      "4",
+      "1"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0217"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 4 bits?",
+    "c": [
+      "16",
+      "8",
+      "23",
+      "15"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 4. The largest value is one less than that count.",
+    "id": "CB-0218"
+  },
+  {
+    "q": "Largest unsigned value of a 4-bit pattern?",
+    "c": [
+      "16",
+      "15",
+      "13",
+      "8"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0219"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 5 bits?",
+    "c": [
+      "31",
+      "32",
+      "16",
+      "41"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 5. The largest value is one less than that count.",
+    "id": "CB-0220"
+  },
+  {
+    "q": "Largest unsigned value of a 5-bit pattern?",
+    "c": [
+      "31",
+      "29",
+      "16",
+      "32"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0221"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 6 bits?",
+    "c": [
+      "64",
+      "63",
+      "43",
+      "32"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 6. The largest value is one less than that count.",
+    "id": "CB-0222"
+  },
+  {
+    "q": "Largest unsigned value of a 6-bit pattern?",
+    "c": [
+      "63",
+      "32",
+      "61",
+      "64"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0223"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 7 bits?",
+    "c": [
+      "128",
+      "64",
+      "56",
+      "127"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 7. The largest value is one less than that count.",
+    "id": "CB-0224"
+  },
+  {
+    "q": "Largest unsigned value of a 7-bit pattern?",
+    "c": [
+      "128",
+      "64",
+      "127",
+      "125"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0225"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 9 bits?",
+    "c": [
+      "512",
+      "256",
+      "511",
+      "88"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 9. The largest value is one less than that count.",
+    "id": "CB-0226"
+  },
+  {
+    "q": "Largest unsigned value of a 9-bit pattern?",
+    "c": [
+      "256",
+      "509",
+      "512",
+      "511"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0227"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 11 bits?",
+    "c": [
+      "128",
+      "1024",
+      "2048",
+      "2047"
+    ],
+    "a": 2,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 11. The largest value is one less than that count.",
+    "id": "CB-0228"
+  },
+  {
+    "q": "Largest unsigned value of a 11-bit pattern?",
+    "c": [
+      "1024",
+      "2047",
+      "2048",
+      "2045"
+    ],
+    "a": 1,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0229"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 12 bits?",
+    "c": [
+      "4095",
+      "151",
+      "2048",
+      "4096"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 12. The largest value is one less than that count.",
+    "id": "CB-0230"
+  },
+  {
+    "q": "Largest unsigned value of a 12-bit pattern?",
+    "c": [
+      "4095",
+      "4093",
+      "2048",
+      "4096"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0231"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 13 bits?",
+    "c": [
+      "176",
+      "8191",
+      "4096",
+      "8192"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 13. The largest value is one less than that count.",
+    "id": "CB-0232"
+  },
+  {
+    "q": "Largest unsigned value of a 13-bit pattern?",
+    "c": [
+      "8192",
+      "4096",
+      "8189",
+      "8191"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0233"
+  },
+  {
+    "q": "How many distinct unsigned values fit in 16 bits?",
+    "c": [
+      "65535",
+      "32768",
+      "263",
+      "65536"
+    ],
+    "a": 3,
+    "r": 1,
+    "d": "puzzles",
+    "n": "2 to the 16. The largest value is one less than that count.",
+    "id": "CB-0234"
+  },
+  {
+    "q": "Largest unsigned value of a 16-bit pattern?",
+    "c": [
+      "65535",
+      "32768",
+      "65533",
+      "65536"
+    ],
+    "a": 0,
+    "r": 1,
+    "d": "puzzles",
+    "n": "The set size is a power of two. The maximum member is one below it.",
+    "id": "CB-0235"
+  }
+];
+const whispers = {
+  hit: [
+    "Noted. The file stays open.",
+    "That holds.",
+    "Accepted. Do not get comfortable.",
+    "Clean. The next one will not be."
+  ],
+  miss: [
+    "The file leans on you.",
+    "That answer does not survive contact.",
+    "You reached for the familiar mistake.",
+    "Pressure moves. So should you."
+  ],
+  break: [
+    "The file closes. Come back when the gap has a name.",
+    "Credibility is gone. The room keeps the questions."
+  ]
+};
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+let BANK = [];
+let queue = [];
+let cursor = 0;
+let cred = 100;
+let press = 0;
+let hits = 0;
+let misses = 0;
+let aiHits = 0;
+let aiMisses = 0;
+let locked = false;
+let current = null;
+
+const $ = (id) => document.getElementById(id);
+
+function paint() {
+  $("credn").textContent = cred;
+  $("pressn").textContent = press;
+  $("credf").style.width = cred + "%";
+  $("pressf").style.width = press + "%";
+  const total = Math.max(1, hits + misses), aiTotal = Math.max(1, aiHits + aiMisses);
+  $("humanScore").textContent = hits + " / " + (hits + misses);
+  $("aiScore").textContent = aiHits + " / " + (aiHits + aiMisses);
+  $("humanTrack").style.width = (hits / total * 100) + "%";
+  $("aiTrack").style.width = (aiHits / aiTotal * 100) + "%";
+  $("aiStatus").textContent = (aiHits + aiMisses) ? "Benchmark tamamlanan soru: " + (aiHits + aiMisses) : "Çevrimdışı rakip hazır";
+}
+
+function show(id, on) { $(id).classList.toggle("hidden", !on); }
+
+async function boot() {
+  BANK = CASEBREAKER_BANK;
+  const desks = [...new Set(BANK.map(q => q.d))].sort();
+  const sel = $("desk");
+  for (const d of desks) {
+    const o = document.createElement("option");
+    o.value = d; o.textContent = d;
+    sel.appendChild(o);
+  }
+  $("filemeta").innerHTML = "BANK " + BANK.length + "<br>WAITING";
+}
+
+function eligible() {
+  const rank = +$("rank").value;
+  const desk = $("desk").value;
+  return BANK.filter(q => q.r <= rank && (desk === "all" || q.d === desk));
+}
+
+function openFile() {
+  const pool = eligible();
+  if (!pool.length) return;
+  queue = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(12, pool.length));
+  cursor = 0; cred = 100; press = 0; hits = 0; misses = 0; aiHits = 0; aiMisses = 0;
+  paint();
+  show("setup", false);
+  show("ending", false);
+  show("room", true);
+  $("filemeta").innerHTML = "FILE OPEN<br>" + queue.length + " QUESTIONS";
+  ask();
+}
+
+function ask() {
+  locked = false;
+  current = queue[cursor];
+  $("caseid").textContent = current.id + "  ·  " + current.d.toUpperCase() + "  ·  RANK " + current.r;
+  $("prompt").textContent = current.q;
+  $("note").textContent = "";
+  $("whisper").textContent = "";
+  show("next", false);
+  const box = $("choices");
+  box.innerHTML = "";
+  current.c.forEach((text, i) => {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = () => choose(i, b);
+    box.appendChild(b);
+  });
+}
+
+function choose(i, btn) {
+  if (locked) return;
+  locked = true;
+  const buttons = [...$("choices").children];
+  buttons.forEach(b => b.disabled = true);
+  const rank = +$("rank").value;
+  const aiAccuracy = rank === 1 ? 0.72 : rank === 2 ? 0.84 : 0.93;
+  const aiCorrect = Math.random() < aiAccuracy;
+  if (aiCorrect) aiHits++; else aiMisses++;
+  if (i === current.a) {
+    btn.classList.add("right");
+    hits++;
+    cred = Math.min(100, cred + 2);
+    press = Math.max(0, press - 6);
+    $("whisper").textContent = pick(whispers.hit);
+  } else {
+    btn.classList.add("wrong");
+    buttons[current.a].classList.add("right");
+    misses++;
+    cred = Math.max(0, cred - 18);
+    press = Math.min(100, press + 16);
+    $("whisper").textContent = pick(whispers.miss);
+  }
+  $("note").textContent = current.n;
+  $("aiStatus").textContent = aiCorrect ? "AI benchmark doğru." : "AI benchmark bu soruda hata yaptı.";
+  paint();
+  if (cred <= 0 || press >= 100) {
+    $("whisper").textContent = pick(whispers.break);
+    setTimeout(finish, 700);
+    return;
+  }
+  show("next", true);
+}
+
+function next() {
+  cursor++;
+  if (cursor >= queue.length) finish();
+  else ask();
+}
+
+function finish() {
+  show("room", false);
+  show("ending", true);
+  const survived = cred > 0 && press < 100 && cursor >= queue.length - (locked && cursor === queue.length - 1 ? 0 : 0);
+  const cleared = misses === 0 && cursor >= queue.length - 1 && cred > 0;
+  // verdict from outcome
+  let title, body;
+  if (cred <= 0 || press >= 100) {
+    title = "File broken.";
+    body = hits + " held. " + misses + " failed. The room remembers the desks, not your name.";
+  } else if (misses === 0) {
+    title = "File survived intact.";
+    body = "Every question in this sitting held. That is rare. It is not the end of the archive.";
+  } else {
+    title = "File closed, still standing.";
+    body = hits + " held. " + misses + " marked. Read the notes you missed before you open a harder rank.";
+  }
+  $("verdict").textContent = title;
+  $("summary").textContent = body + " | AI benchmark: " + aiHits + " doğru / " + aiMisses + " yanlış. Bu rakip yerel olasılıksal simülasyondur; gerçek bir LLM değerlendirmesi değildir.";
+  $("filemeta").innerHTML = "FILE CLOSED<br>" + hits + " / " + (hits + misses);
+  try {
+    const key = "casebreaker-sittings";
+    const prev = JSON.parse(localStorage.getItem(key) || "[]");
+    prev.unshift({ t: Date.now(), hits, misses, cred, press });
+    localStorage.setItem(key, JSON.stringify(prev.slice(0, 20)));
+  } catch (e) {}
+}
+
+$("open").onclick = openFile;
+$("next").onclick = next;
+$("stop").onclick = finish;
+$("again").onclick = () => { show("ending", false); show("setup", true); $("filemeta").innerHTML = "BANK " + BANK.length + "<br>WAITING"; };
+boot();
+</script>
+</body>
+</html>
