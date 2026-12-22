@@ -123,6 +123,18 @@
     footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:1px solid rgba(197,43,57,.16);color:#b89b80;font-size:11px;letter-spacing:.14em}
     #whisper{min-height:1.4em;color:#e7c49a;font-family:Georgia,serif;font-style:italic}
     #clock{text-transform:none;letter-spacing:.08em}
+
+    .profile-shot{width:min(178px,42vw);margin:26px auto 24px;padding:7px;border:1px solid rgba(197,43,57,.42);border-radius:18px;background:linear-gradient(145deg,rgba(197,43,57,.14),rgba(138,169,151,.07));box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.035)}
+    .profile-shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:12px;filter:saturate(.82) contrast(1.04)}
+    .profile-shot figcaption{padding:9px 3px 2px;color:#aeb8b4;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+    .archive-frame{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(180px,.75fr);align-items:center;gap:clamp(18px,4vw,42px);margin-top:22px;padding:clamp(14px,2.5vw,24px);border:1px solid rgba(197,43,57,.22);border-radius:20px;background:linear-gradient(115deg,rgba(28,16,12,.78),rgba(8,12,16,.72));box-shadow:0 18px 44px rgba(0,0,0,.22)}
+    .archive-frame img{display:block;width:100%;max-height:360px;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:13px;border:1px solid rgba(243,230,212,.12);filter:saturate(.82) contrast(1.04)}
+    .archive-copy .kicker{display:block;margin-bottom:10px}
+    .archive-copy h3{margin:0 0 10px;color:#eee9e2;font:500 clamp(22px,3vw,32px)/1.15 Georgia,serif}
+    .archive-copy p{margin:0;font-size:14px;line-height:1.8}
+    .archive-index{display:inline-block;margin-top:18px;color:#c52b39;font-size:10px;letter-spacing:.2em}
+    @media(max-width:700px){.archive-frame{grid-template-columns:1fr}.archive-frame img{aspect-ratio:16/11}.profile-shot{width:min(156px,46vw)}}
+
     @media(max-width:700px){.columns,.projects{grid-template-columns:1fr}.topline span:first-child{display:none}.hero{padding-top:56px}}
     @media(max-width:700px){.ground{background-position:58% center;background-size:auto 100%}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.ground{transform:none!important}}
@@ -148,6 +160,10 @@
       <div class="arch" aria-hidden="true"></div>
       <div class="eyebrow">Marmara'ya bakan tepe · Constantinopolis</div>
       <h1 id="name">Ergin Kaplan</h1>
+      <figure class="profile-shot">
+        <img src="/photos/1.jpg" alt="Ergin Kaplan — kişisel portre" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
+        <figcaption>01 / Profil kaydı</figcaption>
+      </figure>
       <p class="subtitle">Bağımsız üretici · Ergin Lab</p>
       <div class="ornament" aria-hidden="true">· ✦ ·</div>
       <p class="intro">“Bir şehrin gerçek haritası, taşlarının hafızasında saklıdır.”</p>
@@ -186,8 +202,21 @@
         </div>
       </div>
     </section>
+    <section class="section" aria-labelledby="archive-title">
+      <div class="kicker">03 / Görsel arşiv</div>
+      <h2 id="archive-title">Kadrajın dışında kalanlar.</h2>
+      <div class="archive-frame">
+        <img src="/photos/2.jpg" alt="Ergin Kaplan kişisel arşivinden ikinci fotoğraf" width="1200" height="750" loading="lazy" decoding="async">
+        <div class="archive-copy">
+          <span class="kicker">ERGİN LAB · FIELD NOTES</span>
+          <h3>Dijital üretim, gerçek hayatın içinden.</h3>
+          <p>Bu kare, kişisel arşivin görsel katmanına ait. Sayfanın koyu paleti, bakır tonları ve sade mühendislik dili korunarak ayrı bir bölümde konumlandırıldı.</p>
+          <span class="archive-index">ARCHIVE / 02</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
-      <div class="kicker">03 / Seçilmiş çalışmalar</div>
+      <div class="kicker">04 / Seçilmiş çalışmalar</div>
       <h2>Üretim masası.</h2>
       <div class="projects">
         <a class="project" href="/tigerk-arena/"><strong>TIGERK Arena — Human vs AI</strong><span>Sistem uzmanı ile yapay zekâ benchmark rakibini teknik dosyalarda karşı karşıya getirir.</span></a>
@@ -203,7 +232,7 @@
       </div>
     </section>
     <section class="section">
-      <div class="kicker">04 / Dış bağlantılar</div>
+      <div class="kicker">05 / Dış bağlantılar</div>
       <h2>Diğer izler.</h2>
       <nav class="links" aria-label="Ergin Kaplan sosyal bağlantıları">
         <a href="https://github.com/eerrgin" rel="me noopener">GitHub ↗</a>
