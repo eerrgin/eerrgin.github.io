@@ -21,7 +21,7 @@ section{padding:30px 0;border-bottom:1px solid var(--line)}.head{display:flex;ju
 <p class="eyebrow">ERGİN KAPLAN / SYSTEMS ENGINEERING</p>
 <h1>Linux <em>Engineering</em><br>Path</h1>
 <p class="intro">Windows'tan Linux'a geçişi yalnızca masaüstünü değiştirmek olarak görme. Bu yol; terminalde rahat çalışmayı, Bash/Python/C ile araç geliştirmeyi, sistemin içini okuyup sorun çözmeyi ve güvenli biçimde yönetmeyi öğretmek için tasarlandı.</p>
-<div class="meta"><span class="pill">14 ÖĞRENME MODÜLÜ</span><span class="pill">BASH · PYTHON · C</span><span class="pill">GÜVENLİ LABORATUVAR</span><span class="pill">CC BY 4.0 / MIT</span></div>
+<div class="meta"><span class="pill">15 ÖĞRENME MODÜLÜ</span><span class="pill">BASH · PYTHON · C</span><span class="pill">GÜVENLİ LABORATUVAR</span><span class="pill">CC BY 4.0 / MIT</span></div>
 <nav><a href="#baslangic">İlk oturum</a><a href="#mufredat">Müfredat</a><a href="#ornekler">Kod örnekleri</a><a href="#windows">Windows'tan geçiş</a><a href="#projeler">Bitirme projeleri</a><a href="#kaynaklar">Resmî kaynaklar</a></nav>
 </div></header>
 <main class="shell">
@@ -51,9 +51,9 @@ sha256sum "$HOME/linux-lab/input/sample.txt"</pre>
 <div class="warning">İlk aşamada sudo, disk biçimlendirme, bootloader, firewall ve çekirdek modülü değişikliği yok. Bu konular yalnızca geri alınabilir sanal makinede, adım adım ve geri dönüş planıyla uygulanır.</div>
 </section>
 <section id="mufredat">
-<div class="head"><div><p class="label">01 / Curriculum</p><h2>14 modül, tek mühendislik rotası</h2></div><p>Modüller sıralı ilerler. Her biri açıklama, komut örneği, alıştırma ve ileri görev içerir. Arama kutusuyla konu bulabilirsin.</p></div>
+<div class="head"><div><p class="label">01 / Curriculum</p><h2>15 modül, tek mühendislik rotası</h2></div><p>Modüller sıralı ilerler. Her biri açıklama, komut örneği, alıştırma ve ileri görev içerir. Arama kutusuyla konu bulabilirsin.</p></div>
 <div class="toolbar"><input id="search" type="search" placeholder="Modül, konu veya teknoloji ara…" aria-label="Müfredat içinde ara"><button data-filter="all" aria-pressed="true">TÜMÜ</button><button data-filter="foundation" aria-pressed="false">TEMEL</button><button data-filter="admin" aria-pressed="false">SİSTEM</button><button data-filter="developer" aria-pressed="false">GELİŞTİRME</button><button data-filter="advanced" aria-pressed="false">İLERİ</button></div>
-<p class="count" id="count" aria-live="polite">14 modül</p>
+<p class="count" id="count" aria-live="polite">15 modül</p>
 <div class="grid" id="modules">
 <article class="card" data-category="foundation" data-search="lab güvenlik sanal makine snapshot yedek geri alma"><span class="num">00 / FOUNDATION</span><h3>Güvenli Linux laboratuvarı</h3><p>VM, snapshot, test kullanıcısı, örnek veri ve değişiklik öncesi geri dönüş planı.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/00-lab-guvenligi.md">MODÜLÜ AÇ ↗</a></article>
 <article class="card" data-category="foundation" data-search="bash shell terminal quoting pipe exit status stdin stdout"><span class="num">01 / FOUNDATION</span><h3>Kabuk ve komut modeli</h3><p>Terminal/shell ayrımı, yollar, quoting, yönlendirme, pipe ve dönüş kodları.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/01-kabuk-ve-komut-modeli.md">MODÜLÜ AÇ ↗</a></article>
@@ -69,6 +69,7 @@ sha256sum "$HOME/linux-lab/input/sample.txt"</pre>
 <article class="card" data-category="advanced" data-search="kernel namespaces cgroups containers rootless ebpf syscall"><span class="num">11 / ADVANCED</span><h3>İzolasyon ve çekirdek</h3><p>Kullanıcı/kernel alanı, sistem çağrıları, namespaces, cgroups, rootless konteyner ve eBPF.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/11-izolasyon-ve-cekirdek.md">MODÜLÜ AÇ ↗</a></article>
 <article class="card" data-category="advanced" data-search="security least privilege ssh backup incident response threat model"><span class="num">12 / ADVANCED</span><h3>Güvenlik, yedek ve olay müdahalesi</h3><p>Tehdit modeli, en az ayrıcalık, güncelleme, yedekleme ve kurtarma.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/12-guvenlik-yedek-olay.md">MODÜLÜ AÇ ↗</a></article>
 <article class="card" data-category="advanced" data-search="capstone final project workstation engineering kit cli tool test json"><span class="num">13 / CAPSTONE</span><h3>Linux Workstation Engineering Kit</h3><p>Salt-okunur sistem raporu üreten, test edilen, gizlilik odaklı CLI bitirme projesi.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/13-bitirme-projesi.md">PROJEYİ AÇ ↗</a></article>
+<article class="card" data-category="developer" data-search="git make ci version control build continuous integration test pipeline"><span class="num">14 / DEVELOPMENT</span><h3>Git, Make ve sürekli kalite</h3><p>Branch, commit, diff, tekrarlanabilir derleme, otomatik test ve CI kalite kapıları.</p><a href="https://github.com/eerrgin/ergin-linux-lab/blob/main/egitim/14-git-make-ci.md">MODÜLÜ AÇ ↗</a></article>
 </div>
 </section>
 <section id="ornekler">
