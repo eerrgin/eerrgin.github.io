@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b0d">
+<title>Ergin Kaplan Deep Project · Maze Quest Engine</title>
+<meta name="description" content="Ergin Kaplan Deep Project: Python ile geliştirilen modüler labirent ve kod bulmacası motoru. Algoritmalar, oyun mekaniği ve öğrenme notları.">
+<meta name="author" content="Ergin Kaplan">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://eerrgin.github.io/ergin-kaplan-deep/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ergin Kaplan Deep Project · Maze Quest Engine">
+<meta property="og:description" content="Labirent üretimi, yol bulma algoritmaları ve modüler oyun sistemleri üzerine açık geliştirme projesi.">
+<meta property="og:url" content="https://eerrgin.github.io/ergin-kaplan-deep/">
+<style>
+:root{color-scheme:dark;--bg:#090b0d;--panel:#111619;--panel2:#151d1c;--ink:#e9e5dc;--muted:#a1aaa2;--line:rgba(197,43,57,.28);--red:#c52b39;--olive:#a9bd91;--gold:#d6a66c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 5%,rgba(107,67,47,.16),transparent 34%),radial-gradient(ellipse at 8% 45%,rgba(82,104,78,.12),transparent 35%),var(--bg);color:var(--ink);font:16px/1.7 Georgia,serif}a{color:inherit}button{font:inherit}.wrap{width:min(1100px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font:11px var(--mono);letter-spacing:.12em;color:var(--muted)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}.seal{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--red);border-radius:50%;color:#e5a2a0;font:16px Georgia}.topnav{display:flex;gap:18px;flex-wrap:wrap}.topnav a{text-decoration:none}.topnav a:hover,.textlink:hover{color:var(--gold)}.hero{padding:clamp(58px,10vw,112px) 0 60px;max-width:850px}.eyebrow,.kicker{font:10px var(--mono);letter-spacing:.2em;color:var(--olive);text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:23px;height:1px;background:var(--red);vertical-align:middle;margin-right:10px}.hero h1{font:400 clamp(42px,8vw,86px)/.98 Georgia,serif;letter-spacing:-.055em;margin:20px 0}.hero h1 em{color:#c88a7d;font-weight:400}.lead{max-width:680px;color:#c0c4bb;font-size:clamp(17px,2.2vw,21px)}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.tag{border:1px solid rgba(169,189,145,.25);padding:7px 10px;border-radius:2px;color:#c5cbbb;font:10px var(--mono);letter-spacing:.08em}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid rgba(197,43,57,.55);background:rgba(197,43,57,.12);color:var(--ink);text-decoration:none;font:11px var(--mono);letter-spacing:.08em;cursor:pointer}.btn:hover{background:rgba(197,43,57,.22);border-color:#d45b65}.btn.secondary{border-color:rgba(169,189,145,.32);background:transparent}.section{padding:48px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.section h2{font:400 clamp(27px,4vw,42px)/1.1 Georgia;margin:8px 0}.section-head p{max-width:480px;color:var(--muted);margin:0}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{border:1px solid rgba(169,189,145,.2);background:linear-gradient(145deg,rgba(21,29,28,.88),rgba(12,16,18,.94));padding:clamp(18px,3vw,28px)}.panel h3{font:400 23px Georgia;margin:6px 0 10px}.panel p{color:#b5bdb4;margin:0}.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.feature{padding:13px;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.14)}.feature b{display:block;color:#e6d9c7;font:12px var(--mono);margin-bottom:4px}.feature span{font-size:13px;color:var(--muted)}.demo-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}.maze-shell{padding:14px;border:1px solid rgba(197,43,57,.3);background:#080d0e}.maze{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:2px;aspect-ratio:21/13}.cell{background:#26302d;min-width:0;aspect-ratio:1}.cell.wall{background:#080b0c;border:1px solid rgba(169,189,145,.08)}.cell.path{background:#26302d}.cell.route{background:#a9bd91;box-shadow:0 0 9px rgba(169,189,145,.32)}.cell.start{background:#c52b39}.cell.goal{background:#d6a66c}.maze-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font:10px var(--mono)}.dot{display:inline-block;width:8px;height:8px;margin-right:5px;background:#a9bd91}.dot.wall{background:#080b0c;border:1px solid #46514a}.dot.start{background:#c52b39}.dot.goal{background:#d6a66c}.demo-side{display:grid;gap:10px}.demo-side .btn{width:100%}.status{padding:13px;border:1px solid rgba(169,189,145,.18);color:#c4cbbb;font:11px/1.6 var(--mono);min-height:76px}.small{font-size:12px;color:var(--muted)}.stack{display:grid;gap:10px}.stack a{color:#d9b18b;text-decoration:none}.stack a:hover{text-decoration:underline}.foot{padding:28px 0 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font:10px var(--mono);letter-spacing:.08em}.foot a{text-decoration:none;color:var(--ink)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:760px){.top{align-items:flex-start;flex-direction:column}.grid2,.demo-layout{grid-template-columns:1fr}.demo-side{grid-template-columns:repeat(2,minmax(0,1fr))}.status{grid-column:1/-1}.section-head{display:block}.section-head p{margin-top:10px}}@media(max-width:420px){.features{grid-template-columns:1fr}.demo-side{grid-template-columns:1fr}.maze-shell{padding:7px}.maze{gap:1px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="/" aria-label="Ergin Lab ana sayfa"><span class="seal">E</span><span>ERGİN KAPLAN / DEEP PROJECT</span></a>
+<nav class="topnav" aria-label="Ana gezinme"><a href="#motor">Motor</a><a href="#demo">Canlı demo</a><a href="#mimari">Mimari</a><a href="https://github.com/eerrgin/ergin-kaplan-deep-project">Kaynak kod ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<p class="eyebrow">ERGİN LAB · ARAŞTIRMA DOSYASI / 001</p>
+<h1>Bir labirent.<br><em>Birden fazla yol.</em></h1>
+<p class="lead">Maze Quest Engine; Python ile geliştirilen, modüllere ayrılmış bir labirent ve kod bulmacası motoru. Yol bulma algoritmaları, oda kuralları ve oyun mekaniği tek bir dev dosyada birbirine dolanmak yerine kendi sorumluluklarını taşıyor.</p>
+<div class="hero-meta"><span class="tag">PYTHON 3.10+</span><span class="tag">STANDART KÜTÜPHANE</span><span class="tag">MODÜLER MİMARİ</span><span class="tag">MIT LİSANSI</span></div>
+<div class="actions"><a class="btn" href="#demo">LABİREZİ DENE ↘</a><a class="btn secondary" href="https://github.com/eerrgin/ergin-kaplan-deep-project">GITHUB KAYNAK KODU ↗</a><a class="btn secondary" href="/ergin-kaplan/">KİŞİSEL ARŞİV ↗</a></div>
+</section>
+<section class="section" id="motor">
+<div class="section-head"><div><p class="kicker">01 / MOTOR</p><h2>Kurallar ayrılır.<br> Sistem anlaşılır.</h2></div><p>Projenin kaynak deposundaki README ve modül yapısına göre hazırlanmış tanıtım sayfası. Buradaki mini labirent tarayıcı demosudur; Python motorunun birebir web portu değildir.</p></div>
+<div class="grid2">
+<article class="panel"><p class="kicker">ÇEKİRDEK</p><h3>Oyun durumunu yönet.</h3><p>Oyuncu, grid, hareket, çarpışma, oda, envanter, görev ilerlemesi, kayıt verisi, puanlama ve olay yönetimi ayrı modüllere bölünmüş durumda. Bu ayrım, davranışları tek tek sınamayı ve geliştirmeyi kolaylaştırır.</p>
+<div class="features"><div class="feature"><b>PLAYER / GRID</b><span>Konum, harita ve hareket kuralları.</span></div><div class="feature"><b>QUEST / INVENTORY</b><span>Görev kaydı ve eşya yönetimi.</span></div><div class="feature"><b>ROOM / EVENTS</b><span>Oda tanımları ve olay akışı.</span></div><div class="feature"><b>VALIDATION</b><span>Durum ve giriş doğrulama.</span></div></div></article>
+<article class="panel"><p class="kicker">ALGORİTMALAR</p><h3>Yolu yalnızca bulma.</h3><p>Depoda A*, BFS, DFS, Dijkstra, Bellman-Ford, Floyd-Warshall ve çift yönlü BFS gibi arama yöntemleri; ayrıca labirent üretimi ve topoloji araçları bulunuyor.</p>
+<div class="features"><div class="feature"><b>PATHFINDING</b><span>A*, BFS, DFS, Dijkstra.</span></div><div class="feature"><b>GRAPH</b><span>Bağlı bileşen, döngü, topolojik sıralama.</span></div><div class="feature"><b>GENERATION</b><span>Kruskal ve Prim tabanlı üretim.</span></div><div class="feature"><b>MEASUREMENT</b><span>Mesafe, maliyet ve labirent metrikleri.</span></div></div></article>
+</div>
+</section>
+<section class="section" id="demo">
+<div class="section-head"><div><p class="kicker">02 / TARAYICI DENEYİ</p><h2>Duvarı gör.<br>Rotayı çöz.</h2></div><p>Bu küçük örnek, DFS ile rastgele bir labirent üretir ve BFS ile en kısa adım sayılı rotayı bulur. Yenile, çöz ve algoritmanın izini takip et.</p></div>
+<div class="demo-layout">
+<div class="maze-shell"><div class="maze" id="maze" role="img" aria-label="Rastgele oluşturulan labirent, başlangıçtan hedefe yol gösterimi"></div><div class="maze-legend"><span><i class="dot start"></i>BAŞLANGIÇ</span><span><i class="dot goal"></i>HEDEF</span><span><i class="dot"></i>ÇÖZÜM</span><span><i class="dot wall"></i>DUVAR</span></div></div>
+<aside class="demo-side"><button class="btn" id="newMaze" type="button">YENİ LABİRENT</button><button class="btn secondary" id="solve" type="button">BFS İLE ÇÖZ</button><div class="status" id="status" aria-live="polite">Labirent hazır. Bir rota hesaplanmayı bekliyor.</div><p class="small">Not: Demo yalnızca bu sayfada çalışan bağımsız bir görselleştirmedir. Python kaynak kodunu ve modülleri GitHub deposunda inceleyebilirsin.</p></aside>
+</div>
+</section>
+<section class="section" id="mimari">
+<div class="section-head"><div><p class="kicker">03 / MİMARİ VE KAYNAK</p><h2>Her parçanın<br>bir işi var.</h2></div><p>Öğrenme odaklı yapı; küçük, bağımsız ve gözden geçirilebilir geliştirme adımları üzerine kurulmuş.</p></div>
+<div class="grid2">
+<article class="panel"><p class="kicker">DİZİN</p><h3>Depoda neler var?</h3><div class="stack"><span>01 · <b>src/engine</b> — oyun durumu ve çekirdek sistemler</span><span>02 · <b>src/algorithms</b> — yol bulma ve grafik algoritmaları</span><span>03 · <b>src/mechanics</b> — kapılar, tuzaklar, anahtarlar ve bulmacalar</span><span>04 · <b>src/levels</b> — bölge ve oda tanımları</span><span>05 · <b>docs</b> — mimari, görevler ve test notları</span></div></article>
+<article class="panel"><p class="kicker">GELİŞTİRME</p><h3>Çalışma ortamı</h3><p>Python 3.10 veya üzeri gerekir. Proje README’si yalnızca Python standart kütüphanesini şart koşuyor; harici servis veya API anahtarı gerektirmiyor.</p><div class="actions"><a class="btn" href="https://github.com/eerrgin/ergin-kaplan-deep-project/tree/main/maze-quest-engine">MOTOR KLASÖRÜ ↗</a><a class="btn secondary" href="https://github.com/eerrgin/ergin-kaplan-deep-project/blob/main/maze-quest-engine/docs/architecture.md">MİMARİ NOTU ↗</a></div></article>
+</div>
+</section>
+</main>
+<footer class="foot"><a href="/">← ERGİN LAB ANA SAYFA</a><span>ERGİN KAPLAN · İSTANBUL · DEEP PROJECT</span><a href="/ergin-kaplan/">KİŞİSEL PROFİL ↗</a></footer>
+</div>
+<script>
+(()=>{'use strict';
+const W=21,H=13,mazeEl=document.getElementById('maze'),statusEl=document.getElementById('status');
+let cells=[],route=[];
+const key=(x,y)=>y*W+x;
+function generate(){
+ cells=Array.from({length:W*H},()=>1);
+ const stack=[[1,1]];cells[key(1,1)]=0;
+ while(stack.length){
+  const [x,y]=stack[stack.length-1],dirs=[[0,-2],[2,0],[0,2],[-2,0]].sort(()=>Math.random()-.5);
+  let moved=false;
+  for(const [dx,dy] of dirs){const nx=x+dx,ny=y+dy;if(nx>0&&ny>0&&nx<W-1&&ny<H-1&&cells[key(nx,ny)]===1){cells[key(x+dx/2,y+dy/2)]=0;cells[key(nx,ny)]=0;stack.push([nx,ny]);moved=true;break;}}
+  if(!moved)stack.pop();
+ }
+ cells[key(1,1)]=0;cells[key(W-2,H-2)]=0;route=[];render();
+ statusEl.textContent='Yeni labirent üretildi. Başlangıçtan hedefe giden yolu BFS ile hesaplayabilirsin.';
+}
+function solve(){
+ const start=key(1,1),goal=key(W-2,H-2),prev=Array(W*H).fill(-1),queue=[start];prev[start]=start;
+ for(let i=0;i<queue.length;i++){const p=queue[i];if(p===goal)break;const x=p%W,y=Math.floor(p/W);
+  for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy,n=key(nx,ny);if(nx>=0&&ny>=0&&nx<W&&ny<H&&cells[n]===0&&prev[n]===-1){prev[n]=p;queue.push(n);}}
+ }
+ if(prev[goal]===-1){statusEl.textContent='Rota bulunamadı. Yeni bir labirent üret.';return;}
+ route=[];for(let p=goal;p!==start;p=prev[p])route.push(p);route.reverse();render();
+ statusEl.textContent='BFS tamamlandı · '+route.length+' adım · '+queue.length+' düğüm keşfedildi.';
+}
+function render(){
+ mazeEl.replaceChildren();const routeSet=new Set(route);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const n=key(x,y),el=document.createElement('span');el.className='cell '+(cells[n]?'wall':'path');if(routeSet.has(n))el.classList.add('route');if(n===key(1,1))el.classList.add('start');if(n===key(W-2,H-2))el.classList.add('goal');mazeEl.append(el);}
+}
+document.getElementById('newMaze').addEventListener('click',generate);
+document.getElementById('solve').addEventListener('click',solve);
+generate();
+})();
+</script>
+</body>
+</html>
