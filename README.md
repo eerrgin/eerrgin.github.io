@@ -23,8 +23,11 @@
 | `assets/illustrations/`, `assets/` | Özgün vektör çizimler ve SVG arayüz varlıkları |
 | `ergin-lab/` | Mini web deneyleri (ayrı alt sayfalar) |
 | `404.html` | Bulunamayan adresler için sayfa |
-| `scripts/check.mjs` | Yerel bağlantılar, çapalar, CSS varlıkları, JSON/JSONC, JavaScript ve ana sayfa kopyalarının kontrolü |
-| `.github/workflows/ci.yml` | Her push ve pull request'te HTML/bağlantı/JSON/JavaScript kontrolü |
+| `scripts/check.mjs` | Yerel bağlantılar, çapalar, CSS varlıkları, JSON/JSONC, JavaScript, erişilebilirlik ve ana sayfa kopyalarının kontrolü |
+| `scripts/check-asset-budget.mjs` | Ana HTML, bağlı CSS ve JavaScript için kaynak boyutu bütçeleri |
+| `scripts/check-workflow-security.mjs` | Actions izinleri ve sabit commit SHA denetimi |
+| `docs/QUALITY-GATES.md`, `SECURITY.md` | Kalite kapıları, performans ölçüm hedefleri ve güvenlik bildirim süreci |
+| `.github/workflows/ci.yml` | Her push ve pull request'te HTML, bağlantı, JSON, JavaScript, kaynak bütçesi ve workflow güvenlik kontrolü |
 | `public/`, `src/`, `server/`, `vite.config.js` | Tarihsel/yardımcı uygulama dosyaları; ana sayfanın GitHub Pages yayını kök HTML dosyalarından yapılır |
 | `kedi-gorsel-modeli.js` | Ana sayfaya bağlı olmayan görsel sınıflandırma deneyi |
 
@@ -37,7 +40,7 @@ python3 -m http.server 8000 # http://localhost:8000
 
 ## Yayın
 
-GitHub Pages ana site için `main` dalının kökünden yayınlanır. Her push ve pull request'te `.github/workflows/ci.yml` yerel dosya, HTML, çapa, JSON ve JavaScript kontrollerini çalıştırır. MycelForge sayfası `/mycelforge/` altında ayrı kaynak depoya yönlendiren statik bir bilgi sayfasıdır; otomatik paket yayımlayan iş akışı kaldırılmıştır.
+GitHub Pages ana site için `main` dalının kökünden yayınlanır. Her push ve pull request'te `.github/workflows/ci.yml` yerel dosya, HTML, çapa, JSON, JavaScript, ana sayfa kaynak boyutu bütçeleri ve GitHub Actions güvenlik kontrollerini çalıştırır. Workflow eylemleri doğrulanmış sabit commit SHA'larına sabitlenmiştir; Dependabot Actions ve npm güncellemelerini haftalık izler. MycelForge sayfası `/mycelforge/` altında ayrı kaynak depoya yönlendiren statik bir bilgi sayfasıdır; otomatik paket yayımlayan iş akışı kaldırılmıştır.
 
 ## Gizlilik
 
