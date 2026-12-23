@@ -24,7 +24,7 @@ for (const name of workflows) {
     fail("pull_request_target requires a separate security review");
   }
 
-  for (const match of source.matchAll(/^\s*uses:\s*([^\s#]+)\s*$/gm)) {
+  for (const match of source.matchAll(/^\s*uses:\s*([^\s#]+)(?:\s+#.*)?\s*$/gm)) {
     const reference = match[1];
     if (reference.startsWith("./") || reference.startsWith("docker://")) continue;
     const separator = reference.lastIndexOf("@");
