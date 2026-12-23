@@ -81,6 +81,27 @@
       box-shadow:inset 0 0 80px rgba(120,48,28,.18)}
     .arch:before{content:"";position:absolute;inset:14px 14px 0;border:1px solid rgba(243,230,212,.08);border-bottom:0;border-radius:260px 260px 0 0}
     .eyebrow{color:var(--copper);letter-spacing:.26em;text-transform:uppercase;font-size:12px}
+    .main-portal{position:relative;display:block;width:min(760px,100%);margin:0 auto 34px;padding:15px 20px 13px;overflow:hidden;text-align:left;text-decoration:none;color:#f1eeea;border:1px solid rgba(197,43,57,.72);border-radius:13px;background:linear-gradient(112deg,rgba(13,13,17,.97),rgba(32,9,16,.94) 56%,rgba(7,18,16,.96));box-shadow:0 0 0 1px rgba(197,43,57,.08),0 16px 46px rgba(0,0,0,.48),inset 0 0 34px rgba(197,43,57,.075);isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+    .main-portal:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background:radial-gradient(circle at 8% 18%,rgba(117,255,166,.7) 0 1px,transparent 2px),radial-gradient(circle at 17% 74%,rgba(117,255,166,.55) 0 1px,transparent 2px),radial-gradient(circle at 84% 22%,rgba(117,255,166,.65) 0 1px,transparent 2px),radial-gradient(circle at 93% 76%,rgba(117,255,166,.55) 0 1px,transparent 2px),linear-gradient(90deg,transparent,rgba(197,43,57,.08),transparent)}
+    .main-portal:after{content:"";position:absolute;top:0;bottom:0;left:-35%;width:22%;z-index:-1;transform:skewX(-24deg);background:linear-gradient(90deg,transparent,rgba(255,80,95,.12),transparent);animation:portal-scan 7s ease-in-out infinite}
+    @keyframes portal-scan{0%,22%{left:-35%}72%,100%{left:120%}}
+    .main-portal:hover{transform:translateY(-3px);border-color:#f05262;box-shadow:0 0 0 1px rgba(197,43,57,.2),0 20px 56px rgba(0,0,0,.55),0 0 28px rgba(197,43,57,.17),inset 0 0 38px rgba(197,43,57,.1)}
+    .main-portal:focus-visible{outline:2px solid #8effb0;outline-offset:5px}
+    .portal-topline,.portal-bottom{display:flex;align-items:center;gap:9px;color:#aab8b0;font:600 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2em}
+    .portal-led{width:7px;height:7px;flex:none;border-radius:50%;background:#8effb0;box-shadow:0 0 7px #8effb0,0 0 15px rgba(142,255,176,.65);animation:portal-pulse 2.2s ease-in-out infinite}
+    @keyframes portal-pulse{50%{opacity:.42;box-shadow:0 0 3px #8effb0}}
+    .portal-separator{color:#d34b59}
+    .portal-code{margin-left:auto;color:#7c8c83;font-size:8px}
+    .portal-main{display:flex;align-items:center;gap:15px;padding:13px 0 12px}
+    .portal-emblem{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid rgba(197,43,57,.75);border-radius:12px;color:#ff6572;background:linear-gradient(145deg,rgba(197,43,57,.2),rgba(0,0,0,.3));box-shadow:inset 0 0 18px rgba(197,43,57,.13),0 0 16px rgba(197,43,57,.12);font:italic 26px Georgia,serif}
+    .portal-emblem span{text-shadow:0 0 12px rgba(255,76,95,.7)}
+    .portal-copy{min-width:0;flex:1}
+    .portal-copy strong{display:block;color:#fff1ed;font:600 clamp(17px,2.5vw,24px)/1.15 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-shadow:0 0 18px rgba(197,43,57,.22)}
+    .portal-copy small{display:block;margin-top:6px;color:#9daaa5;font-size:11px;letter-spacing:.06em}
+    .portal-arrow{color:#ff6875;font-size:27px;text-shadow:0 0 15px rgba(255,75,95,.55);transition:transform .25s}
+    .main-portal:hover .portal-arrow{transform:translate(3px,-3px)}
+    .portal-bottom{font-size:8px;letter-spacing:.15em;color:#74867b}
+    .portal-line{height:1px;flex:1;background:linear-gradient(90deg,rgba(197,43,57,.65),rgba(142,255,176,.28),transparent)}
     h1{margin:16px 0 8px;font-family:Georgia,serif;font-weight:460;font-size:clamp(52px,9vw,96px);line-height:.95;letter-spacing:-.03em;
       text-shadow:0 8px 40px rgba(40,12,6,.55)}
     .subtitle{margin:0;color:#b9c1c2;letter-spacing:.16em;text-transform:uppercase;font-size:13px}
@@ -176,6 +197,7 @@
     .device-entry small{display:block;color:#f0a1a3;font-size:9px;letter-spacing:.22em}
     .device-entry strong{display:block;margin-top:5px;font:500 clamp(19px,2.5vw,25px) Georgia,serif}
     .device-entry em{font-style:normal;color:#f1b2a9;font-size:23px}
+    @media(max-width:600px){.main-portal{margin-bottom:27px;padding:13px 14px}.portal-main{gap:11px}.portal-emblem{width:40px;height:40px}.portal-copy strong{font-size:17px}.portal-copy small{font-size:10px;line-height:1.45}.portal-topline{font-size:8px}.portal-bottom{font-size:7px}}
     @media(max-width:600px){.instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.instrument{padding:10px 7px}.instrument svg{width:68px;height:68px}.device-facts{grid-template-columns:1fr}.device-console{padding:17px 14px}.console-head{align-items:flex-start;flex-direction:column}.device-entry{padding:16px;gap:10px}}
 
     @media(max-width:700px){.columns,.projects{grid-template-columns:1fr}.topline span:first-child{display:none}.hero{padding-top:56px}}
@@ -210,13 +232,17 @@
     </div>
     <section class="hero" aria-labelledby="name">
       <div class="arch" aria-hidden="true"></div>
-      <div class="eyebrow">Marmara'ya bakan tepe · Constantinopolis</div>
+      <a class="main-portal" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine giriş">
+        <span class="portal-topline"><span class="portal-led"></span> ERGİN LAB <span class="portal-separator">/</span> PRIMARY ACCESS <span class="portal-code">SYS.001</span></span>
+        <span class="portal-main"><span class="portal-emblem" aria-hidden="true"><span> E </span></span><span class="portal-copy"><strong>ANA SİTEYE GİRİŞ</strong><small>Projeler · Sistemler · Dijital deneyler · Açık kaynak</small></span><span class="portal-arrow" aria-hidden="true">↗</span></span>
+        <span class="portal-bottom"><span>GÜVENLİ GEÇİŞ NOKTASI</span><span class="portal-line"></span><span>İSTANBUL · TR</span></span>
+      </a>
       <h1 id="name">Ergin Kaplan</h1>
       <figure class="profile-shot">
         <a class="photo-entry" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine git">
           <img src="/photos/1.jpg" alt="Ergin Kaplan — Ergin Lab ana sitesine git" width="640" height="800" loading="eager" decoding="async" fetchpriority="high">
         </a>
-        <figcaption>01 / Profil kaydı · Ana siteye geçiş</figcaption>
+        <figcaption>01 / Profil kaydı · Ergin Lab</figcaption>
       </figure>
 
       <section class="device-console" aria-labelledby="device-console-title">
@@ -255,15 +281,6 @@
         <span class="pill" id="light">Akşam ışığı</span>
         <span class="pill" id="moon">Ay</span>
       </div>
-      <a class="gateway" href="https://eerrgin.github.io/" aria-label="Ergin Lab ana sitesine geç">
-        <span class="gate-icon" aria-hidden="true">↗</span>
-        <span class="gate-copy">
-          <span class="gate-label">Eşiği geç · Ergin Lab</span>
-          <span class="gate-title">ANA SİTEYE GİRİŞ</span>
-          <span class="gate-hint">Ergin Lab · Projeler, sistem çalışmaları, dijital deneyler ve açık kaynak arşivi.</span>
-        </span>
-        <span class="gate-arrow" aria-hidden="true">→</span>
-      </a>
     </section>
     <section class="section columns">
       <div>
