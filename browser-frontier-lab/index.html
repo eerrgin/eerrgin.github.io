@@ -22,6 +22,8 @@ main{padding:22px 0 44px}section{padding:24px 0;border-bottom:1px solid var(--li
 footer{padding:24px 0 42px;color:var(--muted);font-size:12px}footer a{text-decoration:none}
 @media(max-width:800px){.capabilities{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.shell{width:calc(100% - 24px)}header{padding-top:28px}.capabilities{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}nav a{border:1px solid var(--line);border-radius:99px;padding:7px 11px;text-decoration:none;color:var(--muted);font-size:12px}nav a:hover{color:var(--cyan);border-color:var(--cyan)}.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lab-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:170px}.lab-card h3{margin:0 0 7px;font-size:1.05rem}.lab-card p{margin:0 0 14px;color:var(--muted);font-size:13px}.lab-card a{margin-top:auto;font:11px ui-monospace,monospace;text-decoration:none;color:var(--mint)}.lab-card a:hover{text-decoration:underline}@media(max-width:560px){.lab-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -31,7 +33,7 @@ footer{padding:24px 0 42px;color:var(--muted);font-size:12px}footer a{text-decor
 <h1>Browser <span>Frontier</span> Lab</h1>
 <p class="lede">Tarayıcının içindeki donanımı ve modern web API'lerini görünür kılan küçük bir mühendislik laboratuvarı. Deneyler bu cihazda çalışır; hesaplama verileri sunucuya gönderilmez.</p>
 <div class="meta"><span class="pill">LOCAL-FIRST</span><span class="pill">WEBGPU + JAVASCRIPT</span><span class="pill">NO TRACKING IN THIS LAB</span></div>
-</div></header>
+</div><div class="shell"><nav aria-label="Deney ve rehber bağlantıları"><a href="#learning">Rehberler</a><a href="#experiments">Canlı deneyler</a><a href="#cap-title">Cihaz taraması</a><a href="#compute-title">GPU / CPU</a></nav></div></header>
 <main class="shell">
 <section aria-labelledby="cap-title">
 <p class="eyebrow">01 / CAPABILITY SCAN</p><h2 id="cap-title">Bu tarayıcı neleri destekliyor?</h2>
@@ -58,8 +60,24 @@ footer{padding:24px 0 42px;color:var(--muted);font-size:12px}footer a{text-decor
 </div>
 <p class="notice">Önemli metodoloji notu: CPU süresi yalnızca döngü hesabını; GPU süresi ise tampon oluşturma, veri aktarımı, GPU çalıştırma ve sonuç okuma adımlarını içerir. Bu nedenle iki sayı doğrudan eşdeğer benchmark değildir. Tarayıcı, güç modu, sıcaklık ve başka işlemler sonucu etkiler.</p>
 </section>
+<section id="learning">
+<p class="eyebrow">03 / TECHNICAL LEARNING</p><h2>Teknolojiyi öğren, kodu çalıştır</h2>
+<p class="muted">Her başlıkta önce kavram, ardından küçük ve denetlenebilir bir HTML deneyi var. Örnekler harici kütüphane gerektirmez.</p>
+<div class="lab-grid">
+<article class="lab-card"><h3>WebGPU · Compute rehberi</h3><p>Adapter, device, WGSL, compute pipeline, buffer ve veri okuma hattı. Çalışan GPU adaptör kontrolü.</p><a href="./webgpu-guide.html">REHBERİ İNCELE ↗</a></article>
+<article class="lab-card"><h3>WebGPU · Render örneği</h3><p>WGSL vertex/fragment shader ile GPU üzerinde üçgen çiz. Canvas context ve render pipeline'ı incele.</p><a href="./webgpu-triangle.html">DENEYİ ÇALIŞTIR ↗</a></article>
+<article class="lab-card"><h3>WebAssembly · Rehber ve modül</h3><p>Binary modül, JavaScript köprüsü, i32 fonksiyonu, Component Model ve WASI ayrımı.</p><a href="./wasm-guide.html">WASM MODÜLÜNÜ ÇALIŞTIR ↗</a></article>
+<article class="lab-card"><h3>Modern Web API vitrini</h3><p>WebCodecs, WebTransport, Temporal, View Transitions, Navigation API ve SharedArrayBuffer özellik taraması.</p><a href="./modern-web-apis.html">API VİTRİNİNİ AÇ ↗</a></article>
+<article class="lab-card"><h3>CSS scroll-driven animations</h3><p>Scroll timeline ve view timeline ile JavaScript scroll listener olmadan hareket deneyleri.</p><a href="./scroll-lab.html">SCROLL LAB'I AÇ ↗</a></article>
+<article class="lab-card"><h3>Bir sonraki araştırma: gerçek ölçüm</h3><p>Tekrarlı koşular, ısınma, medyan ve dağılım; cihaz ve tarayıcı bilgisi ile rapor üretme metodolojisi.</p><a href="https://developer.mozilla.org/en-US/docs/Web/Performance">PERFORMANS KAYNAKLARI ↗</a></article>
+</div>
+</section>
+<section id="experiments">
+<p class="eyebrow">04 / EXPERIMENT MAP</p><h2>Öğrenme rotası</h2>
+<div class="panel"><p><strong>1.</strong> WebGPU rehberini oku → compute deneyini çalıştır → render örneğini aç.</p><p><strong>2.</strong> WebAssembly modülünü çalıştır → JavaScript ile arayüz ve Wasm ile çekirdek ayrımını incele.</p><p><strong>3.</strong> Modern API vitrini ile cihaz desteğini kontrol et → scroll laboratuvarında CSS timeline'ları gözlemle.</p><p><strong>4.</strong> Sonuçları farklı cihazlarda tekrarla; tarayıcı sürümü, işletim sistemi, güç modu ve ölçüm koşullarını kaydet.</p></div>
+</section>
 <section>
-<p class="eyebrow">03 / RESEARCH BOUNDARIES</p><h2>Deneyin sınırları</h2>
+<p class="eyebrow">05 / RESEARCH BOUNDARIES</p><h2>Deneyin sınırları</h2>
 <div class="panel"><p>• WebGPU yalnızca tarayıcı ve cihaz destekliyorsa çalıştırılır; destek yoksa JavaScript deneyi kullanılabilir.</p><p>• WebAssembly kontrolü, API varlığını ve küçük bir modülün doğrulanmasını test eder; WASM performansını ölçmez.</p><p>• WebTransport kontrolü yalnızca arayüzün mevcut olup olmadığını bildirir; herhangi bir sunucuya bağlanmaz.</p><p>• Bu sayfa konum, kimlik, dosya veya hesaplama verisi toplamaz. Harici kütüphane ve üçüncü taraf analitik yüklemez.</p></div>
 </section>
 </main>
