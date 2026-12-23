@@ -11,7 +11,7 @@
   const readout = document.createElement("div");
   readout.className = "ecore-readout";
   readout.setAttribute("aria-hidden", "true");
-  readout.innerHTML = '<span>NEURAL NOCTURNE / E-CORE</span><strong>FIELD SYSTEM · ONLINE</strong><span>ISTANBUL / 41.0°N 28.9°E</span>';
+  readout.innerHTML = '<span>NEURAL NOCTURNE / E-CORE</span><strong>FIELD SYSTEM · ONLINE</strong><span>ISTANBUL / 41.0°N 28.9°E</span><a href="https://commons.wikimedia.org/wiki/File:Haydarpa%C5%9Fa_gece.jpg" target="_blank" rel="noopener noreferrer" style="color:rgba(190,195,190,.62);font:8px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-decoration:none">PHOTO: BERKHANTR · CC BY-SA 4.0</a>';
   hero.append(readout);
   const canvas = document.createElement("canvas");
   canvas.className = "ecore-canvas";
