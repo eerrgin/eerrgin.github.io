@@ -167,18 +167,13 @@ for (const directory of ["gh-pages", "github-pages"]) {
 }
 
 
+
 const homepagePath = join(root, "index.html");
 if (existsSync(homepagePath)) {
   const homepage = readFileSync(homepagePath, "utf8");
-  const requiredRuntimeAssets = [
-    "fx.js",
-    "script.js",
-    "tigerk.js",
-    "hat.js",
-    "kokpit.js",
-  ];
-  for (const asset of requiredRuntimeAssets) {
-    if (!new RegExp("<script\\\\b[^>]*\\\\bsrc=[\\\\\"'][^\\\\\"']*" + asset + "(?:\\\\?[^\\\\\"']*)?[\\\\\"']", "i").test(homepage)) {
+  for (const asset of ["fx.js", "script.js", "tigerk.js", "hat.js", "kokpit.js"]) {
+    if (!homepage.includes('src="' + asset) &&
+        !homepage.includes("src='" + asset)) {
       fail("index.html", "required runtime script is not linked: " + asset);
     }
   }
@@ -189,8 +184,7 @@ if (existsSync(homepagePath)) {
   }
 
   const audioEngine = readFileSync(join(root, "script.js"), "utf8");
-  if (!audioEngine.includes("AudioContext") ||
-      !audioEngine.includes("window.Gece")) {
+  if (!audioEngine.includes("AudioContext") || !audioEngine.includes("window.Gece")) {
     fail("script.js", "browser audio engine contract is missing");
   }
 
@@ -205,10 +199,11 @@ const sitemapPath = join(root, "sitemap.xml");
 const robotsPath = join(root, "robots.txt");
 if (existsSync(sitemapPath)) {
   const sitemap = readFileSync(sitemapPath, "utf8");
-  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim());
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
   if (!locations.length) fail("sitemap.xml", "no URL entries found");
 
   const uniqueLocations = new Set();
+  const canonicalOrigin = "https://eerrgin.github.io";
   for (const location of locations) {
     if (uniqueLocations.has(location)) {
       fail("sitemap.xml", "duplicate URL: " + location);
@@ -216,8 +211,7 @@ if (existsSync(sitemapPath)) {
     }
     uniqueLocations.add(location);
 
-    const match = location.match(/^https:\\/\\/eerrgin\\.github\\.io(\\/.*)?$/i);
-    if (!match) {
+    if (!(location === canonicalOrigin || location.startsWith(canonicalOrigin + "/"))) {
       fail("sitemap.xml", "URL is outside the canonical site: " + location);
       continue;
     }
@@ -226,11 +220,11 @@ if (existsSync(sitemapPath)) {
       continue;
     }
 
-    let route = match[1] || "/";
+    let route = location.slice(canonicalOrigin.length) || "/";
     try { route = decodeURIComponent(route); } catch {}
     const target = route.endsWith("/")
-      ? join(root, route.replace(/^\\/+/, ""), "index.html")
-      : join(root, route.replace(/^\\/+/, ""));
+      ? join(root, route.replace(/^\/+/, ""), "index.html")
+      : join(root, route.replace(/^\/+/, ""));
     if (!existsSync(target)) fail("sitemap.xml", "URL has no matching local file: " + location);
   }
 }
