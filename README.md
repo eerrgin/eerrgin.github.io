@@ -10,6 +10,7 @@
 - **MycelForge** — `/mycelforge/` altında yayınlanan miselyum biyomalzeme formül/protokol tarama arayüzü. Kaynak kodu ayrı [MycelForge deposundadır](https://github.com/eerrgin/mycelforge); bu sitedeki sayfa yalnızca kaynak depoya yönlendiren hafif bir bağlantıdır.
 
 
+- **Browser Frontier Lab** — `/browser-frontier-lab/` altında WebGPU compute/render örnekleri, WebAssembly rehberi ve çalışan minimal modül, WebCodecs/WebTransport/Temporal/View Transitions/Navigation API yetenek vitrini ve CSS scroll-driven animation deneyi. Tüm örnekler tekil HTML sayfalarıdır; destek yoksa açıklayıcı fallback verir.
 - **Performans Laboratuvarı** — `/performance-lab/` altında aynı veri üzerinde algoritma sürelerini ölçen, sonuçları doğrulayan ve mikro-benchmark sınırlarını açıklayan tarayıcı deneyi.
 - **Samatya Topos yöntem notu** — `/samatya-sky/hesaplama-yontemi.html` altında Kepler hesabı, koordinat dönüşümü, veri kaynakları, belirsizlikler ve doğrulama planı.
 - **Çalışma tepsisi** — ana sayfada astronomi, atmosfer, kuş arşivi, Ergin Lab, performans, dayanıklılık testleri, MycelForge ve güvenlik araçlarını tek bir mobil uyumlu dizinde toplar.
@@ -23,6 +24,7 @@
 | `assets/illustrations/`, `assets/` | Özgün vektör çizimler ve SVG arayüz varlıkları |
 | `ergin-lab/` | Mini web deneyleri (ayrı alt sayfalar) |
 | `404.html` | Bulunamayan adresler için sayfa |
+| `browser-frontier-lab/` | WebGPU, WebAssembly ve modern web API'leri için rehberler ve bağımsız HTML deneyleri |
 | `scripts/check.mjs` | Yerel bağlantılar, çapalar, CSS varlıkları, JSON/JSONC, JavaScript, erişilebilirlik ve ana sayfa kopyalarının kontrolü |
 | `scripts/check-asset-budget.mjs` | Ana HTML, bağlı CSS ve JavaScript için kaynak boyutu bütçeleri |
 | `scripts/check-workflow-security.mjs` | Actions izinleri ve sabit commit SHA denetimi |
