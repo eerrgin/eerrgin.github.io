@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<meta name="description" content="Ergin Kaplan Browser Frontier Lab: WebGPU hesaplama deneyi, JavaScript karşılaştırması ve tarayıcı yetenekleri için yerel, gizlilik odaklı teknik laboratuvar.">
+<title>Browser Frontier Lab — Ergin Kaplan</title>
+<style>
+:root{color-scheme:dark;--bg:#080d12;--panel:#101923;--panel2:#14222d;--line:#263c49;--ink:#e8f1f5;--muted:#9bb0bc;--cyan:#79d7e8;--mint:#9be0bd;--amber:#f0c27b;--red:#f08e86;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#12313b 0,transparent 34rem),radial-gradient(ellipse at 92% 12%,#1c2937 0,transparent 32rem),var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan)}button{font:inherit}.shell{width:min(1040px,calc(100% - 32px));margin:auto}.top{height:3px;background:linear-gradient(90deg,var(--cyan),#4e8f9e,transparent)}
+header{padding:38px 0 28px;border-bottom:1px solid var(--line)}.eyebrow,.mono{font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(2.6rem,8vw,5.8rem);line-height:.94;letter-spacing:-.07em;margin:18px 0;max-width:850px}h1 span{color:var(--cyan);font-family:Georgia,serif;font-style:italic;font-weight:400}
+.lede{max-width:740px;color:#bfd0d8;font-size:clamp(1rem,2vw,1.15rem)}.meta{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font:10px ui-monospace,monospace}
+main{padding:22px 0 44px}section{padding:24px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(1.45rem,4vw,2.15rem);letter-spacing:-.045em;line-height:1.1;margin:7px 0 12px}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,24px);margin:16px 0}
+.capabilities{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.cap{border:1px solid var(--line);background:#0c141c;border-radius:12px;padding:12px;min-width:0}.cap strong{display:block;font:12px ui-monospace,monospace;margin-bottom:6px}.status{font-size:11px;color:var(--muted)}.status::before{content:"●";margin-right:6px;color:var(--amber)}.status.yes::before{color:var(--mint)}.status.no::before{color:var(--red)}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}.run{background:var(--cyan);color:#061116;border:0;border-radius:12px;padding:12px 18px;font-weight:750;cursor:pointer}.run:disabled{opacity:.55;cursor:wait}.run:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#0b141c;border:1px solid var(--line);border-radius:14px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font:clamp(1.35rem,4vw,2rem) ui-monospace,monospace;color:var(--mint);margin-top:4px;overflow-wrap:anywhere}
+.output{min-height:48px;color:#c6d8df;font-size:13px;white-space:pre-wrap}.notice{border-left:2px solid var(--amber);padding:9px 13px;color:#c1cdd2;background:#151b1c;font-size:12px;margin:14px 0}
+footer{padding:24px 0 42px;color:var(--muted);font-size:12px}footer a{text-decoration:none}
+@media(max-width:800px){.capabilities{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.shell{width:calc(100% - 24px)}header{padding-top:28px}.capabilities{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header><div class="shell">
+<p class="eyebrow">ERGİN KAPLAN / BROWSER SYSTEMS RESEARCH</p>
+<h1>Browser <span>Frontier</span> Lab</h1>
+<p class="lede">Tarayıcının içindeki donanımı ve modern web API'lerini görünür kılan küçük bir mühendislik laboratuvarı. Deneyler bu cihazda çalışır; hesaplama verileri sunucuya gönderilmez.</p>
+<div class="meta"><span class="pill">LOCAL-FIRST</span><span class="pill">WEBGPU + JAVASCRIPT</span><span class="pill">NO TRACKING IN THIS LAB</span></div>
+</div></header>
+<main class="shell">
+<section aria-labelledby="cap-title">
+<p class="eyebrow">01 / CAPABILITY SCAN</p><h2 id="cap-title">Bu tarayıcı neleri destekliyor?</h2>
+<p class="muted">Durumlar özellik tespitidir; performans, güvenlik sertifikası veya üretim uygunluğu anlamına gelmez.</p>
+<div class="capabilities" id="capabilities" aria-live="polite">
+<div class="cap"><strong>WebGPU</strong><span class="status">Kontrol ediliyor</span></div>
+<div class="cap"><strong>WebAssembly</strong><span class="status">Kontrol ediliyor</span></div>
+<div class="cap"><strong>WebTransport</strong><span class="status">Kontrol ediliyor</span></div>
+<div class="cap"><strong>Temporal</strong><span class="status">Kontrol ediliyor</span></div>
+<div class="cap"><strong>Cross-origin isolation</strong><span class="status">Kontrol ediliyor</span></div>
+</div>
+</section>
+<section aria-labelledby="compute-title">
+<p class="eyebrow">02 / COMPUTE EXPERIMENT</p><h2 id="compute-title">GPU mu, CPU mu?</h2>
+<p class="muted">Aynı deterministik vektör toplama işini JavaScript ve WebGPU ile çalıştır. Sonuçlar doğrulanır; yalnızca süreye bakarak donanımlar arasında kesin performans hükmü verilmez.</p>
+<div class="panel">
+<div class="meta"><span class="pill">131,072 FLOAT32 VALUES</span><span class="pill">DETERMINISTIC INPUT</span><span class="pill">RESULT VALIDATION</span></div>
+<div class="actions"><button class="run" id="run" type="button">Deneyi başlat</button><span class="muted" id="run-state" role="status">Başlatılmayı bekliyor.</span></div>
+<div class="results">
+<div class="metric"><span>JavaScript CPU hesaplama</span><strong id="cpu-time">—</strong><span id="cpu-check">Henüz çalıştırılmadı</span></div>
+<div class="metric"><span>WebGPU uçtan uca süre</span><strong id="gpu-time">—</strong><span id="gpu-check">Henüz çalıştırılmadı</span></div>
+</div>
+<p class="output" id="detail" aria-live="polite">Deney başlatıldığında hesaplama ve doğrulama özeti burada görünecek.</p>
+</div>
+<p class="notice">Önemli metodoloji notu: CPU süresi yalnızca döngü hesabını; GPU süresi ise tampon oluşturma, veri aktarımı, GPU çalıştırma ve sonuç okuma adımlarını içerir. Bu nedenle iki sayı doğrudan eşdeğer benchmark değildir. Tarayıcı, güç modu, sıcaklık ve başka işlemler sonucu etkiler.</p>
+</section>
+<section>
+<p class="eyebrow">03 / RESEARCH BOUNDARIES</p><h2>Deneyin sınırları</h2>
+<div class="panel"><p>• WebGPU yalnızca tarayıcı ve cihaz destekliyorsa çalıştırılır; destek yoksa JavaScript deneyi kullanılabilir.</p><p>• WebAssembly kontrolü, API varlığını ve küçük bir modülün doğrulanmasını test eder; WASM performansını ölçmez.</p><p>• WebTransport kontrolü yalnızca arayüzün mevcut olup olmadığını bildirir; herhangi bir sunucuya bağlanmaz.</p><p>• Bu sayfa konum, kimlik, dosya veya hesaplama verisi toplamaz. Harici kütüphane ve üçüncü taraf analitik yüklemez.</p></div>
+</section>
+</main>
+<footer><div class="shell"><p class="mono">ERGİN KAPLAN · EXPERIMENTAL ENGINEERING</p><p><a href="../experimental-engineering-lab/">← Experimental Engineering Lab</a> · <a href="https://eerrgin.github.io/">Ana site</a> · <a href="https://github.com/eerrgin/eerrgin.github.io">Kaynak kod</a></p></div></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const capabilities = [
+  ["WebGPU", () => Boolean(navigator.gpu)],
+  ["WebAssembly", () => typeof WebAssembly === "object" && WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0]))],
+  ["WebTransport", () => "WebTransport" in globalThis],
+  ["Temporal", () => "Temporal" in globalThis],
+  ["Cross-origin isolation", () => globalThis.crossOriginIsolated === true]
+];
+for (const [name, detect] of capabilities) {
+  let supported = false;
+  try { supported = detect(); } catch {}
+  const item = document.createElement("div");
+  item.className = "cap";
+  const title = document.createElement("strong");
+  title.textContent = name;
+  const status = document.createElement("span");
+  status.className = "status " + (supported ? "yes" : "no");
+  status.textContent = supported ? "Mevcut" : "Kullanılamıyor";
+  item.append(title, status);
+  $("capabilities").append(item);
+}
+const count = 131072;
+function makeInputs() {
+  const a = new Float32Array(count), b = new Float32Array(count);
+  for (let i = 0; i < count; i++) { a[i] = Math.fround((i % 997) / 997); b[i] = Math.fround((i % 613) / 613); }
+  return [a, b];
+}
+function cpuAdd(a, b) {
+  const out = new Float32Array(a.length);
+  const start = performance.now();
+  for (let i = 0; i < a.length; i++) out[i] = a[i] + b[i];
+  return { out, ms: performance.now() - start };
+}
+async function gpuAdd(a, b) {
+  if (!navigator.gpu) throw new Error("Bu tarayıcı WebGPU API'sini sunmuyor.");
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) throw new Error("Uygun GPU adaptörü bulunamadı.");
+  const device = await adapter.requestDevice();
+  const usage = GPUBufferUsage;
+  let left, right, output, readback;
+  const start = performance.now();
+  try {
+    const bytes = a.byteLength;
+    left = device.createBuffer({size:bytes,usage:usage.STORAGE|usage.COPY_DST});
+    right = device.createBuffer({size:bytes,usage:usage.STORAGE|usage.COPY_DST});
+    output = device.createBuffer({size:bytes,usage:usage.STORAGE|usage.COPY_SRC});
+    readback = device.createBuffer({size:bytes,usage:usage.MAP_READ|usage.COPY_DST});
+    device.queue.writeBuffer(left,0,a); device.queue.writeBuffer(right,0,b);
+    const module = device.createShaderModule({code:
+      "@group(0) @binding(0) var<storage,read> a: array<f32>;\n"+
+      "@group(0) @binding(1) var<storage,read> b: array<f32>;\n"+
+      "@group(0) @binding(2) var<storage,read_write> out: array<f32>;\n"+
+      "@compute @workgroup_size(64) fn main(@builtin(global_invocation_id) id: vec3<u32>) { let i=id.x; if (i<"+count+"u) { out[i]=a[i]+b[i]; } }"
+    });
+    const pipeline = await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"main"}});
+    const group = device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[
+      {binding:0,resource:{buffer:left}},{binding:1,resource:{buffer:right}},{binding:2,resource:{buffer:output}}
+    ]});
+    const encoder = device.createCommandEncoder();
+    const pass = encoder.beginComputePass();
+    pass.setPipeline(pipeline); pass.setBindGroup(0,group); pass.dispatchWorkgroups(Math.ceil(count/64)); pass.end();
+    encoder.copyBufferToBuffer(output,0,readback,0,bytes);
+    device.queue.submit([encoder.finish()]);
+    await readback.mapAsync(GPUMapMode.READ);
+    const out = new Float32Array(readback.getMappedRange().slice(0));
+    readback.unmap();
+    return {out,ms:performance.now()-start};
+  } finally {
+    for (const buffer of [left,right,output,readback]) if (buffer) buffer.destroy();
+    device.destroy();
+  }
+}
+function validate(actual, expected) {
+  if (actual.length !== expected.length) return false;
+  for (let i=0;i<actual.length;i++) if (Math.abs(actual[i]-expected[i]) > 1e-6) return false;
+  return true;
+}
+$("run").addEventListener("click", async () => {
+  const button=$("run"); button.disabled=true; $("run-state").textContent="Hesaplama sürüyor…";
+  $("detail").textContent="Veriler hazırlanıyor; CPU ve GPU sonuçları doğrulanacak.";
+  $("cpu-time").textContent="—"; $("gpu-time").textContent="—";
+  try {
+    const [a,b]=makeInputs();
+    const cpu=cpuAdd(a,b);
+    $("cpu-time").textContent=cpu.ms.toFixed(2)+" ms";
+    $("cpu-check").textContent=validate(cpu.out,cpu.out)?"Referans çıktı hazır":"Çıktı hatalı";
+    try {
+      const gpu=await gpuAdd(a,b);
+      const ok=validate(gpu.out,cpu.out);
+      $("gpu-time").textContent=gpu.ms.toFixed(2)+" ms";
+      $("gpu-check").textContent=ok?"CPU çıktısıyla eşleşti":"Doğrulama başarısız";
+      $("gpu-check").style.color=ok?"var(--mint)":"var(--red)";
+      $("detail").textContent=ok
+        ? "Doğrulama başarılı: "+count.toLocaleString("tr-TR")+" elemanın tamamı tolerans içinde eşleşti. GPU süresi veri aktarımı ve sonuç okumayı da kapsar."
+        : "Uyarı: GPU çıktısı CPU referansıyla eşleşmedi. Sonuçları performans karşılaştırması olarak kullanmayın.";
+      $("run-state").textContent=ok?"Deney tamamlandı · sonuç doğrulandı":"Deney tamamlandı · doğrulama uyarısı";
+    } catch(error) {
+      $("gpu-time").textContent="Kullanılamıyor";
+      $("gpu-check").textContent=error.message;
+      $("gpu-check").style.color="var(--amber)";
+      $("detail").textContent="JavaScript hesabı tamamlandı. WebGPU çalıştırılamadı; cihazınızda GPU API'si bulunmayabilir veya tarayıcı izni/özelliği kapalı olabilir.";
+      $("run-state").textContent="CPU deneyi tamamlandı · GPU kullanılamıyor";
+    }
+  } catch(error) {
+    $("run-state").textContent="Deney tamamlanamadı";
+    $("detail").textContent=error.message;
+  } finally { button.disabled=false; }
+});
+</script>
+</body>
+</html>
