@@ -166,6 +166,82 @@ for (const directory of ["gh-pages", "github-pages"]) {
   }
 }
 
+
+const homepagePath = join(root, "index.html");
+if (existsSync(homepagePath)) {
+  const homepage = readFileSync(homepagePath, "utf8");
+  const requiredRuntimeAssets = [
+    "fx.js",
+    "script.js",
+    "tigerk.js",
+    "hat.js",
+    "kokpit.js",
+  ];
+  for (const asset of requiredRuntimeAssets) {
+    if (!new RegExp("<script\\\\b[^>]*\\\\bsrc=[\\\\\"'][^\\\\\"']*" + asset + "(?:\\\\?[^\\\\\"']*)?[\\\\\"']", "i").test(homepage)) {
+      fail("index.html", "required runtime script is not linked: " + asset);
+    }
+  }
+
+  if (!homepage.includes("https://cloud.umami.is/script.js") ||
+      !homepage.includes("data-website-id=")) {
+    fail("index.html", "existing Umami analytics integration is missing or incomplete");
+  }
+
+  const audioEngine = readFileSync(join(root, "script.js"), "utf8");
+  if (!audioEngine.includes("AudioContext") ||
+      !audioEngine.includes("window.Gece")) {
+    fail("script.js", "browser audio engine contract is missing");
+  }
+
+  const backgroundEngine = readFileSync(join(root, "fx.js"), "utf8");
+  if (!backgroundEngine.includes("document.hidden") ||
+      !backgroundEngine.includes('dataset.motion === "on"')) {
+    fail("fx.js", "background animation must pause when hidden and respect motion settings");
+  }
+}
+
+const sitemapPath = join(root, "sitemap.xml");
+const robotsPath = join(root, "robots.txt");
+if (existsSync(sitemapPath)) {
+  const sitemap = readFileSync(sitemapPath, "utf8");
+  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1].trim());
+  if (!locations.length) fail("sitemap.xml", "no URL entries found");
+
+  const uniqueLocations = new Set();
+  for (const location of locations) {
+    if (uniqueLocations.has(location)) {
+      fail("sitemap.xml", "duplicate URL: " + location);
+      continue;
+    }
+    uniqueLocations.add(location);
+
+    const match = location.match(/^https:\\/\\/eerrgin\\.github\\.io(\\/.*)?$/i);
+    if (!match) {
+      fail("sitemap.xml", "URL is outside the canonical site: " + location);
+      continue;
+    }
+    if (/[?#]/.test(location)) {
+      fail("sitemap.xml", "URL must not contain query or fragment: " + location);
+      continue;
+    }
+
+    let route = match[1] || "/";
+    try { route = decodeURIComponent(route); } catch {}
+    const target = route.endsWith("/")
+      ? join(root, route.replace(/^\\/+/, ""), "index.html")
+      : join(root, route.replace(/^\\/+/, ""));
+    if (!existsSync(target)) fail("sitemap.xml", "URL has no matching local file: " + location);
+  }
+}
+
+if (existsSync(robotsPath)) {
+  const robots = readFileSync(robotsPath, "utf8");
+  if (!robots.includes("Sitemap: https://eerrgin.github.io/sitemap.xml")) {
+    fail("robots.txt", "canonical sitemap declaration is missing");
+  }
+}
+
 if (errors.length) {
   console.error("✗ " + errors.length + " issue(s) found:\n" + errors.map((error) => "  - " + error).join("\n"));
   process.exit(1);
