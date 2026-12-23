@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ergin Kaplan Apex — Offline Kodlama Mentoru</title>
+<meta name="description" content="Ergin Kaplan Apex: öğrenciler için sıfırdan yazılmış, çevrimdışı çalışan kodlama mentoru. Yapım: Ergin Kaplan." />
+<meta name="author" content="Ergin Kaplan" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0c0b0a;--panel:#161311;--panel2:#1e1a16;--line:#2c261f;--ember:#e07a3a;--ember2:#c45a1a;--copper:#d4a574;--text:#f3ebe2;--muted:#9a8c7c;--ok:#6bcf7a;--bad:#e85d5d;--radius:14px;--font:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:var(--font);background:radial-gradient(1200px 600px at 10% -10%,#2a1c12 0%,transparent 55%),radial-gradient(900px 500px at 100% 0%,#1a1510 0%,transparent 50%),var(--bg);color:var(--text);line-height:1.45}
+button,input,textarea{font:inherit;color:inherit}
+.app{max-width:1280px;margin:0 auto;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:16px;gap:14px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,var(--ember),var(--ember2));display:grid;place-items:center;font-weight:700;font-size:18px;color:#1a1008;box-shadow:0 0 24px rgba(224,122,58,.35)}
+.brand h1{font-size:1.15rem}.brand p{color:var(--muted);font-size:.82rem}
+.badge{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ember);border:1px solid rgba(224,122,58,.35);background:rgba(224,122,58,.08);padding:6px 10px;border-radius:999px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer}
+.tab:hover{color:var(--text);border-color:#3d342b}
+.tab.active{color:#1a1008;background:linear-gradient(180deg,var(--ember),var(--ember2));border-color:transparent;font-weight:600}
+.main{display:grid;grid-template-columns:280px 1fr 300px;gap:14px;min-height:0}
+@media(max-width:980px){.main{grid-template-columns:1fr}.side,.right{order:2}.center{order:1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-height:320px}
+.panel h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
+.panel .body{padding:12px;overflow:auto;flex:1}
+.concept{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 12px;cursor:pointer;margin-bottom:6px}
+.concept:hover{background:var(--panel2);border-color:var(--line)}
+.concept.active{background:rgba(224,122,58,.1);border-color:rgba(224,122,58,.35)}
+.concept .t{font-weight:600;font-size:.92rem}.concept .s{color:var(--muted);font-size:.78rem;margin-top:2px}
+.mastery{height:4px;background:#2a241e;border-radius:4px;margin-top:8px;overflow:hidden}
+.mastery>span{display:block;height:100%;background:linear-gradient(90deg,var(--ember2),var(--ember));width:0%;transition:width .3s}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:240px}
+.msg{padding:12px 14px;border-radius:12px;max-width:95%;border:1px solid var(--line);background:var(--panel2);white-space:pre-wrap;font-size:.92rem}
+.msg.user{align-self:flex-end;background:rgba(224,122,58,.12);border-color:rgba(224,122,58,.3)}
+.msg .who{font-size:.72rem;color:var(--muted);margin-bottom:4px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(0,0,0,.15)}
+.composer input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.composer input:focus{border-color:rgba(224,122,58,.5)}
+.btn{background:linear-gradient(180deg,var(--ember),var(--ember2));color:#1a1008;border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.sm{padding:7px 10px;font-size:.85rem}
+.lab textarea{width:100%;min-height:180px;resize:vertical;background:#0a0908;border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--mono);font-size:.85rem;line-height:1.5;outline:none}
+.lab .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.out{font-family:var(--mono);font-size:.82rem;background:#0a0908;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:72px;white-space:pre-wrap;color:var(--copper)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat .card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat .card b{display:block;font-size:1.15rem;color:var(--ember)}.stat .card span{color:var(--muted);font-size:.78rem}
+.plot{width:100%;height:140px;background:#0a0908;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.footer{text-align:center;color:var(--muted);font-size:.8rem;padding:8px 4px 4px}.footer strong{color:var(--copper)}
+.hidden{display:none!important}.block-title{color:var(--ember);font-weight:600;margin:8px 0 4px}
+.codebox{font-family:var(--mono);font-size:.8rem;background:#0a0908;border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0 10px;overflow-x:auto;white-space:pre}
+.fb{display:flex;gap:6px;margin-top:8px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="mark">EK</div><div><h1>Ergin Kaplan Apex</h1><p>Çevrimdışı kodlama mentoru · Yapım: <strong>Ergin Kaplan</strong></p></div></div>
+<div class="tabs" id="tabs">
+<button class="tab active" data-tab="yol">Yol</button>
+<button class="tab" data-tab="konus">Konuş</button>
+<button class="tab" data-tab="kod">Kod</button>
+<button class="tab" data-tab="iz">İz</button>
+</div>
+<span class="badge">Offline · Self-growing</span>
+</header>
+<div class="main">
+<aside class="panel side"><h2>Müfredat</h2><div class="body" id="concepts"></div></aside>
+<section class="panel center">
+<h2 id="panelTitle">Yol · Kavram</h2>
+<div class="body" id="viewYol"></div>
+<div class="body hidden" id="viewKonus"><div class="chat" id="chat"></div></div>
+<div class="composer hidden" id="composerWrap"><input id="q" placeholder="Apex'e sor…" /><button class="btn" id="askBtn">Gönder</button></div>
+<div class="body hidden lab" id="viewKod">
+<textarea id="editor" spellcheck="false"></textarea>
+<div class="row">
+<button class="btn sm" id="runBtn">Çalıştır (KAP)</button>
+<button class="btn sm ghost" id="gradeBtn">Değerlendir</button>
+<button class="btn sm ghost" id="hintBtn">İpucu</button>
+<button class="btn sm ghost" id="resetBtn">Örnek kod</button>
+</div>
+<div class="out" id="out">Hazır.</div>
+</div>
+<div class="body hidden" id="viewIz">
+<div class="stat" id="stats"></div>
+<svg class="plot" id="plot" viewBox="0 0 300 140" preserveAspectRatio="none"></svg>
+<p style="color:var(--muted);font-size:.82rem;margin-top:10px">Lattice noktaları yerel gömme vektörlerinden türetilir. Ağırlıklar tarayıcıda kalır.</p>
+</div>
+</section>
+<aside class="panel right">
+<h2>Mentor · Durum</h2>
+<div class="body">
+<div class="stat" id="miniStats"></div>
+<p style="margin-top:12px;color:var(--muted);font-size:.85rem" id="introText"></p>
+<div class="fb">
+<button class="btn sm ghost" data-fb="1">Anladım +</button>
+<button class="btn sm ghost" data-fb="0">Karışık −</button>
+</div>
+<p style="margin-top:14px;font-size:.78rem;color:var(--muted)">© Ergin Kaplan · Apex sıfırdan tasarlandı.<br/>Alıntı / harici model yok. Yerel öğrenme.</p>
+</div>
+</aside>
+</div>
+<footer class="footer"><strong>Ergin Kaplan Apex</strong> — bağımsız çevrimdışı mentor. Tasarım ve kod: <strong>Ergin Kaplan</strong>.</footer>
+</div>
+<script>
+const SEED="ERGIN KAPLAN APEX",STORAGE_KEY="ek-apex-mind-v1";
+function xorshift32(seedStr){let h=2166136261>>>0;for(let i=0;i<seedStr.length;i++){h^=seedStr.charCodeAt(i);h=Math.imul(h,16777619)}let s=h||1;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s>>>=0;s^=s<<5;s>>>=0;return(s>>>0)/4294967296}}
+const rand=xorshift32(SEED);
+function gauss(){let u=0,v=0;while(!u)u=rand();while(!v)v=rand();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const CURRICULUM=[
+{id:"degisken",title:"Değişken",summary:"İsimlendirilmiş bellek kutusu",principle:"Bir değişken, değere verilen isimdir.",picture:"Rafta etiketli kutu: kutu=değişken, etiket=isim.",why:"Aynı sayıyı defalarca yazmak yerine isim verirsin.",kap:"let skor = 10\nprint(skor)\nskor = skor + 5\nprint(skor)",js:"let skor = 10;\nconsole.log(skor);",py:"skor = 10\nprint(skor)",ask:"Neden ham sayı yerine isim?",hint:"let ile isim ver, print ile oku.",broken:"skor = 10\nprint(skor)",starter:"let mesaj = \"Merhaba Apex\"\nprint(mesaj)",tests:[{code:"let x = 3\nprint(x)",expect:"3"}]},
+{id:"kosul",title:"Koşul",summary:"if ile dallanma",principle:"Koşul, programa farklı yollar seçtirir.",picture:"Yol ayrımı: yeşil→ilerle, kırmızı→bekle.",why:"Skora ve hataya göre davranış değişir.",kap:"let n = 7\nif n > 5 {\n  print(\"büyük\")\n} else {\n  print(\"küçük\")\n}",js:"const n=7;\nif(n>5)console.log(\"büyük\");",py:"n=7\nif n>5: print(\"büyük\")",ask:"else ne zaman çalışır?",hint:"if false ise else çalışır.",broken:"let n=1\nif n>5{print(\"büyük\")}",starter:"let puan=80\nif puan>=50{\n  print(\"geçti\")\n}else{\n  print(\"kaldı\")\n}",tests:[{code:"let n=9\nif n>5{print(\"evet\")}else{print(\"hayir\")}",expect:"evet"}]},
+{id:"dongu",title:"Döngü",summary:"while ile tekrar",principle:"Koşul doğru olduğu sürece işi tekrarlar.",picture:"Merdiven: her basamakta bir adım.",why:"Tekrarı elle yazmak hataya açıktır.",kap:"let i=0\nwhile i<3{\n  print(i)\n  i=i+1\n}",js:"let i=0;while(i<3){console.log(i);i++}",py:"i=0\nwhile i<3:\n  print(i); i+=1",ask:"Sonsuz döngü neden olur?",hint:"Sayaç artmalı.",broken:"let i=0\nwhile i<3{print(i)}",starter:"let i=1\nwhile i<=3{\n  print(i)\n  i=i+1\n}",tests:[{code:"let i=0\nwhile i<2{print(i)\ni=i+1}",expect:"0\n1"}]},
+{id:"fonksiyon",title:"Fonksiyon",summary:"İsimlendirilmiş işlem",principle:"Girdiyi alıp çıktı üreten blok.",picture:"Fabrika makinesi.",why:"Aynı mantığı bir kez yazıp çağırırsın.",kap:"fn kare(n){\n  return n*n\n}\nprint(kare(4))",js:"function kare(n){return n*n}",py:"def kare(n): return n*n",ask:"return ne işe yarar?",hint:"fn ad(param){ return değer }",broken:"fn kare(n){n*n}\nprint(kare(3))",starter:"fn topla(a,b){\n  return a+b\n}\nprint(topla(2,5))",tests:[{code:"fn kare(n){return n*n}\nprint(kare(5))",expect:"25"}]},
+{id:"dizi",title:"Dizi",summary:"Sıralı koleksiyon",principle:"Değerleri sırayla tutar; indeks 0'dan başlar.",picture:"Numaralı dolap gözleri.",why:"Birden fazla değeri tek isim altında gezmek için.",kap:"let s=[10,20,30]\nprint(s[1])\nprint(len(s))",js:"const s=[10,20,30]",py:"s=[10,20,30]",ask:"İlk elemanın indeksi?",hint:"len(dizi) uzunluk verir.",broken:"let s=[1,2,3]\nprint(s(0))",starter:"let sayilar=[5,8,12]\nprint(sayilar[0])\nprint(len(sayilar))",tests:[{code:"let s=[7,8,9]\nprint(s[0])",expect:"7"}]},
+{id:"hata",title:"Hata okuma",summary:"Mesajdan kök neden",principle:"Hata mesajı haritadır.",picture:"GPS sapması.",why:"Korkmadan okursan düzeltme hızlanır.",kap:"let x=1\nprint(x)",js:"let x=1",py:"x=1",ask:"Tanımsız isim hatası?",hint:"Önce tanımla.",broken:"print(bilinmeyen)",starter:"let ad=\"Kaplan\"\nprint(ad)",tests:[{code:"let a=1\nprint(a)",expect:"1"}]},
+{id:"plan",title:"Planlama",summary:"Önce düşün sonra yaz",principle:"Girdi→işlem→çıktı.",picture:"Mimari çizim.",why:"Dağınık deneme yavaştır.",kap:"let toplam=0\nlet i=1\nwhile i<=4{\n  toplam=toplam+i\n  i=i+1\n}\nprint(toplam)",js:"let toplam=0",py:"print(sum(range(1,5)))",ask:"İlk adım kod mu örnek mü?",hint:"Örnek girdi/çıktı yaz.",broken:"print(1+2+3+4)",starter:"let toplam=0\nlet i=1\nwhile i<=3{\n  toplam=toplam+i\n  i=i+1\n}\nprint(toplam)",tests:[{code:"let t=0\nlet i=1\nwhile i<=3{t=t+i\ni=i+1}\nprint(t)",expect:"6"}]},
+{id:"stil",title:"Okunabilir stil",summary:"İsim ve niyet",principle:"Kod önce insan için yazılır.",picture:"El yazısı.",why:"Takım aynı metni okuyacak.",kap:"let ogrenciSayisi=24\nprint(ogrenciSayisi)",js:"const ogrenciSayisi=24",py:"ogrenci_sayisi=24",ask:"x1 yerine ne yazardın?",hint:"Anlamlı isim seç.",broken:"let x=1\nprint(x)",starter:"let maksimumSkor=100\nprint(maksimumSkor)",tests:[{code:"let maksimumSkor=100\nprint(maksimumSkor)",expect:"100"}]}
+];
+class KapError extends Error{constructor(msg,line){super(msg);this.line=line}}
+function tokenize(src){const tokens=[],lines=src.split("\n");for(let li=0;li<lines.length;li++){const lineStr=lines[li];const r=/\s+|(\/\/.*)|(\d+\.?\d*)|(\w+)|("[^"]*")|(\{)|(\})|(\()|(\))|(\[)|(\])|(,)|(==)|(!=)|(<=)|(>=)|(=)|(\+)|(-)|(\*)|(\/)|(<|>)/g;let mm;while((mm=r.exec(lineStr))){if(mm[1])continue;if(mm[2])tokens.push({t:"num",v:Number(mm[2]),line:li+1});else if(mm[3]){const kw=mm[3],keywords={let:1,if:1,else:1,while:1,fn:1,return:1,print:1,true:1,false:1};tokens.push({t:keywords[kw]?kw:"id",v:kw,line:li+1})}else if(mm[4])tokens.push({t:"str",v:mm[4].slice(1,-1),line:li+1});else{const op=mm[5]||mm[6]||mm[7]||mm[8]||mm[9]||mm[10]||mm[11]||mm[12]||mm[13]||mm[14]||mm[15]||mm[16]||mm[17]||mm[18]||mm[19]||mm[20]||mm[21];tokens.push({t:op,v:op,line:li+1})}}}tokens.push({t:"eof",v:"eof",line:lines.length});return tokens}
+function parse(tokens){let i=0;const peek=()=>tokens[i];const eat=t=>{const c=tokens[i];if(t&&c.t!==t)throw new KapError(`Beklenen ${t}, gelen ${c.t}`,c.line);i++;return c};
+function parseProgram(){const body=[];while(peek().t!=="eof")body.push(parseStmt());return{type:"program",body}}
+function parseStmt(){const c=peek();if(c.t==="let")return parseLet();if(c.t==="if")return parseIf();if(c.t==="while")return parseWhile();if(c.t==="fn")return parseFn();if(c.t==="return"){eat("return");return{type:"return",expr:parseExpr(),line:c.line}}if(c.t==="print"){eat("print");eat("(");const e=parseExpr();eat(")");return{type:"print",expr:e,line:c.line}}if(c.t==="id"){const id=eat("id");if(peek().t==="="){eat("=");return{type:"assign",name:id.v,expr:parseExpr(),line:id.line}}i--;return{type:"expr",expr:parseExpr(),line:c.line}}throw new KapError("İfade bekleniyordu",c.line)}
+function parseLet(){const line=eat("let").line;const name=eat("id").v;eat("=");return{type:"let",name,expr:parseExpr(),line}}
+function parseBlock(){eat("{");const body=[];while(peek().t!=="}"&&peek().t!=="eof")body.push(parseStmt());eat("}");return body}
+function parseIf(){const line=eat("if").line;const cond=parseExpr();const then=parseBlock();let els=null;if(peek().t==="else"){eat("else");els=parseBlock()}return{type:"if",cond,then,else:els,line}}
+function parseWhile(){const line=eat("while").line;const cond=parseExpr();return{type:"while",cond,body:parseBlock(),line}}
+function parseFn(){const line=eat("fn").line;const name=eat("id").v;eat("(");const params=[];if(peek().t!==")"){params.push(eat("id").v);while(peek().t===","){eat(",");params.push(eat("id").v)}}eat(")");return{type:"fn",name,params,body:parseBlock(),line}}
+function parseExpr(){return parseCmp()}
+function parseCmp(){let left=parseAdd();while(["==","!=","<",">","<=",">="].includes(peek().t)){const op=eat(peek().t).t;left={type:"bin",op,left,right:parseAdd()}}return left}
+function parseAdd(){let left=parseMul();while(peek().t==="+"||peek().t==="-"){const op=eat(peek().t).t;left={type:"bin",op,left,right:parseMul()}}return left}
+function parseMul(){let left=parsePrimary();while(peek().t==="*"||peek().t==="/"){const op=eat(peek().t).t;left={type:"bin",op,left,right:parsePrimary()}}return left}
+function parsePrimary(){const c=peek();if(c.t==="num"){eat("num");return{type:"num",v:c.v}}if(c.t==="str"){eat("str");return{type:"str",v:c.v}}if(c.t==="true"){eat("true");return{type:"bool",v:true}}if(c.t==="false"){eat("false");return{type:"bool",v:false}}if(c.t==="["){eat("[");const els=[];if(peek().t!=="]"){els.push(parseExpr());while(peek().t===","){eat(",");els.push(parseExpr())}}eat("]");return{type:"arr",els}}if(c.t==="("){eat("(");const e=parseExpr();eat(")");return e}if(c.t==="id"){const name=eat("id").v;if(peek().t==="("){eat("(");const args=[];if(peek().t!==")"){args.push(parseExpr());while(peek().t===","){eat(",");args.push(parseExpr())}}eat(")");return{type:"call",name,args}}if(peek().t==="["){eat("[");const idx=parseExpr();eat("]");return{type:"index",name,idx}}return{type:"var",name}}throw new KapError("Birincil ifade bekleniyordu",c.line)}
+return parseProgram()}
+class ReturnSignal{constructor(value){this.value=value}}
+function runKap(src,maxSteps=10000){const tokens=tokenize(src),ast=parse(tokens),output=[];let steps=0;const global=Object.create(null);global.len=a=>{if(Array.isArray(a))return a.length;if(typeof a==="string")return a.length;throw new KapError("len dizi veya metin bekler",0)};global.print=(...args)=>{output.push(args.map(String).join(" "));return null};
+function truthy(v){return!(v===false||v===null||v===undefined||v===0||v==="")}
+function envGet(env,name){if(name in env)return env[name];if(env.__parent)return envGet(env.__parent,name);throw new KapError(`Tanımsız isim: ${name}`,0)}
+function envSet(env,name,val){if(name in env){env[name]=val;return}if(env.__parent&&name in env.__parent){envSet(env.__parent,name,val);return}env[name]=val}
+function evalExpr(node,env){if(++steps>maxSteps)throw new KapError("Adım limiti aşıldı",0);switch(node.type){case"num":case"str":case"bool":return node.v;case"var":return envGet(env,node.name);case"arr":return node.els.map(e=>evalExpr(e,env));case"index":{const arr=envGet(env,node.name),idx=evalExpr(node.idx,env);if(!Array.isArray(arr))throw new KapError("İndeks dizi üzerinde olmalı",0);return arr[idx]}case"bin":{const l=evalExpr(node.left,env),r=evalExpr(node.right,env);switch(node.op){case"+":return l+r;case"-":return l-r;case"*":return l*r;case"/":return l/r;case"==":return l===r;case"!=":return l!==r;case"<":return l<r;case">":return l>r;case"<=":return l<=r;case">=":return l>=r}}case"call":{const fn=envGet(env,node.name),args=node.args.map(a=>evalExpr(a,env));if(typeof fn==="function")return fn(...args);if(fn&&fn.__fn){const local=Object.create(null);local.__parent=fn.env;fn.params.forEach((p,i)=>{local[p]=args[i]});try{execBlock(fn.body,local)}catch(e){if(e instanceof ReturnSignal)return e.value;throw e}return null}throw new KapError(`${node.name} çağrılamaz`,0)}default:throw new KapError("Bilinmeyen ifade",0)}}
+function execStmt(node,env){if(++steps>maxSteps)throw new KapError("Adım limiti aşıldı",node.line||0);switch(node.type){case"let":env[node.name]=evalExpr(node.expr,env);break;case"assign":envSet(env,node.name,evalExpr(node.expr,env));break;case"print":output.push(String(evalExpr(node.expr,env)));break;case"if":if(truthy(evalExpr(node.cond,env)))execBlock(node.then,env);else if(node.else)execBlock(node.else,env);break;case"while":{let guard=0;while(truthy(evalExpr(node.cond,env))){execBlock(node.body,env);if(++guard>maxSteps)throw new KapError("Döngü limiti",node.line)}break}case"fn":env[node.name]={__fn:true,params:node.params,body:node.body,env};break;case"return":throw new ReturnSignal(evalExpr(node.expr,env));case"expr":evalExpr(node.expr,env);break;default:throw new KapError("Bilinmeyen ifade",node.line||0)}}
+function execBlock(body,env){for(const s of body)execStmt(s,env)}
+try{execBlock(ast.body,global);return{ok:true,output:output.join("\n"),steps}}catch(e){return{ok:false,error:e.message||String(e),line:e.line,output:output.join("\n")}}}
+function createMind(){const dim=16,vocab=["merhaba","kod","dongu","kosul","fonksiyon","hata","plan","stil","degisken","dizi","yardim","ornek"],E=new Float32Array(vocab.length*dim);for(let i=0;i<E.length;i++)E[i]=gauss()*0.08;return{dim,vocab,E,mastery:Object.fromEntries(CURRICULUM.map(c=>[c.id,0.08+rand()*0.05])),style:"sokrat",steps:0,chats:0,journal:[]}}
+function tokenizeText(s){return(s||"").toLowerCase().replace(/[^a-zöçşığü0-9\s]/gi," ").split(/\s+/).filter(Boolean)}
+function embed(mind,text){const toks=tokenizeText(text),v=new Float32Array(mind.dim);let n=0;for(const t of toks){let idx=mind.vocab.indexOf(t);if(idx<0){if(mind.vocab.length<200){mind.vocab.push(t);const next=new Float32Array(mind.vocab.length*mind.dim);next.set(mind.E);for(let i=mind.E.length;i<next.length;i++)next[i]=gauss()*0.05;mind.E=next;idx=mind.vocab.length-1}else continue}for(let d=0;d<mind.dim;d++)v[d]+=mind.E[idx*mind.dim+d];n++}if(n)for(let d=0;d<mind.dim;d++)v[d]/=n;return v}
+function predictIntent(mind,text){const v=embed(mind,text);let best=CURRICULUM[0].id,bestS=-1e9;for(const c of CURRICULUM){const cv=embed(mind,c.title+" "+c.summary+" "+c.principle);let s=0;for(let i=0;i<mind.dim;i++)s+=v[i]*cv[i];if(s>bestS){bestS=s;best=c.id}}return best}
+function saveMind(mind){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({vocab:mind.vocab,E:Array.from(mind.E),mastery:mind.mastery,style:mind.style,steps:mind.steps,chats:mind.chats,journal:mind.journal.slice(-40)}))}catch(_)}
+function loadMind(){try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return createMind();const d=JSON.parse(raw),m=createMind();m.vocab=d.vocab||m.vocab;m.E=Float32Array.from(d.E||m.E);m.mastery=d.mastery||m.mastery;m.style=d.style||m.style;m.steps=d.steps||0;m.chats=d.chats||0;m.journal=d.journal||[];return m}catch(_){return createMind()}}
+function teach(concept,style){const lines=[`【${concept.title}】`];if(style==="sokrat")lines.push(concept.principle,"","Soru: "+concept.ask,"İpucu: "+concept.hint);else if(style==="ornek")lines.push(concept.picture,"","KAP örneği:",concept.kap);else lines.push(concept.why,"","İpucu: "+concept.hint,"Kırık örnek:",concept.broken);lines.push("","— Ergin Kaplan Apex");return lines.join("\n")}
+function converse(mind,text,activeId){mind.chats++;mind.steps++;const intent=predictIntent(mind,text);const concept=CURRICULUM.find(c=>c.id===intent)||CURRICULUM.find(c=>c.id===activeId)||CURRICULUM[0];embed(mind,text);const lower=text.toLowerCase();let reply;if(/merhaba|selam|hey/.test(lower))reply="Merhaba. Ben Ergin Kaplan Apex — çevrimdışı kodlama mentorum.\nHangi kavramı açalım?\n\n— Ergin Kaplan Apex";else if(/kimsin|sen kim/.test(lower))reply="Ergin Kaplan Apex'im. Sıfırdan yazılmış yerel mentor.\nYapım: Ergin Kaplan.";else if(/ipucu|hint/.test(lower))reply=teach(concept,"ipucu");else if(/örnek|ornek/.test(lower))reply=teach(concept,"ornek");else reply=teach(concept,mind.style);mind.journal.push({t:Date.now(),q:text.slice(0,80),intent:concept.id});saveMind(mind);return{reply,conceptId:concept.id}}
+function gradeCode(concept,code){let pass=0;for(const t of concept.tests){const r=runKap(t.code);if(r.ok&&String(r.output).trim()===String(t.expect).trim())pass++}return{student:runKap(code),pass,total:concept.tests.length}}
+let mind=loadMind(),activeId=CURRICULUM[0].id;
+const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&","<":"<",">":">","\"":""","'":"&#39;"}[m]))}
+function renderConcepts(){const root=$("concepts");root.innerHTML="";for(const c of CURRICULUM){const b=document.createElement("button");b.className="concept"+(c.id===activeId?" active":"");b.innerHTML=`<div class="t">${c.title}</div><div class="s">${c.summary}</div><div class="mastery"><span style="width:${Math.round((mind.mastery[c.id]||0)*100)}%"></span></div>`;b.onclick=()=>{activeId=c.id;renderConcepts();renderYol();$("editor").value=c.starter;$("out").textContent="Hazır."};root.appendChild(b)}}
+function renderYol(){const c=CURRICULUM.find(x=>x.id===activeId);$("panelTitle").textContent="Yol · "+c.title;$("viewYol").innerHTML=`<div class="block-title">İlke</div><p>${c.principle}</p><div class="block-title">Resim</div><p>${c.picture}</p><div class="block-title">Neden</div><p>${c.why}</p><div class="block-title">KAP</div><div class="codebox">${escapeHtml(c.kap)}</div><div class="block-title">JavaScript</div><div class="codebox">${escapeHtml(c.js)}</div><div class="block-title">Python</div><div class="codebox">${escapeHtml(c.py)}</div><div class="block-title">Soru</div><p>${c.ask}</p>`;$("introText").textContent=`Aktif: ${c.title}. Stil: ${mind.style}. Adım: ${mind.steps}.`}
+function addMsg(who,text){const chat=$("chat"),div=document.createElement("div");div.className="msg "+(who==="user"?"user":"apex");div.innerHTML=`<div class="who">${who==="user"?"Sen":"Ergin Kaplan Apex"}</div>${escapeHtml(text)}`;chat.appendChild(div);chat.scrollTop=chat.scrollHeight}
+function renderStats(){const avg=Object.values(mind.mastery).reduce((a,b)=>a+b,0)/CURRICULUM.length;$("stats").innerHTML=`<div class="card"><b>${mind.chats}</b><span>Sohbet</span></div><div class="card"><b>${mind.steps}</b><span>Adım</span></div><div class="card"><b>${Math.round(avg*100)}%</b><span>Ustalık</span></div><div class="card"><b>${mind.vocab.length}</b><span>Sözcük</span></div>`;$("miniStats").innerHTML=`<div class="card"><b>${Math.round((mind.mastery[activeId]||0)*100)}%</b><span>Bu kavram</span></div><div class="card"><b>${mind.style}</b><span>Stil</span></div>`;const svg=$("plot");let dots="";for(let i=0;i<Math.min(mind.vocab.length,40);i++){const x=Math.max(6,Math.min(294,10+(i%10)*28+(mind.E[i*mind.dim]||0)*40));const y=Math.max(6,Math.min(134,20+Math.floor(i/10)*28+(mind.E[i*mind.dim+1]||0)*40));dots+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#e07a3a" opacity="0.85"/>`}svg.innerHTML=`<rect width="300" height="140" fill="#0a0908"/>`+dots}
+function setTab(name){document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===name));$("viewYol").classList.toggle("hidden",name!=="yol");$("viewKonus").classList.toggle("hidden",name!=="konus");$("composerWrap").classList.toggle("hidden",name!=="konus");$("viewKod").classList.toggle("hidden",name!=="kod");$("viewIz").classList.toggle("hidden",name!=="iz");if(name==="yol")renderYol();if(name==="iz")renderStats();if(name==="konus"&&!$("chat").children.length)addMsg("apex","Ergin Kaplan Apex hazır.\nSoldan kavram seç veya buradan sor.");$("panelTitle").textContent=name==="yol"?"Yol · Kavram":name==="konus"?"Konuş · Mentor":name==="kod"?"Kod · KAP":"İz · Büyüme"}
+document.getElementById("tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t)setTab(t.dataset.tab)});
+$("askBtn").onclick=()=>{const q=$("q").value.trim();if(!q)return;addMsg("user",q);$("q").value="";const{reply,conceptId}=converse(mind,q,activeId);activeId=conceptId;renderConcepts();addMsg("apex",reply);renderStats()};
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")$("askBtn").click()});
+$("runBtn").onclick=()=>{const r=runKap($("editor").value);if(r.ok)$("out").innerHTML=`<span class="ok">OK</span>\n${escapeHtml(r.output||"(çıktı yok)")}`;else $("out").innerHTML=`<span class="bad">Hata</span> ${escapeHtml(r.error)}`;mind.steps++;saveMind(mind)};
+$("gradeBtn").onclick=()=>{const c=CURRICULUM.find(x=>x.id===activeId),g=gradeCode(c,$("editor").value);let msg=g.student.ok?`Çalıştı.\n${g.student.output||"(çıktı yok)"}\n`:`Hata: ${g.student.error}\n`;msg+=`Test: ${g.pass}/${g.total}`;if(g.pass===g.total&&g.student.ok){mind.mastery[c.id]=Math.min(1,(mind.mastery[c.id]||0)+0.12);msg+="\nUstalık +"}$("out").textContent=msg;mind.steps++;saveMind(mind);renderConcepts();renderStats()};
+$("hintBtn").onclick=()=>{const c=CURRICULUM.find(x=>x.id===activeId);$("out").textContent="İpucu: "+c.hint};
+$("resetBtn").onclick=()=>{const c=CURRICULUM.find(x=>x.id===activeId);$("editor").value=c.starter;$("out").textContent="Örnek yüklendi."};
+document.querySelectorAll("[data-fb]").forEach(btn=>{btn.onclick=()=>{const pos=btn.getAttribute("data-fb")==="1";mind.mastery[activeId]=Math.min(1,Math.max(0,(mind.mastery[activeId]||0)+(pos?0.06:-0.03)));if(pos)mind.style=mind.style==="sokrat"?"ornek":mind.style==="ornek"?"ipucu":"sokrat";mind.steps++;saveMind(mind);renderConcepts();renderStats();$("introText").textContent=pos?"Anlayış +. Stil güncellendi.":"Karışık. Daha sade anlatacağım."}});
+renderConcepts();renderYol();renderStats();$("editor").value=CURRICULUM[0].starter;$("introText").textContent="Ergin Kaplan Apex hazır. Kavram seç, sor, kodla.";
+</script>
+</body>
+</html>
