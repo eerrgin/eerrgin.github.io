@@ -25,7 +25,7 @@ Küçük yazılım deneyleri, tarayıcı içinde çalışan araçlar, retro aray
 - Greyfield FM, Web Audio API ile tarayıcıda sentetik ses üretir. Ziyaretçinin kendi cihazından seçtiği ses dosyası yalnızca yerel tarayıcı nesne adresiyle çalar; sunucuya yüklenmez.
 - Hava durumu, hava kalitesi, deprem, ISS ve harita karo servisleri kaldırılmıştır. İstanbul kokpiti ölçeksiz, yerel bir vektör şemasıdır; canlı veri veya navigasyon sunmaz.
 - Kuş Hattı, Wikipedia görsel/özet API'sini çağırmaz. Wikipedia yalnızca kullanıcı isterse açabileceği dış kaynak bağlantısıdır.
-- Analitik, reklam pikseli veya sosyal medya takip betiği yoktur.
+- Ana sayfada `https://cloud.umami.is/script.js` üzerinden Umami analitik betiği yüklenir. Reklam pikseli veya sosyal medya takip betiği kullanılmaz. Analitik verilerinin kapsamı ve saklama süresi Umami proje ayarlarına ve sağlayıcı koşullarına bağlıdır; cookieless veya anonim ölçüm iddiası ayarlar doğrulanmadan yapılmamalıdır.
 - Samatya Topos, Three.js 0.170.0 modülünü jsDelivr üzerinden yükler. Kütüphane MIT lisanslıdır; lisans bildirimi `THIRD-PARTY-NOTICES.md` dosyasındadır.
 
 ## Kaynak bağlantıları
