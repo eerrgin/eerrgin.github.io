@@ -33,3 +33,6 @@ jobs:
 
       - name: Enforce homepage source asset budgets
         run: node scripts/check-asset-budget.mjs
+
+      - name: Audit workflow security
+        run: node scripts/check-workflow-security.mjs
