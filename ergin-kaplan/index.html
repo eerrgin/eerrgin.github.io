@@ -343,6 +343,60 @@
         <a class="project" href="https://github.com/eerrgin"><strong>Açık kaynak arşivi</strong><span>Projeler, kaynak kodları ve geliştirme geçmişi.</span></a>
       </div>
     </section>
+    
+    <style>
+    .ek-free-tools{--eft-red:#c52b39;--eft-olive:#8aa997;position:relative;max-width:980px;margin:clamp(30px,5vw,58px) auto 0;border:1px solid rgba(197,43,57,.38);border-radius:18px;overflow:hidden;background:linear-gradient(135deg,rgba(13,16,20,.96),rgba(29,12,16,.94) 58%,rgba(11,22,19,.94));box-shadow:0 18px 48px rgba(0,0,0,.25);color:#e9e9e6;font-family:inherit}
+    .ek-free-tools:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle at 9% 15%,rgba(138,169,151,.6) 0 1px,transparent 2px),radial-gradient(circle at 91% 80%,rgba(197,43,57,.65) 0 1px,transparent 2px)}
+    .ek-free-tools>summary{position:relative;display:flex;align-items:center;gap:14px;padding:17px 19px;cursor:pointer;list-style:none;min-height:86px}
+    .ek-free-tools>summary::-webkit-details-marker{display:none}
+    .ek-free-tools>summary:focus-visible{outline:2px solid #8effb0;outline-offset:-4px;border-radius:14px}
+    .ekft-emblem{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid rgba(197,43,57,.6);border-radius:13px;color:#f06b73;background:rgba(197,43,57,.1);font:italic 25px Georgia,serif}
+    .ekft-summary-copy{min-width:0;flex:1}
+    .ekft-kicker{display:block;color:#a7c2b1;font:600 9px/1.5 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+    .ekft-title{display:block;margin:3px 0;color:#f4eee8;font:600 clamp(16px,2.4vw,21px)/1.2 Georgia,serif;letter-spacing:.015em}
+    .ekft-subtitle{display:block;color:#aeb6b8;font-size:12px;line-height:1.5}
+    .ekft-toggle{flex:none;color:#e56a72;font:22px/1 ui-monospace,monospace;transition:transform .2s}
+    .ek-free-tools[open] .ekft-toggle{transform:rotate(45deg)}
+    .ekft-body{position:relative;padding:0 19px 19px;border-top:1px solid rgba(197,43,57,.17)}
+    .ekft-intro{max-width:720px;margin:15px 0;color:#aeb6b8;font-size:13px;line-height:1.75}
+    .ekft-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:17px;border:1px solid rgba(138,169,151,.22);border-radius:13px;background:linear-gradient(110deg,rgba(197,43,57,.09),rgba(8,13,17,.62) 58%,rgba(138,169,151,.07))}
+    .ekft-number{display:inline-block;margin-bottom:7px;color:#d56a70;font:600 9px ui-monospace,monospace;letter-spacing:.17em}
+    .ekft-card h3{margin:0 0 7px;color:#f3eee8;font:500 clamp(19px,2.8vw,25px)/1.2 Georgia,serif}
+    .ekft-card p{margin:5px 0;color:#aeb6b8;font-size:12px;line-height:1.65}
+    .ekft-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+    .ekft-features span{padding:5px 8px;border:1px solid rgba(197,43,57,.22);border-radius:99px;color:#d5d9d4;background:rgba(255,255,255,.025);font-size:10px}
+    .ekft-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:130px;padding:12px 14px;border:1px solid rgba(197,43,57,.55);border-radius:9px;color:#f4e9e4;background:rgba(197,43,57,.13);text-decoration:none;font:600 10px ui-monospace,monospace;letter-spacing:.07em;transition:background .2s,border-color .2s,transform .2s}
+    .ekft-action:hover{transform:translateY(-2px);background:rgba(197,43,57,.23);border-color:#e56a72}
+    .ekft-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;color:#7f9990;font:9px/1.5 ui-monospace,monospace;letter-spacing:.1em}
+    @media(max-width:560px){.ek-free-tools>summary{gap:10px;padding:14px}.ekft-emblem{width:40px;height:40px}.ekft-subtitle{font-size:11px}.ekft-body{padding:0 12px 13px}.ekft-card{grid-template-columns:1fr;gap:12px;padding:13px}.ekft-action{width:100%}.ekft-foot{font-size:8px}}
+    </style>
+    <details class="ek-free-tools" id="ek-free-tools">
+      <summary aria-controls="ek-free-tools-content">
+        <span class="ekft-emblem" aria-hidden="true">e.</span>
+        <span class="ekft-summary-copy">
+          <span class="ekft-kicker">ERGİN KAPLAN / ÜCRETSİZ ARAÇLAR · FREE TOOLS</span>
+          <span class="ekft-title">Ücretsiz ve Reklamsız Araçlar</span>
+          <span class="ekft-subtitle">Günlük işler için bağımsız, erişilebilir ve açıklamalı yazılım araçları.</span>
+        </span>
+        <span class="ekft-toggle" aria-hidden="true">＋</span>
+      </summary>
+      <div class="ekft-body" id="ek-free-tools-content">
+        <p class="ekft-intro">Bu alan, Ergin Kaplan tarafından geliştirilen ücretsiz araçların büyüyen kataloğudur. Her yeni çalışma 02, 03, 04… şeklinde eklenecek; panelin tasarımı ve sayfanın mevcut görünümü korunacaktır.</p>
+        <article class="ekft-card">
+          <div>
+            <span class="ekft-number">01 / GÖRSEL ARAÇLARI · IMAGE TOOLS</span>
+            <h3>ImageForge</h3>
+            <p><strong>TR:</strong> Fotoğraflarını cihazından çıkarmadan incele. GPS ve EXIF bilgilerini kontrol et, görsel olarak benzer dosyaları bul, metadata içermeyen temiz kopyalar oluştur ve görselleri topluca boyutlandır.</p>
+            <p><strong>EN:</strong> Inspect images locally, detect GPS/EXIF metadata, find visually similar files, export metadata-clean copies and resize images in batches.</p>
+            <div class="ekft-features"><span>Ücretsiz / Free</span><span>Reklamsız / Ad-free</span><span>Yerel işleme / Local-first</span><span>Android + Windows</span></div>
+          </div>
+          <a class="ekft-action" href="https://github.com/eerrgin/ImageForge" target="_blank" rel="noopener noreferrer">PROJEYİ İNCELE ↗</a>
+        </article>
+        <div class="ekft-foot"><span>01 / 01 · İLK ARAÇ YAYIN KATALOĞUNDA</span><span>ERGİN KAPLAN · ERGİN LAB</span></div>
+      </div>
+    </details>
+    
+
     <section class="section">
       <div class="kicker">05 / Dış bağlantılar</div>
       <h2>Diğer izler.</h2>
