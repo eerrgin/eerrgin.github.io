@@ -76,7 +76,7 @@ jobs:
       - name: Replace the published application bundle
         run: |
           test -s mycelforge-source/dist-pages/index.html
-          find mycelforge -mindepth 1 -maxdepth 1 ! -name 'README.txt' -exec rm -rf {} +
+          mkdir -p mycelforge
           cp -a mycelforge-source/dist-pages/. mycelforge/
 
       - name: Verify published entry point and assets
