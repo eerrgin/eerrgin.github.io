@@ -1,0 +1,92 @@
+name: Publish MycelForge to the main site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mycelforge-publish.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-mycel-forge
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    name: Verify, build, and publish /mycelforge/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out MycelForge source
+        uses: actions/checkout@v4
+        with:
+          repository: eerrgin/mycelforge
+          ref: main
+          path: mycelforge-source
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mycelforge-source/package-lock.json
+
+      - name: Install locked dependencies
+        working-directory: mycelforge-source
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify portable source mirrors
+        working-directory: mycelforge-source
+        run: npm run check:mycel-mirrors
+
+      - name: Verify CLI and example briefs
+        working-directory: mycelforge-source
+        run: npm run check:forge-cli
+
+      - name: Run MycelForge engine tests
+        working-directory: mycelforge-source
+        run: npm run test:mycel
+
+      - name: Run repository tests
+        working-directory: mycelforge-source
+        run: npm test
+
+      - name: Type-check the application
+        working-directory: mycelforge-source
+        run: npm run typecheck
+
+      - name: Build the GitHub Pages application
+        working-directory: mycelforge-source
+        run: npm run build:pages
+
+      - name: Replace the published application bundle
+        run: |
+          test -s mycelforge-source/dist-pages/index.html
+          rsync -a --delete --exclude='README.txt' mycelforge-source/dist-pages/ mycelforge/
+
+      - name: Verify published entry point and assets
+        run: |
+          test -s mycelforge/index.html
+          grep -q '/mycelforge/assets/' mycelforge/index.html
+          find mycelforge/assets -type f -maxdepth 1 | grep -q .
+
+      - name: Commit the updated application bundle
+        run: |
+          if git diff --quiet -- mycelforge/; then
+            echo "MycelForge bundle is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mycelforge/
+          git commit -m "Deploy MycelForge web studio"
+          git push
