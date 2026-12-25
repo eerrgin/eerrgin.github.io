@@ -77,7 +77,7 @@ jobs:
         run: |
           test -s mycelforge-source/dist-pages/index.html
           mkdir -p mycelforge
-          cp -a mycelforge-source/dist-pages/. mycelforge/
+          python3 -c "import shutil; shutil.copytree('mycelforge-source/dist-pages', 'mycelforge', dirs_exist_ok=True)"
 
       - name: Verify published entry point and assets
         run: |
