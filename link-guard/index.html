@@ -39,8 +39,32 @@ async function check(url,slowMs){const start=performance.now();try{let response;
 const ms=Math.round(performance.now()-start);let kind='ok';if(response.status>=400)kind='broken';else if(response.redirected)kind='redirect';else if(ms>=slowMs)kind='slow';return {url,status:response.status,ms,kind,detail:response.redirected?'Yönlendirildi':response.statusText||''}
 }catch(e){return {url,status:0,ms:Math.round(performance.now()-start),kind:'unknown',detail:e.name==='AbortError'?'Zaman aşımı':'CORS / ağ erişimi engellendi'}}}
 async function pool(items,limit,worker){let i=0;await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(i<items.length){const n=i++;await worker(items[n],n)}}))}
-function render(report){lastReport=report;$('results').classList.remove('hidden');const counts={ok:0,redirect:0,slow:0,broken:0,unknown:0};for(const x of report.findings)counts[x.kind]++;$('total').textContent=report.findings.length;$('good').textContent=counts.ok;$('redirects').textContent=counts.redirect+counts.slow;$('broken').textContent=counts.broken;$('unknown').textContent=counts.unknown;
-$('rows').innerHTML=report.findings.map(x=>'<tr><td><span class="tag '+x.kind+'">'+({ok:'SAĞLIKLI',redirect:'YÖNLENDİRME',slow:'YAVAŞ',broken:'HATA',unknown:'BİLİNMİYOR'}[x.kind])+'</span></td><td>'+ (x.status||'—')+'</td><td>'+x.ms+' ms · '+x.detail+'</td><td><a href="'+x.url+'" target="_blank" rel="noopener noreferrer">'+x.url+'</a></td><td>'+(x.from||'—')+'</td></tr>').join('')||'<tr><td colspan="5" class="empty">Kontrol edilecek bağlantı bulunamadı.</td></tr>'}
+function render(report){
+ lastReport=report;
+ $('results').classList.remove('hidden');
+ const counts={ok:0,redirect:0,slow:0,broken:0,unknown:0};
+ for(const item of report.findings)counts[item.kind]++;
+ $('total').textContent=report.findings.length;
+ $('good').textContent=counts.ok;
+ $('redirects').textContent=counts.redirect+counts.slow;
+ $('broken').textContent=counts.broken;
+ $('unknown').textContent=counts.unknown;
+ const tbody=$('rows');tbody.replaceChildren();
+ for(const item of report.findings){
+  const tr=document.createElement('tr');
+  const statusCell=document.createElement('td');
+  const tag=document.createElement('span');tag.className='tag '+item.kind;
+  tag.textContent=({ok:'SAĞLIKLI',redirect:'YÖNLENDİRME',slow:'YAVAŞ',broken:'HATA',unknown:'BİLİNMİYOR'}[item.kind]||'BİLİNMİYOR');
+  statusCell.append(tag);
+  const httpCell=document.createElement('td');httpCell.textContent=item.status||'—';
+  const timeCell=document.createElement('td');timeCell.textContent=item.ms+' ms · '+item.detail;
+  const linkCell=document.createElement('td');const link=document.createElement('a');
+  link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.url;linkCell.append(link);
+  const fromCell=document.createElement('td');fromCell.textContent=item.from||'—';
+  tr.append(statusCell,httpCell,timeCell,linkCell,fromCell);tbody.append(tr);
+ }
+ if(!report.findings.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=5;td.className='empty';td.textContent='Kontrol edilecek bağlantı bulunamadı.';tr.append(td);tbody.append(tr)}
+}
 function download(name,data,type){const blob=new Blob([data],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
 $('scanForm').addEventListener('submit',async e=>{e.preventDefault();const start=$('start');start.disabled=true;$('results').classList.add('hidden');$('status').textContent='Sayfa alınıyor…';try{const target=safeUrl($('target').value);if(!target)throw new Error('Geçerli bir HTTP veya HTTPS adresi gir.');let seed=[];if($('sitemap').checked){const doc=await getDocument(target);const xml=new DOMParser().parseFromString(doc.text,'application/xml');seed=[...xml.querySelectorAll('loc')].map(n=>safeUrl(n.textContent,target)).filter(Boolean)}else{const doc=await getDocument(target);seed=extract(doc.text,doc.finalUrl);seed.unshift(doc.finalUrl)}
 if(!seed.length)throw new Error('Sayfada taranabilir bağlantı bulunamadı.');const root=new URL(target);let pages=unique(seed).slice(0,40),visited=new Set(pages),links=[];if(!$('sitemap').checked){for(let p=0;p<pages.length;p++){if(p>=40)break;try{const doc=await getDocument(pages[p]);const found=extract(doc.text,doc.finalUrl);for(const u of found){const internal=new URL(u).origin===root.origin;if(internal||$('external').checked)links.push({url:u,from:pages[p]});if(internal&&!visited.has(u)&&pages.length<40){visited.add(u);pages.push(u)}}}catch(err){links.push({url:pages[p],from:pages[p],pageError:err.message})}$('status').textContent='Sayfalar taranıyor… '+(p+1)+' / '+pages.length}}
