@@ -68,6 +68,11 @@ jobs:
         working-directory: mycelforge-source
         run: npm run build:pages
 
+      - name: Normalize the static entry point
+        run: |
+          test -s mycelforge-source/dist-pages/pages.html
+          mv mycelforge-source/dist-pages/pages.html mycelforge-source/dist-pages/index.html
+
       - name: Refresh website checkout before publishing
         run: |
           git fetch origin main
