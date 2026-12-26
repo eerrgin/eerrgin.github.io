@@ -297,7 +297,7 @@ main.wrap > section[data-stamp]:not(.workbench-section) {
 .fr-sky {
   z-index: 0;
   inset: -7%;
-  background: url("/photos/peron-train.jpg") center 43% / cover no-repeat !important;
+  background: url("/photos/peron-train.webp") center 43% / cover no-repeat !important;
   opacity: .44;
   filter: saturate(.68) contrast(1.12);
   animation: gece-plate-drift 86s ease-in-out infinite alternate !important;
@@ -353,7 +353,7 @@ main.wrap > section[data-stamp]:not(.workbench-section) {
   background-image: linear-gradient(0deg,rgba(8,5,6,.5),rgba(8,5,6,.14)),url("/photos/radyo.jpg") !important;
 }
 .night-note-platform {
-  background-image: linear-gradient(0deg,#09090bcc,#09090b22),url("/photos/peron-train.jpg") !important;
+  background-image: linear-gradient(0deg,#09090bcc,#09090b22),url("/photos/peron-train.webp") !important;
 }
 .night-note-flight {
   background-image: linear-gradient(0deg,#09090bcc,#09090b22),url("/photos/peron-mist.jpg") !important;
@@ -364,7 +364,7 @@ main.wrap > section[data-stamp]:not(.workbench-section) {
 .workbench-hero {
   background-image:
     linear-gradient(90deg,rgba(9,7,8,.94),rgba(9,7,8,.68) 52%,rgba(9,7,8,.25)),
-    url("/photos/masa.jpg") !important;
+    url("/photos/masa.webp") !important;
   background-position:center, right 48%;
   background-size:cover;
 }

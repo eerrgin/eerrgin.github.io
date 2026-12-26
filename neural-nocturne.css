@@ -7,7 +7,7 @@
   background-image:linear-gradient(90deg,rgba(3,4,7,.70) 0%,rgba(5,4,8,.54) 36%,rgba(5,4,8,.30) 70%,rgba(3,4,7,.48) 100%),
     linear-gradient(0deg,rgba(3,4,7,.68) 0%,rgba(3,4,7,.08) 42%,rgba(3,4,7,.30) 100%),
     radial-gradient(ellipse at 73% 45%,rgba(255,18,45,.25),transparent 43%),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Haydarpa%C5%9Fa_gece.jpg/1280px-Haydarpa%C5%9Fa_gece.jpg");
+    url("/photos/peron-mist.jpg");
   background-size:cover,cover,cover,cover;background-position:center,center,center,center 48%;background-repeat:no-repeat;
   box-shadow:0 28px 100px rgba(0,0,0,.48),inset 0 0 90px rgba(255,20,45,.045);
 }
@@ -80,7 +80,5 @@
  .ecore-orbit,.arrival-backdrop:before,.arrival-backdrop:after{animation:none!important}
 }
 
-/* Photo credit: BerkhanTr, Haydarpaşa gece.jpg, CC BY-SA 4.0.
-   Source: https://commons.wikimedia.org/wiki/File:Haydarpa%C5%9Fa_gece.jpg
-   Full-hero backdrop, darkened and color-graded; foreground text remains above it. */
+/* Local peron-mist.jpg backdrop, darkened and color-graded; foreground text remains above it. */
 @media(max-width:760px){.arrival-hero{background-position:center,center,center,58% center}}

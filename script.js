@@ -15,6 +15,46 @@ const breeds = [
 const choice = { fur: "any", pattern: "any", build: "any", ears: "any" };
 const reduceMotion = document.documentElement.dataset.motion !== "on";
 const THEMES = ["gece", "amber", "kemik", "sis"];
+let lastWeather = null;
+
+function weatherCode(code) {
+  if (code === 0) return { code: "AÇIK", label: "Açık gökyüzü" };
+  if (code >= 1 && code <= 3) return { code: "BULUTLU", label: "Bulutlu" };
+  if (code >= 45 && code <= 48) return { code: "SİS", label: "Sisli" };
+  if (code >= 51 && code <= 57) return { code: "ÇİSELEME", label: "Çiseleyen yağmur" };
+  if (code >= 61 && code <= 67) return { code: "YAĞMUR", label: "Yağmur" };
+  if (code >= 71 && code <= 77) return { code: "KAR", label: "Kar" };
+  if (code >= 80 && code <= 82) return { code: "YAĞMUR", label: "Sağanak" };
+  if (code >= 95) return { code: "FIRTINA", label: "Fırtına" };
+  return { code: "HAVA", label: "Değişken hava" };
+}
+
+async function refreshIstanbulWeather() {
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9784&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul";
+  try {
+    const response = await fetch(url, { headers: { accept: "application/json" } });
+    if (!response.ok) throw new Error("weather response");
+    const data = await response.json();
+    const current = data.current;
+    const daily = data.daily;
+    if (!current) return;
+    const mapped = weatherCode(Number(current.weather_code));
+    lastWeather = {
+      temp: Math.round(Number(current.temperature_2m)),
+      feel: Math.round(Number(current.apparent_temperature)),
+      hum: Math.round(Number(current.relative_humidity_2m)),
+      wind: Math.round(Number(current.wind_speed_10m)),
+      low: Math.round(Number(daily?.temperature_2m_min?.[0])),
+      high: Math.round(Number(daily?.temperature_2m_max?.[0])),
+      code: mapped.code,
+      label: mapped.label,
+    };
+  } catch {
+    lastWeather = null;
+  }
+}
+refreshIstanbulWeather();
+window.setInterval(refreshIstanbulWeather, 15 * 60 * 1000);
 
 // İstanbul arşivi: erişilebilir, klavyeyle de kullanılabilen büyük görsel görünümü.
 (() => {
@@ -1344,10 +1384,6 @@ document.addEventListener("keydown", unlockRadio);
 
 // Ana sayfanın açılış frekansı her zaman Uzak Tren'dir.
 selectRadio(selectedRadio, false);
-autoStartTimer = window.setTimeout(() => {
-  autoStartTimer = null;
-  if (!audio) startRadio(selectedRadio, { autoStart: true });
-}, 350);
 
 document.querySelector("#tape")?.addEventListener("change", (event) => {
   const picker = event.currentTarget;
