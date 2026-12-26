@@ -467,4 +467,8 @@ Ergin Teknik Atölye projelerinde kullanılabilecek talimatları ve görev metin
 
 # Create zip file
 zip_filename = "ergin-teknik-atolye-gorev-defteri.zip"
-with
+with zipfile.ZipFile(zip_filename, "w", zipfile.ZIP_DEFLATED) as zip_file:
+    for filename, content in files_content.items():
+        zip_file.writestr(filename, content)
+
+print(f"Created {zip_filename}")
