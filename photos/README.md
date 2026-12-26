@@ -1,7 +1,5 @@
-# Fotoğraf seçkisi / Gece Hattı
+# Görsel varlıklar
 
-Bu klasördeki 14 fotoğraf, ana sayfanın önceki sürümündeki kişisel görsel seçkiden Git geçmişi kullanılarak geri getirildi. Depo sahibi, seçkinin bir bölümünü kendi ürettiğini ve bir bölümünü düzenlediğini belirtiyor; her dosyanın ilk üreticisi, çekim tarihi ve üçüncü taraf lisans zinciri bu depodan bağımsız biçimde doğrulanmış değildir.
+Kaynağı veya yeniden yayımlama hakkı dosya bazında doğrulanamayan raster görseller, güncel ana daldan kaldırılmıştır. Ana sayfa artık `../assets/illustrations/*.svg` altındaki özgün, stilize vektör çizimleri kullanır.
 
-Fotoğrafların eski olması tek başına kamu malı oldukları veya telif haklarının sona erdiği anlamına gelmez. Dosyalar, depo sahibinin açık talebiyle kişisel ana sayfa seçkisi olarak geri eklenmiştir. Yeniden dağıtım, ticari kullanım veya başka projelere aktarım öncesinde dosya bazında hak ve izin kanıtı saklanmalıdır.
-
-Görsel seçki ve editoryal yön: **Ergin Kaplan**.
+Bu çizimler fotoğraf veya tarihî belge değildir. Önceki raster görseller eski Git commitlerinde bulunabilir; bu klasördeki güncel kaynakta artık yayımlanmazlar. Eski Git geçmişi, forklar ve klonlar bu dosya değişikliğiyle temizlenmiş olmaz.
