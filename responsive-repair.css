@@ -156,41 +156,66 @@ iframe { max-width: 100%; }
 .project-tray-disclosure:not([open]) > summary { margin-bottom:0; }
 .project-tray-disclosure[open] > summary { margin-bottom:16px; }
 
-/* Fix oversized empty area beneath the profile portrait/achievement image. */
+
+/* Profile card: let the portrait and its caption determine the card height.
+   Do not reserve an empty 5:6 frame after the source image ends. */
 #github-achievements.github-achievements {
+  display: grid !important;
+  grid-template-rows: auto auto !important;
+  align-items: start !important;
+  align-content: start !important;
   height: auto !important;
   min-height: 0 !important;
-  align-content: start !important;
-  grid-auto-rows: max-content;
+  max-height: none !important;
+  padding-bottom: clamp(1rem, 3vw, 2.1rem) !important;
 }
 #github-achievements .github-achievements-visual {
+  display: block !important;
+  width: min(100%, 440px) !important;
   height: auto !important;
   min-height: 0 !important;
+  max-height: none !important;
   align-self: start !important;
-  display: block;
+  justify-self: end !important;
+  overflow: visible !important;
 }
 #github-achievements .github-achievements-visual > a {
+  display: block !important;
+  width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
+  max-height: none !important;
   aspect-ratio: auto !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+#github-achievements .github-achievements-visual > a::after {
+  pointer-events: none;
 }
 #github-achievements .github-achievements-visual img {
-  display: block;
-  width: 100%;
+  display: block !important;
+  width: 100% !important;
   height: auto !important;
+  min-height: 0 !important;
   max-height: none !important;
-  aspect-ratio: 5 / 6;
-  object-fit: cover;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  transform: none;
 }
-#github-achievements .github-achievements-caption { margin: 0; }
+#github-achievements .github-achievements-caption {
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: .65rem .2rem .1rem !important;
+}
 @media (max-width: 700px) {
   #github-achievements.github-achievements {
-    display: grid !important;
-    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     grid-template-rows: auto auto !important;
-    align-items: start !important;
     gap: 12px !important;
-    padding-bottom: 14px !important;
+    align-items: start !important;
   }
-  #github-achievements .github-achievements-visual { width: 100%; }
+  #github-achievements .github-achievements-visual {
+    width: 100% !important;
+    justify-self: stretch !important;
+  }
 }
