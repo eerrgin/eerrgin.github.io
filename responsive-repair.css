@@ -155,3 +155,42 @@ iframe { max-width: 100%; }
 .project-tray-disclosure > summary:focus-visible { outline:2px solid #d6b28f; outline-offset:4px; border-radius:10px; }
 .project-tray-disclosure:not([open]) > summary { margin-bottom:0; }
 .project-tray-disclosure[open] > summary { margin-bottom:16px; }
+
+/* Fix oversized empty area beneath the profile portrait/achievement image. */
+#github-achievements.github-achievements {
+  height: auto !important;
+  min-height: 0 !important;
+  align-content: start !important;
+  grid-auto-rows: max-content;
+}
+#github-achievements .github-achievements-visual {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+  display: block;
+}
+#github-achievements .github-achievements-visual > a {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+}
+#github-achievements .github-achievements-visual img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+#github-achievements .github-achievements-caption { margin: 0; }
+@media (max-width: 700px) {
+  #github-achievements.github-achievements {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: start !important;
+    gap: 12px !important;
+    padding-bottom: 14px !important;
+  }
+  #github-achievements .github-achievements-visual { width: 100%; }
+}
