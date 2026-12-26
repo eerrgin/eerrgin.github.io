@@ -31,8 +31,12 @@ export function gateIdentityEnabled(): boolean {
 }
 
 export function gateTokenAudience(): string {
-  if (isWorkspacePreview()) return PREVIEW_AUDIENCE;
-  return `app:${env("ATOLYE_PROJECT_ID")}`;
+  const projectId = env("ATOLYE_PROJECT_ID")?.trim();
+  if (projectId) return `app:${projectId}`;
+  if (isWorkspacePreview() || env("ATOLYE_GATE_ORIGIN")) {
+    return PREVIEW_AUDIENCE;
+  }
+  return "app:undefined";
 }
 
 async function defaultJwksFetch(url: string): Promise<GateJwks | null> {
@@ -49,7 +53,10 @@ async function defaultJwksFetch(url: string): Promise<GateJwks | null> {
   }
 }
 
-const jwksCache = new Map<string, { jwks: GateJwks; fetchedAt: number }>();
+const jwksCache = new Map<
+  JwksFetch,
+  Map<string, { jwks: GateJwks; fetchedAt: number }>
+>();
 
 export function gateKeyResolver(
   url: string,
@@ -64,12 +71,17 @@ export function gateKeyResolver(
           k.kty === "OKP" && k.crv === "Ed25519" && (!kid || k.kid === kid),
       );
 
-    let entry = jwksCache.get(url);
+    let cacheForFetch = jwksCache.get(jwksFetch);
+    if (!cacheForFetch) {
+      cacheForFetch = new Map();
+      jwksCache.set(jwksFetch, cacheForFetch);
+    }
+    let entry = cacheForFetch.get(url);
     if (!entry || Date.now() - entry.fetchedAt > JWKS_CACHE_TTL_MS) {
       const jwks = await jwksFetch(url);
       if (jwks) {
         entry = { jwks, fetchedAt: Date.now() };
-        jwksCache.set(url, entry);
+        cacheForFetch.set(url, entry);
       }
     }
 
@@ -78,7 +90,7 @@ export function gateKeyResolver(
       const jwks = await jwksFetch(url);
       if (jwks) {
         entry = { jwks, fetchedAt: Date.now() };
-        jwksCache.set(url, entry);
+        cacheForFetch.set(url, entry);
         key = findKey(jwks);
       }
     }
