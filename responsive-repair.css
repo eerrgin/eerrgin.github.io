@@ -141,3 +141,17 @@ iframe { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .catlab-disclosure-icon { transition:none; }
 }
+
+/* Compact lower project index; all project links remain available on demand. */
+.project-tray-disclosure > summary { list-style:none; cursor:pointer; }
+.project-tray-disclosure > summary::-webkit-details-marker { display:none; }
+.project-tray-disclosure > summary::after {
+  content:"＋"; flex:0 0 auto; display:grid; place-items:center;
+  width:34px; height:34px; margin-left:auto;
+  border:1px solid rgba(220,203,184,.28); border-radius:50%;
+  color:#d6b28f; font:18px/1 var(--mono,monospace);
+}
+.project-tray-disclosure[open] > summary::after { content:"−"; }
+.project-tray-disclosure > summary:focus-visible { outline:2px solid #d6b28f; outline-offset:4px; border-radius:10px; }
+.project-tray-disclosure:not([open]) > summary { margin-bottom:0; }
+.project-tray-disclosure[open] > summary { margin-bottom:16px; }
