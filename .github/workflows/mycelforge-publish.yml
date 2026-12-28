@@ -40,6 +40,10 @@ jobs:
           cache: npm
           cache-dependency-path: mycelforge-source/package-lock.json
 
+      - name: Reconcile dependency lock metadata
+        working-directory: mycelforge-source
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
       - name: Install locked dependencies
         working-directory: mycelforge-source
         run: npm ci --no-audit --no-fund
