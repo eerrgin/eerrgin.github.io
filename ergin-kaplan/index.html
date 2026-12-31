@@ -218,7 +218,7 @@
     @media(max-width:700px){.gateway{min-height:100px;margin:28px auto 0;padding:20px 16px;gap:14px}.gate-icon{width:50px;height:58px;font-size:23px}.gate-title{font-size:23px}.gate-hint{font-size:13px}.gate-arrow{font-size:23px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.ground{transform:none!important}}
   </style>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="caec30a5-26a0-47d2-bc12-53fdb9283ca0"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="caec30a5-26a0-47d2-bc12-53fdb9283ca0" data-domains="eerrgin.github.io" data-tag="ergin-kaplan-profile" data-performance="true" data-errors="true" data-release="profile-2026-12-31"></script>
 </head>
 <body>
   <div class="ground" aria-hidden="true"></div>
@@ -547,6 +547,91 @@
     })();
   </script>
 
+
+
+  <script>
+    (function () {
+      "use strict";
+      // Privacy-conscious first-party analytics: no fingerprints, form contents,
+      // keystrokes, precise location, or personal identifiers are collected.
+      function send(name, data) {
+        if (window.umami && typeof window.umami.track === "function") {
+          window.umami.track(name, data || {});
+        }
+      }
+
+      // Categorize meaningful navigation without recording full URLs or query strings.
+      document.addEventListener("click", function (event) {
+        var target = event.target && event.target.closest
+          ? event.target.closest("a, button, [role='button']") : null;
+        if (!target) return;
+        var label = (target.getAttribute("aria-label") || target.innerText || target.textContent || "")
+          .replace(/\s+/g, " ").trim().slice(0, 80);
+        var href = target.getAttribute("href") || "";
+        var kind = "interface";
+        if (target.matches(".project")) kind = "project";
+        else if (target.matches(".ekft-action") || /releases\/latest\/download/i.test(href)) kind = "download";
+        else if (/github\.com/i.test(href)) kind = "github";
+        else if (/instagram|facebook|tiktok/i.test(href)) kind = "social";
+        else if (target.matches(".main-portal, .gateway")) kind = "portal";
+        send("profile_interaction", {kind: kind, label: label || kind});
+      }, true);
+
+      // Record the deepest scroll milestone reached, once per page view.
+      var milestones = [25, 50, 75, 90];
+      var reached = {};
+      var scrollQueued = false;
+      function measureScroll() {
+        scrollQueued = false;
+        var doc = document.documentElement;
+        var max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        var percent = Math.min(100, Math.round((window.scrollY / max) * 100));
+        milestones.forEach(function (mark) {
+          if (percent >= mark && !reached[mark]) {
+            reached[mark] = true;
+            send("profile_scroll_depth", {percent: mark});
+          }
+        });
+      }
+      window.addEventListener("scroll", function () {
+        if (!scrollQueued) {
+          scrollQueued = true;
+          window.requestAnimationFrame(measureScroll);
+        }
+      }, {passive:true});
+
+      // Count active, visible engagement rather than time merely left open in a tab.
+      var active = true;
+      var lastActivity = Date.now();
+      var seconds = 0;
+      var engagementMarks = [15, 30, 60, 120, 300];
+      var engagementSent = {};
+      function activity() { lastActivity = Date.now(); active = true; }
+      ["pointerdown", "pointermove", "keydown", "touchstart", "scroll"].forEach(function (type) {
+        window.addEventListener(type, activity, {passive:true});
+      });
+      document.addEventListener("visibilitychange", function () {
+        active = !document.hidden;
+        if (active) activity();
+      });
+      window.addEventListener("load", function () {
+        window.setInterval(function () {
+          if (!document.hidden && active && Date.now() - lastActivity < 30000) {
+            seconds += 5;
+            engagementMarks.forEach(function (mark) {
+              if (seconds >= mark && !engagementSent[mark]) {
+                engagementSent[mark] = true;
+                send("profile_active_time", {seconds: mark});
+              }
+            });
+          } else if (Date.now() - lastActivity >= 30000) {
+            active = false;
+          }
+        }, 5000);
+        measureScroll();
+      });
+    })();
+  </script>
 
 </body>
 </html>
